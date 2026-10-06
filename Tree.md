@@ -45,7 +45,7 @@ tree.on_action(lambda p: handle(p["action"], p["id"]))
 
 | Method | Payload |
 |---|---|
-| `on_select` | `{id, node}` (`id` is `None` when the selection clears) |
+| `on_select` | `{id, node}`; when the selection clears, `id` and `node` are JS `null`, which arrives as `JsNull`, not `None`, so test `if not p["id"]` |
 | `on_activate` | `{id, node}`, leaves only |
 | `on_action` | `{action, id, node}` |
 | `on_toggle` | `{id, expanded}` |

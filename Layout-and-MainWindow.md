@@ -55,7 +55,7 @@ inside its cell instead of pushing the layout wider.
 | Helper | Returns |
 |---|---|
 | `add_layout(id, layout_config)` | nested `Layout`; its helpers take **its** cell ids |
-| `add_tree` · `add_datatable` · `add_form` · `add_tabwidget` · `add_sidebar` · `add_chat` · `add_terminal` · `add_cardpanel` · `add_resourceboard` | the widget |
+| `add_toolbar` (defaults to `mainwindow_header`) · `add_tree` · `add_datatable` · `add_form` · `add_tabwidget` · `add_sidebar` · `add_chat` · `add_terminal` · `add_cardpanel` · `add_resourceboard` | the widget |
 | `attach_html(id, html)` | raw markup (escape any data in it) |
 | `attach(id, component)` | a JS component |
 | `get_cell(id)` | the cell, for `Widget(cfg, container=cell)` |

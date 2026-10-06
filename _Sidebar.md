@@ -11,6 +11,7 @@
 - [Form](Form)
 - [ModalWindow](ModalWindow)
 - [TabWidget](TabWidget)
+- [Toolbar](Toolbar)
 - [Sidebar](Sidebar)
 - [Chat](Chat)
 - [Terminal](Terminal)

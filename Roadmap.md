@@ -5,18 +5,9 @@ built on wapyt hand-roll today. Counts are matching lines in each app's UI modul
 
 When one ships, move it to the shipped table in the [Widget Catalog](Widget-Catalog).
 
-**Shipped from this list:** [Message](Message) (toasts and dialogs, 2026-10-06).
+**Shipped from this list:** [Message](Message) (toasts and dialogs) and [Toolbar](Toolbar), both 2026-10-06.
 
 ## Priority 1: the apps are already building these
-
-### `Toolbar`
-*dhxpyt: `toolbar`.* Both Monguana and IguanaXterm build toolbars from HTML
-(20 / 33 lines), each with its own button, separator and spacer styling.
-
-- `ToolbarConfig(items=[ToolbarButton(id, label, icon, tooltip, disabled, toggle), ToolbarSeparator(), ToolbarSpacer(), ToolbarText(id, text)])`.
-- `on_click` → `{id}`, `set_disabled(id, bool)`, `set_active(id, bool)`, `set_text(id, text)`.
-- `Layout.add_toolbar(id, toolbar_config)`; fits a `height="auto"` header cell.
-- Labels that collapse to icons at narrow widths (Monguana hides them in CSS today).
 
 ### `ContextMenu`
 *dhxpyt: `menu`, `ContextMenu` (0.9.19).* Tree, DataTable and Terminal each

@@ -19,7 +19,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `window` | `ModalWindow` | 🟡 | Modal dialog only. No movable, resizable or non-modal windows. |
 | `chat` | `Chat` | ✅➕ | wapyt's is much larger: multiple chats with persistence, model picker, artifact panel, push-to-talk and hands-free voice capture. |
 | `cardpanel` | `CardPanel` | ✅ | Searchable card grid with templates. |
-| `toolbar` | — | ❌ | Apps build toolbars from HTML. |
+| `toolbar` | `Toolbar` | ✅ | Buttons, toggles, one-of-several groups, text, badges, an icon-only compact mode; see [Toolbar](Toolbar). |
 | `menu`, `ContextMenu` (0.9.19) | — | ❌ | Context menus exist only inside Tree, DataTable and Terminal. |
 | `message` (alert/confirm/toast) | `message` | ✅ | Toasts plus awaitable `alert` / `confirm` / `prompt`; see [Message](Message). |
 | `pagination` | — | ❌ | |
