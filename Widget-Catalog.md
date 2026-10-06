@@ -1,0 +1,62 @@
+The running list of every wapyt widget. **Update this page whenever a widget is
+added, renamed or retired**, and move a [Roadmap](Roadmap) entry up into the
+first table when it ships.
+
+Everything is importable from the package root (`from wapyt import Tree, ...`).
+"Mount" is the `Layout` helper that places it in an existing cell; widgets
+without one are constructed with `container=` or have no DOM of their own.
+
+## Shipped (wapyt 0.1.0)
+
+| Widget | Module | Mount | What it is | Page |
+|---|---|---|---|---|
+| `Layout` / `MainWindow` | `layout` | `add_layout` | Flexbox rows/columns of cells; `MainWindow` is the app entrypoint base | [Layout and MainWindow](Layout-and-MainWindow) |
+| `Tree` | `tree` | `add_tree` | Nested, filterable nodes with per-kind right-click menus | [Tree](Tree) |
+| `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; resizable/reorderable columns; drop upload | [DataTable](DataTable) |
+| `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots | [Form](Form) |
+| `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body` | [ModalWindow](ModalWindow) |
+| `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
+| `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail with icons and badges | [Sidebar](Sidebar) |
+| `Chat` | `chat` | `add_chat` | Streaming AI chat: multi-chat history, model picker, artifacts, voice capture | [Chat](Chat) |
+| `Terminal` | `terminal` | `add_terminal` | xterm.js terminal wired to a WebSocket shell relay | [Terminal](Terminal) |
+| `CardPanel` | `cardpanel` | `add_cardpanel` | Searchable, template-driven card grid | [CardPanel](CardPanel) |
+| `ResourceBoard` | `resourceboard` | `add_resourceboard` | Master/detail list with a templated detail pane | [ResourceBoard](ResourceBoard) |
+| `filetransfer` | `filetransfer` | — (functions) | Native save/open/folder pickers and streaming uploads/downloads | [File Transfer](File-Transfer) |
+
+**12 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+`TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
+`FormConfig`, `FieldConfig`, `SelectOption`, `ModalConfig`, `TabWidgetConfig`,
+`TabConfig`, `SidebarConfig`, `SidebarItem`, `ChatConfig`, `ChatAgentConfig`,
+`ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
+`CardPanelCardConfig`, `ResourceBoardConfig`, `ResourceItem`.
+
+## Planned
+
+Proposed in the [Roadmap](Roadmap), roughly in priority order. Names are
+working titles until they ship.
+
+| Widget | Replaces today | dhxpyt counterpart |
+|---|---|---|
+| `Message` (toast, alert, confirm, prompt) | hand-rolled `_toast()` in Monguana and IguanaXterm; native `window.confirm()` | `message` |
+| `Toolbar` | hand-built toolbar HTML in Monguana and IguanaXterm | `toolbar` |
+| `ContextMenu` / `Menu` | per-widget menus in Tree, DataTable and Terminal | `menu`, `ContextMenu` |
+| `Pagination` | Monguana's page controls | `pagination` |
+| `ProgressBar` | ad-hoc progress markup for transfers and jobs | — (dhxpyt has none) |
+| Form field types: date, time, radio, toggle, slider, combo | plain text inputs | `form` controls, `calendar`, `timepicker`, `combobox`, `slider` |
+| Resizable layout cells (splitters) | fixed cell sizes | `layout` resizable cells |
+| `Popup` / tooltip | `title` attributes | `popup` |
+| `Chart` | — | `chart` |
+
+See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
+
+## Changes
+
+Record widget additions here, newest first.
+
+- **2026-10-06**: `CardPanel` defaults are generic (empty title and
+  description, "Search…", "Add"). Layouts and modals take their font from
+  `--wapyt-font-family`. `Chat.on_send` is documented as `{id, text, message}`.
+- **2026-09-30**: `TreeAction(requires=[...])`, matching `data["flags"]`.
+- **2026-09-29**: `ColumnConfig(icon_by=...)` per-cell icons in `DataTable`.
+- **2026-09-25**: `TreeAction(kinds=[...])`; `DataTable` resizable and
+  reorderable columns; `ModalConfig(dispose_on_close=True)`.

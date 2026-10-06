@@ -1,0 +1,1 @@
+wapyt is MIT-licensed · [Repository](https://github.com/WAwesome-AI/wa_pytincture_widgetset) · [pyTincture](https://github.com/pytincture/pytincture) · [Issues](https://github.com/WAwesome-AI/wa_pytincture_widgetset/issues)
