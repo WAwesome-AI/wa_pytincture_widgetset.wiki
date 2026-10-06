@@ -5,7 +5,7 @@ built on wapyt hand-roll today. Counts are matching lines in each app's UI modul
 
 When one ships, move it to the shipped table in the [Widget Catalog](Widget-Catalog).
 
-**Shipped from this list:** [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu) and [ProgressBar](ProgressBar), all 2026-10-06.
+**Shipped from this list:** [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu), [ProgressBar](ProgressBar) and the [Form](Form) field types, all 2026-10-06.
 
 ## Priority 1: the apps are already building these
 
@@ -14,15 +14,11 @@ All four shipped on 2026-10-06: [Message](Message), [Toolbar](Toolbar),
 
 ## Priority 2: common gaps
 
-### Form field types
-*dhxpyt: `DatepickerConfig`, `TimepickerConfig`, `RadioGroupConfig`,
-`ToggleConfig`, `SliderConfig`, `ComboConfig`, `CheckboxGroupConfig`,
-`ColorpickerConfig`, plus `calendar`, `timepicker`, `combobox`, `slider`.*
-Start with native inputs, which need no JS of their own: `date`,
-`time`, `datetime-local`, `color`, `range`, plus `radio` and `toggle`
-(checkbox-backed). Then `combo` (searchable select, optional multi-select) and
-`checkbox_group`. Each is a `FieldConfig(type=...)` value with the same
-validation and `set_values` behaviour.
+Form field types shipped on 2026-10-06: `date`, `time`, `datetime-local`,
+`color`, `range`, `radio`, `toggle` and `checkbox_group` in
+[#31](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/31), and `combo` in [#32](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/32), which reaches `main`
+with [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33). Follow-ups if an app asks: combo options loaded from
+the server as you type, and a toggle group.
 
 ### `Pagination`
 *dhxpyt: `pagination`.* Monguana pages query results itself (8 lines).

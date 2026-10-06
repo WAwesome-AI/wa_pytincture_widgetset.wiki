@@ -18,23 +18,92 @@ form = Form(FormConfig(
 form.on_submit(lambda values: spawn(save(values), "save"))
 ```
 
-## Fields
+## Field types
 
-`type`: `text`, `password`, `email`, `number`, `url`, `textarea`, `select`,
-`checkbox`, `hidden`.
+An unknown `type` raises `ValueError` when the config is serialized.
+
+| `type` | Control | Reads back as |
+|---|---|---|
+| `text`, `password`, `email`, `url`, `search`, `tel` | text input | string |
+| `number` | number input | number, `None` when empty |
+| `textarea` | multi-line text | string |
+| `select` | native dropdown | string |
+| `combo` | searchable dropdown; see [Combo](#combo) | string or `None`; a list with `multiple=True` |
+| `checkbox` | one checkbox | bool |
+| `toggle` | on/off switch (`role="switch"`) | bool |
+| `radio` | one-of-several options | the picked value, or `None` |
+| `checkbox_group` | several checkboxes | list of values |
+| `date`, `time`, `datetime-local` | native pickers | ISO string (`2026-10-06`, `14:30`, `2026-10-06T14:30`), or `None` |
+| `color` | native colour picker | `#rrggbb` |
+| `range` | slider with its value shown beside it | number |
+| `hidden` | none | string |
+
+```python
+import datetime as dt
+
+FieldConfig(id="day", label="Day", type="date", value=dt.date.today(),
+            min=dt.date(2026, 1, 1), max="2026-12-31")
+FieldConfig(id="volume", label="Volume", type="range", min=0, max=10, value=4)
+FieldConfig(id="plan", label="Plan", type="radio", inline=True, required=True,
+            options=["free", SelectOption("pro", "Pro"), "team"])
+FieldConfig(id="notify", label="Notifications", type="toggle", value=True)
+FieldConfig(id="tags", label="Tags", type="checkbox_group", value=["beta"],
+            options=["alpha", "beta", "gamma"])
+```
+
+Date and time fields take `datetime.date`, `time` or `datetime` objects
+wherever they take a value: `value`, `min`, `max` and `set_values`. Time zones
+are refused, because the pickers have none. They still read back as strings.
+
+## Field options
 
 | `FieldConfig` | |
 |---|---|
 | `value`, `placeholder`, `help` | Initial value, hint, help line |
-| `required`, `min_length`, `pattern`, `matches` | Validation (`pattern` is a JS regex; `matches` names another field) |
-| `*_message` | Override the validation copy |
-| `options` | `select` choices: strings or `SelectOption(value, label)` |
+| `required`, `min_length`, `pattern`, `matches` | Validation (`pattern` is a JS regex; `matches` names another field). A required `checkbox_group` or multiple combo needs at least one value |
+| `min`, `max`, `step` | Bounds for `number`, `range`, `date`, `time` and `datetime-local`; out-of-range values fail validation |
+| `*_message` | Override the validation copy (`required_message`, `min_length_message`, `pattern_message`, `matches_message`, `range_message`) |
+| `options` | Choices for `select`, `combo`, `radio` and `checkbox_group`: strings or `SelectOption(value, label)` |
+| `inline` | Put `radio` / `checkbox_group` options in a row |
+| `show_value` | `False` hides a `range` field's value |
+| `multiple`, `allow_custom` | `combo` only; see below |
 | `rows` | `textarea` height |
-| `min`, `max`, `step` | `number` bounds |
 | `span` | Columns to span when `FormConfig(columns > 1)` |
 | `disabled`, `readonly`, `autocomplete` | Control state |
 
 `FormConfig(submit_text=None)` or `cancel_text=None` hides that button.
+
+A date outside its bounds gets "Must be 2026-01-01 or later", quoting the ISO
+date even though the picker shows the browser's locale format. Pass
+`range_message` for friendlier copy.
+
+## Combo
+
+> Lands on `main` with [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33). Until that merges, `main` has every
+> other field type here but not `combo`.
+
+A select you can type into, for long lists and for tag-style picks.
+
+```python
+FieldConfig(id="db", label="Database", type="combo", options=databases,
+            placeholder="Search databases")
+FieldConfig(id="labels", label="Labels", type="combo", multiple=True,
+            allow_custom=True, options=["bug", "feature", "docs"])
+```
+
+- **Typing filters** the options by label. Arrow keys move, Enter picks, and
+  Escape closes the list. `on_change` fires on a pick, never on a keystroke.
+- **`multiple=True`** shows picks as chips with a × each. Backspace in the
+  empty box removes the last one.
+- **`allow_custom=True`** keeps typed text that is not an option, on Enter or
+  when the field loses focus.
+- **When the field loses focus:** an exact label match is picked, other text
+  goes back to the previous choice, and an emptied single combo is cleared.
+- **The list can extend past a dialog's or cell's edge.** Enter in it does not
+  submit the form, and Escape closes it without closing the enclosing
+  [ModalWindow](ModalWindow).
+- `set_values` and `set_field_options` drop values that are not options
+  unless `allow_custom` is on.
 
 ## Validation is a convenience
 
@@ -49,7 +118,7 @@ revalidate everything**. Show its errors with `set_error(field_id, message)`
 |---|---|
 | `on_submit` | values dict |
 | `on_cancel` | `{}` |
-| `on_change` | `{id, value}` per edit |
+| `on_change` | `{id, value}`: per keystroke or drag for text, number, date, colour and range fields; per pick for select, combo, checkbox, toggle and groups |
 | `on_invalid` | `{errors}` |
 
 ## Methods
@@ -58,7 +127,10 @@ revalidate everything**. Show its errors with `set_error(field_id, message)`
 `set_field_disabled`, `set_busy`, `focus_first`, `submit`, `validate`,
 `set_error`, `set_errors`, `clear_errors`.
 
+`set_field_options` works on `select`, `combo`, `radio` and `checkbox_group`.
+Picks that are still offered stay picked.
+
 ## Not yet
 
-No date, time, radio, toggle, slider, combo or color fields; see the
-[Roadmap](Roadmap).
+No file, avatar or toggle-group fields. Combo options can't be loaded from the
+server as you type. See the [Roadmap](Roadmap).

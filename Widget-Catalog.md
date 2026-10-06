@@ -13,7 +13,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Layout` / `MainWindow` | `layout` | `add_layout` | Flexbox rows/columns of cells; `MainWindow` is the app entrypoint base | [Layout and MainWindow](Layout-and-MainWindow) |
 | `Tree` | `tree` | `add_tree` | Nested, filterable nodes with per-kind right-click menus | [Tree](Tree) |
 | `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; resizable/reorderable columns; drop upload | [DataTable](DataTable) |
-| `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots | [Form](Form) |
+| `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour and range | [Form](Form) |
 | `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body` | [ModalWindow](ModalWindow) |
 | `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
 | `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail with icons and badges | [Sidebar](Sidebar) |
@@ -44,7 +44,6 @@ working titles until they ship.
 |---|---|---|
 | `Menu` (menu bar) | — | `menu` |
 | `Pagination` | Monguana's page controls | `pagination` |
-| Form field types: date, time, radio, toggle, slider, combo | plain text inputs | `form` controls, `calendar`, `timepicker`, `combobox`, `slider` |
 | Resizable layout cells (splitters) | fixed cell sizes | `layout` resizable cells |
 | `Popup` / tooltip | `title` attributes | `popup` |
 | `Chart` | — | `chart` |
@@ -55,6 +54,13 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: Form **`combo`** field: searchable select with `multiple`
+  chips and `allow_custom`. Merged as [#32](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/32) but into its stacked
+  base branch; it reaches `main` with [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33).
+- **2026-10-06**: Form field types **`date`, `time`, `datetime-local`, `color`,
+  `range`, `radio`, `toggle`, `checkbox_group`**; `min`/`max` validated;
+  date objects accepted; unknown types raise
+  ([#31](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/31)).
 - **2026-10-06**: `filetransfer.upload` sends the right CSRF token when an app
   uses its own pytincture cookie names (`cookie_namespace`); uploads used to
   403 ([#30](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/30)).

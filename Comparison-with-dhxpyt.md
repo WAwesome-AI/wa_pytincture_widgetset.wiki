@@ -13,7 +13,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `layout` (`Layout`, `MainWindow`) | `Layout`, `MainWindow` | 🟡 | Same idea and `add_*` helpers. No resizable splitters; cells collapse, hide and show. wapyt needs `APP_ENTRYPOINT` because pyTincture only auto-detects dhxpyt's `MainWindow`. |
 | `grid` | `DataTable` | 🟡 | Sort, filter, single/multi selection, context menu, resizable/reorderable columns, drop upload. No inline cell editing, frozen columns, row spans, footer rows or export. |
 | `tree` | `Tree` | ✅ | Filter box, context menus by node kind and flags, persisted expansion. No drag-and-drop or checkboxes. |
-| `form` | `Form` | 🟡 | Text, password, email, number, URL, textarea, select, checkbox, hidden. See the field table below. |
+| `form` | `Form` | 🟡 | Text-like inputs, textarea, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, range. No file, avatar or toggle-group fields. See the field table below. |
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |
 | `sidebar` | `Sidebar` | 🟡 | Flat items with icons and badges, collapsible. No nested menus, separators or spacers. |
 | `window` | `ModalWindow` | 🟡 | Modal dialog only. No movable, resizable or non-modal windows. |
@@ -24,12 +24,12 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `message` (alert/confirm/toast) | `message` | ✅ | Toasts plus awaitable `alert` / `confirm` / `prompt`; see [Message](Message). |
 | `pagination` | — | ❌ | |
 | `popup` | — | ❌ | No anchored popups or tooltips beyond `title`. |
-| `calendar` | — | ❌ | No date picker, standalone or as a form field. |
-| `timepicker` | — | ❌ | |
-| `colorpicker` | — | ❌ | |
-| `combobox` | — | ❌ | Form `select` only; no search-as-you-type or multi-select. |
+| `calendar` | `Form` `date` field | 🟡 | The browser's native date picker, as a form field only. No standalone month view with events. |
+| `timepicker` | `Form` `time` field | 🟡 | Native picker, as a form field only. |
+| `colorpicker` | `Form` `color` field | 🟡 | Native picker, as a form field only. |
+| `combobox` | `Form` `combo` field | 🟡 | Search as you type, multi-select chips and custom values, as a form field only (on `main` with [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33)). |
 | `listbox` | — | 🟡 | `DataTable` with one column covers most uses. |
-| `slider` | — | ❌ | |
+| `slider` | `Form` `range` field | 🟡 | Native slider with a value readout, as a form field only. |
 | `chart` | — | ❌ | |
 | `kanban` | — | ❌ | |
 | `ribbon` | — | ❌ | |
@@ -52,14 +52,15 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `ButtonConfig` | 🟡 submit/cancel buttons only (`submit_text`, `cancel_text`) |
 | `FieldsetConfig`, `ContainerConfig`, `SpacerConfig` | 🟡 multi-column layout through `columns` and `span` |
 | `TextConfig` | 🟡 a `help` line under a field |
-| `ComboConfig` | ❌ |
-| `CheckboxGroupConfig` | ❌ |
-| `RadioGroupConfig` | ❌ |
-| `ToggleConfig`, `ToggleGroupConfig` | ❌ |
-| `DatepickerConfig` | ❌ |
-| `TimepickerConfig` | ❌ |
-| `ColorpickerConfig` | ❌ |
-| `SliderConfig` | ❌ |
+| `ComboConfig` | ✅ `combo` (`multiple`, `allow_custom`) |
+| `CheckboxGroupConfig` | ✅ `checkbox_group` |
+| `RadioGroupConfig` | ✅ `radio` |
+| `ToggleConfig` | ✅ `toggle` |
+| `ToggleGroupConfig` | ❌ |
+| `DatepickerConfig` | ✅ `date`, `datetime-local` (native picker) |
+| `TimepickerConfig` | ✅ `time` (native picker) |
+| `ColorpickerConfig` | ✅ `color` (native picker) |
+| `SliderConfig` | ✅ `range` |
 | `AvatarConfig` | ❌ |
 | `SimpleVaultConfig` (file upload) | 🟡 `filetransfer.pick_files` + `upload`, outside the form |
 
