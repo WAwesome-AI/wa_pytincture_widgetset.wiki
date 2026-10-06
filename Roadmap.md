@@ -5,7 +5,7 @@ built on wapyt hand-roll today. Counts are matching lines in each app's UI modul
 
 When one ships, move it to the shipped table in the [Widget Catalog](Widget-Catalog).
 
-**Shipped from this list:** [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu), [ProgressBar](ProgressBar), the [Form](Form) field types, [Pagination](Pagination), [resizable layout cells](Layout-and-MainWindow#resizable-cells) and [Popup and tooltips](Popup), all 2026-10-06.
+**Shipped from this list:** [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu), [ProgressBar](ProgressBar), the [Form](Form) field types, [Pagination](Pagination), [resizable layout cells](Layout-and-MainWindow#resizable-cells), [Popup and tooltips](Popup) and DataTable editing, frozen columns and CSV export, all 2026-10-06.
 
 ## Priority 1: the apps are already building these
 
@@ -13,6 +13,8 @@ All four shipped on 2026-10-06: [Message](Message), [Toolbar](Toolbar),
 [ContextMenu](ContextMenu) and [ProgressBar](ProgressBar).
 
 ## Priority 2: common gaps
+
+All shipped on 2026-10-06.
 
 Form field types shipped on 2026-10-06: `date`, `time`, `datetime-local`,
 `color`, `range`, `radio`, `toggle` and `checkbox_group` in
@@ -25,11 +27,12 @@ Also shipped on 2026-10-06: [Pagination](Pagination) ([#34](https://github.com/W
 Follow-ups if an app asks: linking a `Pagination` to a `DataTable` directly
 (today the app calls `page_rows`), and saving splitter sizes for you.
 
-### DataTable: export
-*dhxpyt: `grid` export.* Inline cell editing ([#37](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/37); see
-[DataTable](DataTable#editing-cells)) and frozen columns
-([#38](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/38); see [DataTable](DataTable#frozen-columns)) shipped on
-2026-10-06. Still to do: CSV export of the visible rows.
+DataTable: inline cell editing ([#37](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/37); see
+[DataTable](DataTable#editing-cells)), frozen columns
+([#38](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/38); see [DataTable](DataTable#frozen-columns)) and CSV export
+([#39](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/39); see [DataTable](DataTable#csv-export)). Follow-ups if an
+app asks: footer rows, Excel (.xlsx) export, and editors for the remaining
+Form field types (time, color, combo).
 
 ## Priority 3: when an app needs them
 

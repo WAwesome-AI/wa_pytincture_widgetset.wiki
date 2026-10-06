@@ -1,6 +1,6 @@
 A table of dict rows: sortable, filterable, selectable, editable in place,
-with a right-click menu, resizable, reorderable and frozen columns, and
-drop-to-upload.
+with a right-click menu, resizable, reorderable and frozen columns,
+drop-to-upload, and CSV export.
 
 ```python
 from wapyt import ColumnConfig, DataTableConfig, TableAction
@@ -129,6 +129,39 @@ them.
   when you scroll both ways. The frozen edge has a line, and a shadow once the
   table is scrolled.
 
+## CSV export
+
+```python
+csv_text = table.to_csv()                     # the CSV as a string
+table.export_csv("documents.csv")             # a browser download; returns the row count
+table.export_csv("picked.csv", selected_only=True, columns=["name", "size"])
+```
+
+Added in [#39](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/39). It exports **what the table shows**: the
+filtered, sorted rows, in the current column order, with a select column's
+labels.
+
+| Option | |
+|---|---|
+| `selected_only` | Only the selected rows |
+| `columns` | Column ids to include, in this order (icon columns are left out unless named) |
+| `raw` | Stored values instead of what the cells show |
+| `header` | Include the header row (default on) |
+| `delimiter` | One character, default `,` |
+| `safe` | Default on; see below |
+| `bom` | `export_csv` only: a UTF-8 byte-order mark (default on), so Excel reads accented text |
+
+- **Safe to open in a spreadsheet.** With `safe` on, text that Excel or Sheets
+  would run as a formula (starting with `=`, `+`, `-`, `@`, a tab or a carriage
+  return) gets a leading `'`, so a malicious value from a database cannot run
+  when someone opens the file. Numbers, including negative ones, are left
+  alone.
+- Standard CSV quoting (commas, quotes, line breaks, leading or trailing
+  spaces) and CRLF line ends; booleans as `true` / `false`, empty values empty.
+- The download is built in the browser, with no server round trip. For
+  exports bigger than what is loaded (every document a query matches), build
+  the file on the server and use [File Transfer](File-Transfer).
+
 ## Events
 
 | Method | Payload |
@@ -151,11 +184,11 @@ Dropped files: read the handles with `get_dropped_files()` and pass them to
 `move_column`, `get_selected_ids`, `get_selected_rows`, `select`,
 `clear_selection`, `sort`, `set_filter`, `set_busy`, `set_empty_text`,
 `set_cell`, `set_cell_error`, `edit_cell`, `cancel_edit`, `set_frozen_columns`,
-`destroy`.
+`to_csv`, `export_csv`, `destroy`.
 
 Selecting rows updates them in place without redrawing the table (since
 [#37](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/37)), so focus and row positions hold steady while you click.
 
 ## Not yet
 
-No footer rows or export yet; see the [Roadmap](Roadmap).
+No footer rows or row spans; see the [Roadmap](Roadmap).
