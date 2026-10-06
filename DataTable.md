@@ -34,6 +34,14 @@ see how Monguana points every column's `sort_by` at a hidden rank key.
   `row[key + "_title"]` is its tooltip.
 - `ellipsis` (default on): truncate with a tooltip.
 
+## Context menu
+
+`TableAction(id, label, icon, danger, separator)` entries in
+`context_actions`. Right-clicking a selected row keeps a multi-selection;
+right-clicking any other row selects just that row. The menu is a [ContextMenu](ContextMenu): ↑/↓, Home/End and Enter work,
+Escape closes it, Shift+F10 or the Menu key opens it from the keyboard, and focus
+returns to where it was.
+
 ## Table options
 
 | `DataTableConfig` | |

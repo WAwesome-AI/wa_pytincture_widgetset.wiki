@@ -40,6 +40,13 @@ tree.on_action(lambda p: handle(p["action"], p["id"]))
 - `requires=[...]`: only on nodes whose `data["flags"]` holds **every** name.
   For per-node capabilities. A node without `flags` shows no `requires` entry.
 - Separators between hidden groups, or first or last, hide themselves.
+- Action ids may repeat (two `delete` entries for different kinds); each is
+  reported as its own `id`.
+- Right-clicking a node selects it.
+
+The menu is a [ContextMenu](ContextMenu): ↑/↓, Home/End and Enter work,
+Escape closes it, Shift+F10 or the Menu key opens it from the keyboard, and focus
+returns to where it was.
 
 ## Events
 

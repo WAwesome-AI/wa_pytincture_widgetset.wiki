@@ -9,12 +9,6 @@ When one ships, move it to the shipped table in the [Widget Catalog](Widget-Cata
 
 ## Priority 1: the apps are already building these
 
-### Tree, DataTable and Terminal menus on `ContextMenu`
-Each of the three still builds its own right-click menu, with the old
-behaviour: Escape is the only key, there's no focus handling, and each
-instance leaks a document listener. Move them onto [ContextMenu](ContextMenu),
-keeping `TreeAction` / `TableAction` as their public API.
-
 ### `ProgressBar`
 *No dhxpyt equivalent.* IguanaXterm transfers and Monguana jobs draw their own
 progress (9 / 17 lines).

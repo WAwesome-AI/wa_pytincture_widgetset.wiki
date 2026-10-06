@@ -41,7 +41,6 @@ working titles until they ship.
 
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
-| Tree / DataTable / Terminal menus on `ContextMenu` | three copies of menu code | — |
 | `Menu` (menu bar) | — | `menu` |
 | `Pagination` | Monguana's page controls | `pagination` |
 | `ProgressBar` | ad-hoc progress markup for transfers and jobs | — (dhxpyt has none) |
@@ -56,6 +55,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: Tree, DataTable and Terminal right-click menus now use
+  `ContextMenu` (keyboard, focus, ARIA); their APIs are unchanged
+  ([#27](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/27)).
 - **2026-10-06**: Toolbar and ContextMenu separators use new `--wapyt-divider`
   tokens; they were invisible in dark mode
   ([#26](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/26)).

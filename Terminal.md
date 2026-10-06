@@ -47,7 +47,7 @@ terminals feel laggy. The Python wrapper only manages the lifecycle.
 | `ws_url` | Relay endpoint; omit to connect later with `connect()` |
 | `font_family`, `font_size`, `scrollback`, `cursor_blink`, `theme` | Appearance (`TerminalTheme(background, foreground, cursor, cursor_accent, selection_background)`) |
 | `search` | Search addon, Ctrl+F |
-| `clipboard` | Windows Terminal-style copy/paste and a right-click menu; costs sending a literal Ctrl+V |
+| `clipboard` | Windows Terminal-style copy/paste and a right-click [ContextMenu](ContextMenu) (Copy, disabled without a selection; Paste; Select all); costs sending a literal Ctrl+V |
 | `reconnect`, `reconnect_max_attempts`, `reconnect_base_ms` | Exponential backoff |
 | `fit_debounce_ms` | Set ~120 when the pane can be drag-resized, so a drag does not send a PTY resize per frame |
 

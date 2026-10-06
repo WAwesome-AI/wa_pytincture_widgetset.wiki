@@ -95,5 +95,10 @@ there's no room on the right.
 
 `hide()`, `is_open()`, `set_items(items)`, `destroy()`.
 
-Tree, DataTable and Terminal still have their own built-in menus
-(`TreeAction`, `TableAction`). Moving them onto ContextMenu is planned.
+Tree, DataTable and Terminal use ContextMenu for their right-click menus,
+keeping `TreeAction` / `TableAction` as their API.
+
+`ContextMenuConfig(extra={"menuClass": "my-menu", "itemClass": "my-item"})` adds
+class names beside the `wapyt-cmenu` ones, e.g. for test selectors or your own
+CSS. (The built-in widgets also set per-item `data-*` attributes from
+JavaScript; `MenuItem` doesn't expose that.)
