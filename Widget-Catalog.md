@@ -24,12 +24,13 @@ without one are constructed with `container=` or have no DOM of their own.
 | `filetransfer` | `filetransfer` | — (functions) | Native save/open/folder pickers and streaming uploads/downloads | [File Transfer](File-Transfer) |
 | `message` | `message` | — (functions) | Toasts, plus awaitable alert / confirm / prompt dialogs | [Message](Message) |
 | `Toolbar` | `toolbar` | `add_toolbar` | Buttons, toggles, groups, text, separators and spacers; drops to icons when narrow | [Toolbar](Toolbar) |
+| `ContextMenu` | `contextmenu` | — (`attach` / `show_at`) | Right-click menus with icons, shortcuts, danger/disabled items and submenus | [ContextMenu](ContextMenu) |
 
-**14 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+**15 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `ModalConfig`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
-`ToolbarSeparator`, `ToolbarSpacer`, `SidebarConfig`, `SidebarItem`, `ChatConfig`, `ChatAgentConfig`,
+`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `SidebarConfig`, `SidebarItem`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
 `CardPanelCardConfig`, `ResourceBoardConfig`, `ResourceItem`.
 
@@ -40,7 +41,8 @@ working titles until they ship.
 
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
-| `ContextMenu` / `Menu` | per-widget menus in Tree, DataTable and Terminal | `menu`, `ContextMenu` |
+| Tree / DataTable / Terminal menus on `ContextMenu` | three copies of menu code | — |
+| `Menu` (menu bar) | — | `menu` |
 | `Pagination` | Monguana's page controls | `pagination` |
 | `ProgressBar` | ad-hoc progress markup for transfers and jobs | — (dhxpyt has none) |
 | Form field types: date, time, radio, toggle, slider, combo | plain text inputs | `form` controls, `calendar`, `timepicker`, `combobox`, `slider` |
@@ -54,6 +56,8 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: **`ContextMenu`** added
+  ([#25](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/25)).
 - **2026-10-06**: **`Toolbar`** added
   ([#24](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/24)).
 - **2026-10-06**: `message.prompt(..., password=True)` masks the input

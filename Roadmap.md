@@ -5,18 +5,15 @@ built on wapyt hand-roll today. Counts are matching lines in each app's UI modul
 
 When one ships, move it to the shipped table in the [Widget Catalog](Widget-Catalog).
 
-**Shipped from this list:** [Message](Message) (toasts and dialogs) and [Toolbar](Toolbar), both 2026-10-06.
+**Shipped from this list:** [Message](Message) (toasts and dialogs), [Toolbar](Toolbar) and [ContextMenu](ContextMenu), all 2026-10-06.
 
 ## Priority 1: the apps are already building these
 
-### `ContextMenu`
-*dhxpyt: `menu`, `ContextMenu` (0.9.19).* Tree, DataTable and Terminal each
-build their own right-click menu with the same separator and danger logic.
-
-- A standalone `ContextMenu(items).show_at(x, y)` / `.attach(element)`, items
-  with icons, shortcuts, danger, separators and submenus.
-- Then move the three widgets onto it, keeping `TreeAction` / `TableAction` as
-  the public API.
+### Tree, DataTable and Terminal menus on `ContextMenu`
+Each of the three still builds its own right-click menu, with the old
+behaviour: Escape is the only key, there's no focus handling, and each
+instance leaks a document listener. Move them onto [ContextMenu](ContextMenu),
+keeping `TreeAction` / `TableAction` as their public API.
 
 ### `ProgressBar`
 *No dhxpyt equivalent.* IguanaXterm transfers and Monguana jobs draw their own

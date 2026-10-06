@@ -20,7 +20,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `chat` | `Chat` | ✅➕ | wapyt's is much larger: multiple chats with persistence, model picker, artifact panel, push-to-talk and hands-free voice capture. |
 | `cardpanel` | `CardPanel` | ✅ | Searchable card grid with templates. |
 | `toolbar` | `Toolbar` | ✅ | Buttons, toggles, one-of-several groups, text, badges, an icon-only compact mode; see [Toolbar](Toolbar). |
-| `menu`, `ContextMenu` (0.9.19) | — | ❌ | Context menus exist only inside Tree, DataTable and Terminal. |
+| `menu`, `ContextMenu` (0.9.19) | `ContextMenu` | 🟡 | Right-click menus with submenus; see [ContextMenu](ContextMenu). No menu bar yet. |
 | `message` (alert/confirm/toast) | `message` | ✅ | Toasts plus awaitable `alert` / `confirm` / `prompt`; see [Message](Message). |
 | `pagination` | — | ❌ | |
 | `popup` | — | ❌ | No anchored popups or tooltips beyond `title`. |
