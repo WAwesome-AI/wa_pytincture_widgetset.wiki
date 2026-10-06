@@ -55,8 +55,8 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 Record widget additions here, newest first.
 
 - **2026-10-06**: Form **`combo`** field: searchable select with `multiple`
-  chips and `allow_custom`. Merged as [#32](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/32) but into its stacked
-  base branch; it reaches `main` with [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33).
+  chips and `allow_custom` ([#32](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/32), on `main` via
+  [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33)).
 - **2026-10-06**: Form field types **`date`, `time`, `datetime-local`, `color`,
   `range`, `radio`, `toggle`, `checkbox_group`**; `min`/`max` validated;
   date objects accepted; unknown types raise

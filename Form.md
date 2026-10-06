@@ -79,9 +79,6 @@ date even though the picker shows the browser's locale format. Pass
 
 ## Combo
 
-> Lands on `main` with [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33). Until that merges, `main` has every
-> other field type here but not `combo`.
-
 A select you can type into, for long lists and for tag-style picks.
 
 ```python

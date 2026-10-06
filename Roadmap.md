@@ -16,8 +16,7 @@ All four shipped on 2026-10-06: [Message](Message), [Toolbar](Toolbar),
 
 Form field types shipped on 2026-10-06: `date`, `time`, `datetime-local`,
 `color`, `range`, `radio`, `toggle` and `checkbox_group` in
-[#31](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/31), and `combo` in [#32](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/32), which reaches `main`
-with [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33). Follow-ups if an app asks: combo options loaded from
+[#31](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/31), and `combo` in [#32](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/32) / [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33). Follow-ups if an app asks: combo options loaded from
 the server as you type, and a toggle group.
 
 ### `Pagination`

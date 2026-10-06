@@ -27,7 +27,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `calendar` | `Form` `date` field | 🟡 | The browser's native date picker, as a form field only. No standalone month view with events. |
 | `timepicker` | `Form` `time` field | 🟡 | Native picker, as a form field only. |
 | `colorpicker` | `Form` `color` field | 🟡 | Native picker, as a form field only. |
-| `combobox` | `Form` `combo` field | 🟡 | Search as you type, multi-select chips and custom values, as a form field only (on `main` with [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33)). |
+| `combobox` | `Form` `combo` field | 🟡 | Search as you type, multi-select chips and custom values, as a form field only. |
 | `listbox` | — | 🟡 | `DataTable` with one column covers most uses. |
 | `slider` | `Form` `range` field | 🟡 | Native slider with a value readout, as a form field only. |
 | `chart` | — | ❌ | |
