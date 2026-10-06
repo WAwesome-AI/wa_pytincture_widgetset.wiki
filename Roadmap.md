@@ -39,7 +39,7 @@ Form field types (time, color, combo).
 | Candidate | dhxpyt | Notes |
 |---|---|---|
 | `Chart` | `chart` | pyTincture's CSP (`script-src 'self'`) means vendoring a library; prefer small dependency-free SVG charts (line, bar, pie, sparkline) |
-| `Calendar` (standalone) | `calendar` | After the date field; month view with events |
+| `Scheduler` (was "standalone `Calendar`") | `calendar` (picker only) | **Spec written: [Scheduler spec](Spec-Scheduler).** Day / week / month / agenda views with drag-and-drop appointments; a mini month picker could ship first |
 | Movable `Window` | `window` | Non-modal, draggable, resizable |
 | `Kanban` | `kanban` | Columns of draggable cards; could build on `CardPanel` |
 | Tree drag-and-drop and checkboxes | `tree` | Reorder and multi-check |

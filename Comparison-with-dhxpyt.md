@@ -24,7 +24,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `message` (alert/confirm/toast) | `message` | ✅ | Toasts plus awaitable `alert` / `confirm` / `prompt`; see [Message](Message). |
 | `pagination` | `Pagination` | ✅ | Page box or numbered buttons, page sizes, summary, unknown totals; see [Pagination](Pagination). |
 | `popup` | `Popup`, `tooltip` | ✅ | Anchored popover plus styled tooltips across the widgets; see [Popup](Popup). |
-| `calendar` | `Form` `date` field | 🟡 | The browser's native date picker, as a form field only. No standalone month view with events. |
+| `calendar` | `Form` `date` field | 🟡 | The browser's native date picker, as a form field only. A drag-and-drop `Scheduler` is specced: see [Spec: Scheduler](Spec-Scheduler). |
 | `timepicker` | `Form` `time` field | 🟡 | Native picker, as a form field only. |
 | `colorpicker` | `Form` `color` field | 🟡 | Native picker, as a form field only. |
 | `combobox` | `Form` `combo` field | 🟡 | Search as you type, multi-select chips and custom values, as a form field only. |

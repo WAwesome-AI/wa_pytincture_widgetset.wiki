@@ -33,6 +33,7 @@
 **Planning**
 - [Comparison with dhxpyt](Comparison-with-dhxpyt)
 - [Roadmap](Roadmap)
+- [Spec: Scheduler](Spec-Scheduler)
 
 **Contributing**
 - [Development](Development)
