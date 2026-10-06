@@ -4,7 +4,7 @@ commercial DHTMLX Suite (0.9.18 is the release pyTincture 1.0 locks; 0.9.19 adds
 different, smaller API. This page maps every dhxpyt module to its wapyt
 counterpart. Gaps feed the [Roadmap](Roadmap).
 
-**Key:** ✅ equivalent · 🟡 partial or different shape · ❌ missing · ➕ wapyt only
+**Key:** ✅ equivalent · 🟡 partial or different shape · ❌ missing · ⭐ wapyt only, or well beyond dhxpyt
 
 ## Widgets
 
@@ -17,7 +17,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |
 | `sidebar` | `Sidebar` | 🟡 | Flat items with icons and badges, collapsible. No nested menus, separators or spacers. |
 | `window` | `ModalWindow` | 🟡 | Modal dialog only. No movable, resizable or non-modal windows. |
-| `chat` | `Chat` | ✅➕ | wapyt's is much larger: multiple chats with persistence, model picker, artifact panel, push-to-talk and hands-free voice capture. |
+| `chat` | `Chat` | ✅⭐ | wapyt's is much larger: multiple chats with persistence, model picker, artifact panel, push-to-talk and hands-free voice capture. |
 | `cardpanel` | `CardPanel` | ✅ | Searchable card grid with templates. |
 | `toolbar` | `Toolbar` | ✅ | Buttons, toggles, one-of-several groups, text, badges, an icon-only compact mode; see [Toolbar](Toolbar). |
 | `menu`, `ContextMenu` (0.9.19) | `ContextMenu` | 🟡 | Right-click menus with submenus; see [ContextMenu](ContextMenu). No menu bar yet. |
@@ -36,10 +36,10 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `cardflow` | — | 🟡 | `ResourceBoard` and `CardPanel` cover the card-list cases. |
 | `theme` (module) | `MainWindow.set_theme`, `--wapyt-*` tokens | 🟡 | Light/dark via `data-wapyt-theme`; font via `--wapyt-font-family`. |
 | `gpu` (WebGPU helper) | — | ❌ | Not a widget; out of scope. |
-| — | `Terminal` | ➕ | xterm.js + WebSocket relay. |
-| — | `ResourceBoard` | ➕ | Master/detail browser. |
-| — | `filetransfer` | ➕ | Native pickers and streaming transfers. |
-| — | `ProgressBar` | ➕ | Progress bars and static `progress_html`; dhxpyt has none. |
+| — | `Terminal` | ⭐ | xterm.js + WebSocket relay. |
+| — | `ResourceBoard` | ⭐ | Master/detail browser. |
+| — | `filetransfer` | ⭐ | Native pickers and streaming transfers. |
+| — | `ProgressBar` | ⭐ | Progress bars and static `progress_html`; dhxpyt has none. |
 
 ## Form fields
 
