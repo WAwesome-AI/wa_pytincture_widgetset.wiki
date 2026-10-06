@@ -37,7 +37,7 @@ when they're missing, rather than silently falling back to
 | `save_file(handle_id, url, transfer_id, on_progress)` | Stream a URL into a picked file |
 | `save_into(folder_id, relative_path, url, ...)` | Into a picked folder, creating subfolders |
 | `exists(folder_id, name)` | Check before `save_into` overwrites |
-| `upload(url, file_id, fields, transfer_id, on_progress)` | Multipart POST with progress; pyTincture's CSRF token is attached |
+| `upload(url, file_id, fields, transfer_id, on_progress)` | Multipart POST with progress; pyTincture's CSRF token is attached, including under a custom `cookie_namespace` |
 | `adopt(file)` | Register a dropped `File` (see [DataTable](DataTable) `on_drop`) for `upload` |
 | `resume(transfer_id)` | Continue a download that lost its connection (`Range` + `If-Range`) |
 | `cancel(transfer_id)` · `release(handle_id)` · `release_all()` | Control and cleanup |

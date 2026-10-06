@@ -55,6 +55,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: `filetransfer.upload` sends the right CSRF token when an app
+  uses its own pytincture cookie names (`cookie_namespace`); uploads used to
+  403 ([#30](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/30)).
 - **2026-10-06**: Every widget returns `None` instead of Pyodide's `JsNull` in
   event payloads and getters; Layout events arrive as dicts
   ([#29](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/29)).
