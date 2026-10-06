@@ -55,6 +55,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: Every widget returns `None` instead of Pyodide's `JsNull` in
+  event payloads and getters; Layout events arrive as dicts
+  ([#29](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/29)).
 - **2026-10-06**: **`ProgressBar`** and `progress_html` added
   ([#28](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/28)).
 - **2026-10-06**: Tree, DataTable and Terminal right-click menus now use

@@ -11,7 +11,7 @@
 | A form vanished from a modal | `set_content()` replaces the body. Mount with `container=modal.body`. |
 | A `body` font rule does nothing | Layouts and modals read `--wapyt-font-family`; set it on `:root`. |
 | Button labels overlap; icons show as words | A ligature icon font. Use MDI classes and remove the font `<link>`. |
-| `if el is None:` never fires | JS `null` is `JsNull`, not `None`. Test truthiness. |
+| `if el is None:` never fires on a DOM lookup | `js.document.getElementById(...)` returns JS `null` as `JsNull`, not `None`. Test truthiness. (wapyt widget payloads and getters already give real `None`.) |
 | An async handler fails silently | `ensure_future` swallows exceptions. Wrap the coroutine (see [Events and Async](Events-and-Async)). |
 | BFF data written in one call is gone in the next | State in BFF module globals; the module re-executes per call. |
 | Chat history lost on reload | `ChatConfig(storage_key=...)` unset. |

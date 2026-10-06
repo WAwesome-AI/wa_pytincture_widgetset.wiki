@@ -53,8 +53,13 @@ in an ordinary module the BFF imports by name.
 
 ## Pyodide gotchas
 
-- JS `null` arrives as **`JsNull`, which is not `None`**. `if el is None:`
-  never fires; test truthiness (`if not el:`).
+- **wapyt payloads and getters give real `None`** for JS `null` (since
+  [#29](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/29)).
+- **Your own JS calls don't.** In code that calls the DOM or JS directly, JS
+  `null` arrives as **`JsNull`, which is not `None`**:
+  `js.document.getElementById("x")` returns `JsNull` when the element is missing,
+  and `if el is None:` never fires. Test truthiness (`if not el:`), or pass the
+  value through `wapyt._runtime.to_plain()`.
 - A missing JS property raises `AttributeError` instead of returning
   `undefined`. Use `getAttribute()` or `hasattr()` rather than
   `element.dataset.foo`.
