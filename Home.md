@@ -17,6 +17,7 @@ Apps built on it: [Monguana](https://github.com/El-Iguana/monguana_wapyt)
 | See every widget at a glance | [Widget Catalog](Widget-Catalog) |
 | Lay out a page and mount widgets | [Layout and MainWindow](Layout-and-MainWindow) |
 | Handle events and call the backend | [Events and Async](Events-and-Async) |
+| Show a toast or ask for confirmation | [Message](Message) |
 | Change colours, fonts, icons | [Theming and Icons](Theming-and-Icons) |
 | Put user or model data on screen safely | [Security and Escaping](Security-and-Escaping) |
 | Move from dhxpyt, or find what wapyt lacks | [Comparison with dhxpyt](Comparison-with-dhxpyt) |

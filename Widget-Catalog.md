@@ -6,7 +6,7 @@ Everything is importable from the package root (`from wapyt import Tree, ...`).
 "Mount" is the `Layout` helper that places it in an existing cell; widgets
 without one are constructed with `container=` or have no DOM of their own.
 
-## Shipped (wapyt 0.1.0)
+## Shipped
 
 | Widget | Module | Mount | What it is | Page |
 |---|---|---|---|---|
@@ -22,8 +22,9 @@ without one are constructed with `container=` or have no DOM of their own.
 | `CardPanel` | `cardpanel` | `add_cardpanel` | Searchable, template-driven card grid | [CardPanel](CardPanel) |
 | `ResourceBoard` | `resourceboard` | `add_resourceboard` | Master/detail list with a templated detail pane | [ResourceBoard](ResourceBoard) |
 | `filetransfer` | `filetransfer` | — (functions) | Native save/open/folder pickers and streaming uploads/downloads | [File Transfer](File-Transfer) |
+| `message` | `message` | — (functions) | Toasts, plus awaitable alert / confirm / prompt dialogs | [Message](Message) |
 
-**12 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+**13 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `ModalConfig`, `TabWidgetConfig`,
 `TabConfig`, `SidebarConfig`, `SidebarItem`, `ChatConfig`, `ChatAgentConfig`,
@@ -37,7 +38,6 @@ working titles until they ship.
 
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
-| `Message` (toast, alert, confirm, prompt) | hand-rolled `_toast()` in Monguana and IguanaXterm; native `window.confirm()` | `message` |
 | `Toolbar` | hand-built toolbar HTML in Monguana and IguanaXterm | `toolbar` |
 | `ContextMenu` / `Menu` | per-widget menus in Tree, DataTable and Terminal | `menu`, `ContextMenu` |
 | `Pagination` | Monguana's page controls | `pagination` |
@@ -53,6 +53,8 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: **`message`** added: toasts and alert / confirm / prompt
+  dialogs ([#22](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/22)).
 - **2026-10-06**: `CardPanel` defaults are generic (empty title and
   description, "Search…", "Add"). Layouts and modals take their font from
   `--wapyt-font-family`. `Chat.on_send` is documented as `{id, text, message}`.

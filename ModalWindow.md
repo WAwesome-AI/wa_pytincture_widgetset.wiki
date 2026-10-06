@@ -38,5 +38,5 @@ The modal is mounted on `<body>`, outside any layout, and takes its font from
 
 ## Not yet
 
-No movable, resizable or non-modal windows, and no built-in alert/confirm
-dialogs; see `Message` on the [Roadmap](Roadmap).
+No movable, resizable or non-modal windows; see the [Roadmap](Roadmap). For
+alert, confirm and prompt dialogs, use [Message](Message).

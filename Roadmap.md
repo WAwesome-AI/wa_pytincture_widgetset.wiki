@@ -5,20 +5,9 @@ built on wapyt hand-roll today. Counts are matching lines in each app's UI modul
 
 When one ships, move it to the shipped table in the [Widget Catalog](Widget-Catalog).
 
+**Shipped from this list:** [Message](Message) (toasts and dialogs, 2026-10-06).
+
 ## Priority 1: the apps are already building these
-
-### `Message`: toast, alert, confirm, prompt
-*dhxpyt: `message`.* Monguana and IguanaXterm each define their own `_toast()`
-(64 / 55 lines mention toasts), and both call the browser's blocking
-`window.confirm()` (9 / 5 times), which can't be styled, freezes the page and is
-suppressed in some embedded browsers.
-
-- `message.toast(text, kind="info" | "success" | "warning" | "error", timeout_ms=4000)`.
-- `await message.confirm(title, text, ok="Delete", danger=True) -> bool`,
-  `await message.alert(...)`, `await message.prompt(...) -> str | None`. Async so
-  callers can `await` them inside a `spawn`ed coroutine. Built on `ModalWindow`.
-- One toast stack per page, mounted on `<body>`. Text only: messages are set
-  with `textContent`.
 
 ### `Toolbar`
 *dhxpyt: `toolbar`.* Both Monguana and IguanaXterm build toolbars from HTML

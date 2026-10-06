@@ -17,6 +17,7 @@
 - [CardPanel](CardPanel)
 - [ResourceBoard](ResourceBoard)
 - [File Transfer](File-Transfer)
+- [Message](Message)
 
 **Guides**
 - [Events and Async](Events-and-Async)

@@ -21,7 +21,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `cardpanel` | `CardPanel` | ✅ | Searchable card grid with templates. |
 | `toolbar` | — | ❌ | Apps build toolbars from HTML. |
 | `menu`, `ContextMenu` (0.9.19) | — | ❌ | Context menus exist only inside Tree, DataTable and Terminal. |
-| `message` (alert/confirm/toast) | — | ❌ | Apps hand-roll toasts and call `window.confirm()`. |
+| `message` (alert/confirm/toast) | `message` | ✅ | Toasts plus awaitable `alert` / `confirm` / `prompt`; see [Message](Message). |
 | `pagination` | — | ❌ | |
 | `popup` | — | ❌ | No anchored popups or tooltips beyond `title`. |
 | `calendar` | — | ❌ | No date picker, standalone or as a form field. |
