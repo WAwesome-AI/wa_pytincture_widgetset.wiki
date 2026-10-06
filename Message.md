@@ -49,13 +49,15 @@ The dialogs are **coroutines**: await them from an async handler, scheduled with
 |---|---|
 | `await message.alert(text, title=None, ok_text="OK")` | `None` once acknowledged |
 | `await message.confirm(text, title=None, ok_text="OK", cancel_text="Cancel", danger=False)` | `True` only for OK |
-| `await message.prompt(text, title=None, value="", placeholder=None, ok_text="OK", cancel_text="Cancel")` | the text, `""` for an empty answer, or `None` when cancelled |
+| `await message.prompt(text, title=None, value="", placeholder=None, ok_text="OK", cancel_text="Cancel", password=False)` | the text, `""` for an empty answer, or `None` when cancelled |
 
 - **Cancel, Escape and a click outside never confirm.** For an alert they
   acknowledge it.
 - **`danger=True`** styles OK as destructive and puts the initial focus on
   Cancel, so pressing Enter can't destroy anything.
 - In a prompt, the text starts selected and Enter submits.
+- `password=True` masks a prompt's input and sets `autocomplete="new-password"`,
+  so the browser doesn't fill a saved password into a reset field.
 - Tab stays inside the dialog, and focus returns to whatever had it before.
   Dialogs can stack; only the topmost one handles keys.
 - Validate a prompt's answer yourself, and again on the server if it matters.

@@ -53,6 +53,8 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: `message.prompt(..., password=True)` masks the input
+  ([#23](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/23)).
 - **2026-10-06**: **`message`** added: toasts and alert / confirm / prompt
   dialogs ([#22](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/22)).
 - **2026-10-06**: `CardPanel` defaults are generic (empty title and
