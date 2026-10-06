@@ -4,7 +4,19 @@ commercial DHTMLX Suite (0.9.18 is the release pyTincture 1.0 locks; 0.9.19 adds
 different, smaller API. This page maps every dhxpyt module to its wapyt
 counterpart. Gaps feed the [Roadmap](Roadmap).
 
-**Key:** ✅ equivalent · 🟡 partial or different shape · ❌ missing · ⭐ wapyt only, or well beyond dhxpyt
+**Key:** ✅ equivalent · 🟡 partial · 🔷 different shape · ❌ missing · ⭐ wapyt only, or well beyond dhxpyt
+
+- **🟡 Partial:** wapyt has *the same kind of thing*, but specific options,
+  methods or events are missing. Closing the gap means adding those features
+  to the existing widget; each one is listed under [Gaps by row](#gaps-by-row).
+- **🔷 Different shape:** wapyt meets the need through *a different kind of
+  thing*: a form field instead of a standalone widget, the browser's native
+  control, another wapyt widget, or app CSS. More options will not close it;
+  the question is whether wapyt should also offer the dhxpyt shape.
+- A row can be both (🟡🔷).
+
+Reviewed against dhxpyt's configs, wrappers and events on 2026-10-06. Gaps
+chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review).
 
 ## Widgets
 
@@ -16,25 +28,25 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `form` | `Form` | 🟡 | Text-like inputs, textarea, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, range. No file, avatar or toggle-group fields. See the field table below. |
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |
 | `sidebar` | `Sidebar` | ✅ | Icons, badges, nested groups (a flyout when collapsed), headings, separators, spacers, keyboard navigation; see [Sidebar](Sidebar). |
-| `window` | `ModalWindow` | 🟡 | Modal dialog only. No movable, resizable or non-modal windows. |
+| `window` | `ModalWindow` | 🟡 | Modal dialog only, and it fires no events. No movable, resizable or non-modal windows. |
 | `chat` | `Chat` | ✅⭐ | wapyt's is much larger: multiple chats with persistence, model picker, artifact panel, push-to-talk and hands-free voice capture. |
 | `cardpanel` | `CardPanel` | ✅ | Searchable card grid with templates. |
 | `toolbar` | `Toolbar` | ✅ | Buttons, toggles, one-of-several groups, text, badges, an icon-only compact mode; see [Toolbar](Toolbar). |
-| `menu`, `ContextMenu` (0.9.19) | `ContextMenu` | 🟡 | Right-click menus with submenus; see [ContextMenu](ContextMenu). No menu bar yet. |
+| `menu`, `ContextMenu` (0.9.19) | `ContextMenu` | 🟡 | Right-click menus with submenus; see [ContextMenu](ContextMenu). No menu bar, persistent item state, checked items or counts. |
 | `message` (alert/confirm/toast) | `message` | ✅ | Toasts plus awaitable `alert` / `confirm` / `prompt`; see [Message](Message). |
 | `pagination` | `Pagination` | ✅ | Page box or numbered buttons, page sizes, summary, unknown totals; see [Pagination](Pagination). |
 | `popup` | `Popup`, `tooltip` | ✅ | Anchored popover plus styled tooltips across the widgets; see [Popup](Popup). |
-| `calendar` | `Form` `date` field | 🟡 | The browser's native date picker, as a form field only. A drag-and-drop `Scheduler` is specced: see [Spec: Scheduler](Spec-Scheduler). |
-| `timepicker` | `Form` `time` field | 🟡 | Native picker, as a form field only. |
-| `colorpicker` | `Form` `color` field | 🟡 | Native picker, as a form field only. |
-| `combobox` | `Form` `combo` field | 🟡 | Search as you type, multi-select chips and custom values, as a form field only. |
-| `listbox` | — | 🟡 | `DataTable` with one column covers most uses. |
-| `slider` | `Form` `range` field | 🟡 | Native slider with a value readout, as a form field only. |
+| `calendar` | `Form` `date` field | 🟡🔷 | The browser's native date picker, as a form field only. A drag-and-drop `Scheduler` is specced: see [Spec: Scheduler](Spec-Scheduler). |
+| `timepicker` | `Form` `time` field | 🔷 | The browser's time field, as a form field only. |
+| `colorpicker` | `Form` `color` field | 🔷 | The browser's colour field, as a form field only. No palettes or transparency. |
+| `combobox` | `Form` `combo` field | 🟡🔷 | Search as you type, multi-select chips and custom values, as a form field only. |
+| `listbox` | `DataTable` | 🔷 | A one-column `DataTable` covers most uses; no drag-and-drop between lists. |
+| `slider` | `Form` `range` field | 🟡🔷 | Native slider with a value readout, as a form field only. |
 | `chart` | — | ❌ | |
 | `kanban` | — | ❌ | |
 | `ribbon` | — | ❌ | |
-| `cardflow` | — | 🟡 | `ResourceBoard` and `CardPanel` cover the card-list cases. |
-| `theme` (module) | `MainWindow.set_theme`, `--wapyt-*` tokens | 🟡 | Light/dark via `data-wapyt-theme`; font via `--wapyt-font-family`. |
+| `cardflow` | `CardPanel`, `ResourceBoard` | 🔷 | A searchable card grid and a master/detail board cover the card-list cases; no sortable, groupable, expand-in-place row cards. |
+| `theme` (module) | `MainWindow.set_theme`, `--wapyt-*` tokens | 🟡🔷 | Light/dark via `data-wapyt-theme`; font via `--wapyt-font-family`. |
 | `gpu` (WebGPU helper) | — | ❌ | Not a widget; out of scope. |
 | — | `Terminal` | ⭐ | xterm.js + WebSocket relay. |
 | — | `ResourceBoard` | ⭐ | Master/detail browser. |
@@ -50,19 +62,115 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `SelectConfig` | ✅ `select` |
 | `CheckboxConfig` | ✅ `checkbox` |
 | `ButtonConfig` | 🟡 submit/cancel buttons only (`submit_text`, `cancel_text`) |
-| `FieldsetConfig`, `ContainerConfig`, `SpacerConfig` | 🟡 multi-column layout through `columns` and `span` |
-| `TextConfig` | 🟡 a `help` line under a field |
-| `ComboConfig` | ✅ `combo` (`multiple`, `allow_custom`) |
-| `CheckboxGroupConfig` | ✅ `checkbox_group` |
+| `FieldsetConfig`, `ContainerConfig`, `SpacerConfig` | 🟡 multi-column layout through `columns` and `span`; Container is 🔷 (put the widget next to the form) |
+| `TextConfig` | 🟡 a `help` line under a field, or a `readonly` text field |
+| `ComboConfig` | 🟡 `combo` (`multiple`, `allow_custom`); no item template, select-all or virtual list |
+| `CheckboxGroupConfig` | ✅ `checkbox_group` (no per-option disabled) |
 | `RadioGroupConfig` | ✅ `radio` |
-| `ToggleConfig` | ✅ `toggle` |
+| `ToggleConfig` | 🔷 `toggle` is a switch; dhxpyt's is a pressable button with on/off text and icons |
 | `ToggleGroupConfig` | ❌ |
-| `DatepickerConfig` | ✅ `date`, `datetime-local` (native picker) |
-| `TimepickerConfig` | ✅ `time` (native picker) |
-| `ColorpickerConfig` | ✅ `color` (native picker) |
-| `SliderConfig` | ✅ `range` |
+| `DatepickerConfig` | 🔷 `date`, `datetime-local` (native picker); see the `calendar` gaps |
+| `TimepickerConfig` | 🔷 `time` (native picker) |
+| `ColorpickerConfig` | 🔷 `color` (native picker) |
+| `SliderConfig` | 🟡🔷 `range`; no two-thumb range or ticks |
 | `AvatarConfig` | ❌ |
-| `SimpleVaultConfig` (file upload) | 🟡 `filetransfer.pick_files` + `upload`, outside the form |
+| `SimpleVaultConfig` (file upload) | 🔷 `filetransfer.pick_files` + `upload`, outside the form |
+
+## Gaps by row
+
+What each 🟡 / 🔷 row lacks, most useful first. Pure DHTMLX plumbing (`css`,
+`paint`, `destructor` and similar) is left out.
+
+### Patterns across rows
+
+- **No veto events.** dhxpyt's `before*` events (`beforeChange`,
+  `beforeHide`, `beforeEditEnd`…) can cancel an action. wapyt lets the action
+  happen and lets the app put it back (`set_cell` + `set_cell_error`,
+  `Pagination.set_total`), which suits a BFF that has the final say. This is
+  wapyt's shape, not a gap per widget.
+- **Native controls.** The date, time, colour and range fields use the
+  browser's own control: mobile pickers, accessibility and locale formats come
+  free, but nothing *inside* the picker can be changed (ranges, disabled days,
+  palettes, two thumbs). Those need a custom widget, likely in a [Popup](Popup).
+
+### `grid` → DataTable (🟡)
+Hide/show columns (`hidden`, `is_column_hidden`) · a filter per column header
+· `scroll_to(row, column)` · row and cell CSS hooks (`rowCss`, `add_row_css`;
+an undocumented `row["_class"]` exists) · row drag-and-drop · cell templates
+and column `format` · `hide_row` / `show_row` · row spans · footer rows and
+top/bottom/right splits · per-cell click and hover events · `rowHeight`,
+`autoHeight` · fit-to-content column widths · xlsx / pdf / png export.
+
+### `form` → Form (🟡)
+`clear()` to reset values · labels on the left (`labelPosition`,
+`labelWidth`, `hiddenLabel`) · focus and blur events, `set_focus(name)` ·
+changing a field's label, placeholder or `required` at runtime
+(`set_properties`) · disabling or hiding the whole form · `maxlength` · field
+icons · a validation callable and `successMessage` / `preMessage` · form
+`title`, `padding`, nested rows/cols · posting from the form itself (`send`;
+wapyt's shape is `on_submit` → the app calls the BFF).
+
+- **Buttons (🟡):** any number, anywhere, each with `click(name)`, icon,
+  colour, flat/link style, full width and a loading spinner; wapyt has a fixed
+  Submit and Cancel.
+- **Fieldset / Spacer (🟡):** titled, bordered groups with their own nested
+  rows/cols that hide or disable as a unit; a spacer to push controls apart.
+- **Text (🟡):** a read-only labelled value that `get_values` returns.
+- **Toggle group, Avatar (❌):** segmented buttons; an image upload with
+  preview.
+
+### `window` → ModalWindow (🟡)
+**Events:** closing with ×, Escape or the backdrop tells the app nothing ·
+movable · resizable with minimum sizes · non-modal · position (`left`, `top`,
+`set_position`) · full screen · `set_size` after creation · a footer.
+
+### `menu` → ContextMenu (🟡)
+A **menu bar** (a horizontal menu in a cell) · persistent enable / disable /
+show / hide by id · checked items (`select`, `is_selected`) · badge counts ·
+placement relative to an element · item HTML.
+
+### `calendar` → `date` field (🟡🔷)
+Date ranges and linked calendars · `disabled_dates` (any rule, not just
+min/max) · highlighted days (`mark`) · an inline, always-visible calendar ·
+week numbers · month and year selection modes · the display format and week
+start (the browser decides). The [Scheduler spec](Spec-Scheduler) covers the
+large version.
+
+### `timepicker` → `time` field (🔷)
+An apply/close step with its events · a fixed 12/24h format (the locale
+decides) · an inline panel.
+
+### `colorpicker` → `color` field (🔷)
+Swatch palettes · transparency (alpha) · saved custom colours · grey shades ·
+an inline panel. The native dialog differs by browser and cannot be styled.
+
+### `combobox` → `combo` field (🟡🔷)
+Standalone use outside a Form · rich option rows (`template`) · a custom
+filter function · server search while typing (`on_input`) · virtual
+scrolling for big lists · a select-all button · a "3 selected" summary ·
+adding a typed value to the options (`add_option`).
+
+### `slider` → `range` field (🟡🔷)
+**Two-thumb ranges** (impossible with one native input) · tick marks and
+labels · vertical · inverse · a change event when the drag ends.
+
+### `listbox` → DataTable (🔷)
+Drag-and-drop reordering and moving items between lists · a mode without a
+header row · rich item templates · virtual scrolling.
+
+### `cardflow` → CardPanel / ResourceBoard (🔷)
+A list of row cards with columns, sorting and grouping, that expand in place
+to show an embedded widget, with per-row colours and in-place updates.
+
+### `theme` → `set_theme` + `--wapyt-*` (🟡🔷)
+Setting colour variables from Python (dhxpyt's `css_vars`) · named themes
+beyond light and dark · `prefers-color-scheme` · Chat, CardPanel and
+ResourceBoard still use their own colours.
+
+### `SimpleVaultConfig` → filetransfer (🔷)
+A file field inside the form: a file list with remove buttons, a drop zone,
+required-file validation, and the files in `get_values`. wapyt's
+`filetransfer` already does the transfer (picking, progress, CSRF).
 
 ## Moving code from dhxpyt
 

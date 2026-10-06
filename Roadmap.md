@@ -34,6 +34,70 @@ DataTable: inline cell editing ([#37](https://github.com/WAwesome-AI/wa_pytinctu
 app asks: footer rows, Excel (.xlsx) export, and editors for the remaining
 Form field types (time, color, combo).
 
+## Priority 2b: from the dhxpyt gap review
+
+Added 2026-10-06 from the [gap review](Comparison-with-dhxpyt#gaps-by-row) of
+every 🟡 / 🔷 row. Three quick wins first, then two larger items.
+
+### ModalWindow events *(quick win)*
+Closing with ×, Escape or the backdrop tells the app nothing today, so it
+cannot save a draft or clean up. `on_show`, `on_hide` and `on_close` (with
+how it closed: button, escape, backdrop, code), matching dhxpyt's
+`afterShow` / `afterHide`. A veto stays out, per wapyt's
+act-then-revert shape.
+
+### DataTable row and cell classes *(quick win)*
+`datatable.js` already honours an undocumented `row["_class"]`. Replace it
+with a documented `row_class` (a row key naming the class) and
+`ColumnConfig(cell_class=...)`, so apps can tint overdue rows or flag cells
+without CSS selectors on ids (dhxpyt's `rowCss`, `add_row_css`,
+`add_cell_css`).
+
+### Form `clear()` and DataTable hidden columns *(quick wins)*
+`Form.clear(values=True, errors=True)` to reset a form for the next entry.
+`ColumnConfig(hidden=True)` plus `hide_column` / `show_column` /
+`is_column_hidden`, kept in `get_column_state` so saved layouts restore it.
+
+### Menu bar
+A horizontal `MenuBar` mounted in a cell (dhxpyt `menu`): top-level labels
+that open the existing [ContextMenu](ContextMenu) dropdowns, with
+open-on-hover once one is open, Left / Right between menus, and the same
+`MenuItem` model (shortcut hints, submenus, separators). Also gives
+ContextMenu persistent `enable` / `disable` / `show` / `hide` by id and
+checked items, which a menu bar needs.
+
+### Two-thumb range slider
+`FieldConfig(type="range", range=True)` reading back `[low, high]`, plus tick
+marks (`ticks`, `major_ticks`, labels). One native input cannot have two
+thumbs, so this is a small custom slider (pointer and keyboard, two
+`role="slider"` thumbs); the single-thumb field can stay native.
+
+### Backlog from the review
+Not scheduled; picked up when an app asks. Details per row are in the
+[gap review](Comparison-with-dhxpyt#gaps-by-row).
+
+- **DataTable:** per-column header filters · `scroll_to(row)` · row
+  drag-and-drop · cell templates and column `format` · hide/show rows · row
+  spans · footer rows · per-cell click events · row height options ·
+  fit-to-content widths · xlsx / pdf export.
+- **Form:** labels on the left (`label_position`, `label_width`) · focus /
+  blur events and `set_focus(name)` · `set_properties` at runtime · whole-form
+  disable / hide · `maxlength` · field icons · validation callables ·
+  `success_message` · custom buttons anywhere with `click(name)` · fieldsets
+  (titled groups) and a spacer · a read-only text field · a file field (file
+  list, drop zone, required files) · toggle group · avatar.
+- **ModalWindow → Window:** movable, resizable, non-modal, position, full
+  screen (the existing Priority 3 "Movable `Window`").
+- **ContextMenu:** badge counts · placement relative to an element.
+- **Pickers as custom widgets** (likely in a [Popup](Popup)): date ranges,
+  disabled and highlighted days, an inline month view (toward the
+  [Scheduler](Spec-Scheduler)) · colour palettes and alpha · combo item
+  templates, server search while typing, virtual list, select-all.
+- **Listbox:** drag-and-drop between lists, a header-less DataTable mode.
+- **Cardflow:** sortable, groupable row cards that expand in place.
+- **Theming:** set colour variables from Python · `prefers-color-scheme` ·
+  Chat, CardPanel and ResourceBoard on the tokens (also under Foundations).
+
 ## Priority 3: when an app needs them
 
 | Candidate | dhxpyt | Notes |

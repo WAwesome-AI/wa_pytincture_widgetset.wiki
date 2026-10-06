@@ -45,7 +45,9 @@ working titles until they ship.
 
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
-| `Menu` (menu bar) | — | `menu` |
+| `MenuBar` | — | `menu` |
+| ModalWindow events, DataTable row/cell classes and hidden columns, `Form.clear()` | — | `window` events, `grid` `rowCss` / hidden columns, `form.clear` |
+| Two-thumb range slider | the single-thumb `range` field | `slider` `range` |
 | `Chart` | — | `chart` |
 
 See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
