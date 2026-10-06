@@ -22,7 +22,7 @@ Forms, tables, trees, the context menus, Chat and CardPanel still set their own
 ## Colours
 
 `wapyt.css` defines `--wapyt-bg`, `--wapyt-surface`, `--wapyt-text`,
-`--wapyt-border` and `-dark` variants. Coverage is uneven: Chat and Sidebar
+`--wapyt-border`, `--wapyt-divider` (separators) and `-dark` variants. Coverage is uneven: Chat and Sidebar
 use their own palettes, and CardPanel and ResourceBoard keep private variable
 sets. Unifying them is on the [Roadmap](Roadmap).
 

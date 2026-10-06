@@ -56,6 +56,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: Toolbar and ContextMenu separators use new `--wapyt-divider`
+  tokens; they were invisible in dark mode
+  ([#26](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/26)).
 - **2026-10-06**: **`ContextMenu`** added
   ([#25](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/25)).
 - **2026-10-06**: **`Toolbar`** added
