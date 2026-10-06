@@ -15,7 +15,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `tree` | `Tree` | ✅ | Filter box, context menus by node kind and flags, persisted expansion. No drag-and-drop or checkboxes. |
 | `form` | `Form` | 🟡 | Text-like inputs, textarea, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, range. No file, avatar or toggle-group fields. See the field table below. |
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |
-| `sidebar` | `Sidebar` | 🟡 | Flat items with icons and badges, collapsible. No nested menus, separators or spacers. |
+| `sidebar` | `Sidebar` | ✅ | Icons, badges, nested groups (a flyout when collapsed), headings, separators, spacers, keyboard navigation; see [Sidebar](Sidebar). |
 | `window` | `ModalWindow` | 🟡 | Modal dialog only. No movable, resizable or non-modal windows. |
 | `chat` | `Chat` | ✅⭐ | wapyt's is much larger: multiple chats with persistence, model picker, artifact panel, push-to-talk and hands-free voice capture. |
 | `cardpanel` | `CardPanel` | ✅ | Searchable card grid with templates. |

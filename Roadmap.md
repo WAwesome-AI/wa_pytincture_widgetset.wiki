@@ -5,7 +5,7 @@ built on wapyt hand-roll today. Counts are matching lines in each app's UI modul
 
 When one ships, move it to the shipped table in the [Widget Catalog](Widget-Catalog).
 
-**Shipped from this list:** [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu), [ProgressBar](ProgressBar), the [Form](Form) field types, [Pagination](Pagination), [resizable layout cells](Layout-and-MainWindow#resizable-cells), [Popup and tooltips](Popup) and DataTable editing, frozen columns and CSV export, all 2026-10-06.
+**Shipped from this list:** [Sidebar groups](Sidebar) (Priority 3, [#40](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/40)), [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu), [ProgressBar](ProgressBar), the [Form](Form) field types, [Pagination](Pagination), [resizable layout cells](Layout-and-MainWindow#resizable-cells), [Popup and tooltips](Popup) and DataTable editing, frozen columns and CSV export, all 2026-10-06.
 
 ## Priority 1: the apps are already building these
 
@@ -43,7 +43,6 @@ Form field types (time, color, combo).
 | Movable `Window` | `window` | Non-modal, draggable, resizable |
 | `Kanban` | `kanban` | Columns of draggable cards; could build on `CardPanel` |
 | Tree drag-and-drop and checkboxes | `tree` | Reorder and multi-check |
-| Sidebar groups | `sidebar` | Nested items, separators, spacers |
 | `Listbox` | `listbox` | A one-column `DataTable` covers most uses |
 
 ## Not planned
@@ -59,8 +58,9 @@ Form field types (time, color, combo).
 
 Housekeeping that makes the widgets above cheaper to build:
 
-- **One theming system.** Move Chat, Sidebar, CardPanel and ResourceBoard onto
-  the `--wapyt-*` tokens, and add `prefers-color-scheme` support.
+- **One theming system.** Move Chat, CardPanel and ResourceBoard onto the
+  `--wapyt-*` tokens (Sidebar moved in [#40](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/40)), and add
+  `prefers-color-scheme` support.
 - **A shared base class.** `_resolve_root`, `_bind_event` and `_clean` are
   copied across widgets with three different event-argument behaviours; a
   `_base.py` mixin removes about 150 lines and makes payloads uniform.

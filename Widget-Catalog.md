@@ -16,7 +16,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour and range | [Form](Form) |
 | `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body` | [ModalWindow](ModalWindow) |
 | `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
-| `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail with icons and badges | [Sidebar](Sidebar) |
+| `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail: icons, badges, nested groups (a flyout when collapsed), headings, separators, a bottom spacer | [Sidebar](Sidebar) |
 | `Chat` | `chat` | `add_chat` | Streaming AI chat: multi-chat history, model picker, artifacts, voice capture | [Chat](Chat) |
 | `Terminal` | `terminal` | `add_terminal` | xterm.js terminal wired to a WebSocket shell relay | [Terminal](Terminal) |
 | `CardPanel` | `cardpanel` | `add_cardpanel` | Searchable, template-driven card grid | [CardPanel](CardPanel) |
@@ -34,7 +34,7 @@ without one are constructed with `container=` or have no DOM of their own.
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `ModalConfig`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
-`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `ChatConfig`, `ChatAgentConfig`,
+`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `SidebarHeading`, `SidebarSeparator`, `SidebarSpacer`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
 `CardPanelCardConfig`, `ResourceBoardConfig`, `ResourceItem`.
 
@@ -54,6 +54,11 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: `Sidebar` groups (`SidebarItem(items=...)`, nested, a flyout
+  on the collapsed rail), `SidebarHeading`, `SidebarSeparator`,
+  `SidebarSpacer`, keyboard navigation, `on_toggle` and expand-state
+  persistence; its styles moved onto the `--wapyt-*` tokens
+  ([#40](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/40)).
 - **2026-10-06**: `DataTable` CSV export: `to_csv` and `export_csv`, with a
   formula-injection guard on by default ([#39](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/39)).
 - **2026-10-06**: `DataTable` frozen columns: `DataTableConfig(frozen_columns=N)`
