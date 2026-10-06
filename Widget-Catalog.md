@@ -10,7 +10,7 @@ without one are constructed with `container=` or have no DOM of their own.
 
 | Widget | Module | Mount | What it is | Page |
 |---|---|---|---|---|
-| `Layout` / `MainWindow` | `layout` | `add_layout` | Flexbox rows/columns of cells; `MainWindow` is the app entrypoint base | [Layout and MainWindow](Layout-and-MainWindow) |
+| `Layout` / `MainWindow` | `layout` | `add_layout` | Flexbox rows/columns of cells with optional drag-to-resize splitters; `MainWindow` is the app entrypoint base | [Layout and MainWindow](Layout-and-MainWindow) |
 | `Tree` | `tree` | `add_tree` | Nested, filterable nodes with per-kind right-click menus | [Tree](Tree) |
 | `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; resizable/reorderable columns; drop upload | [DataTable](DataTable) |
 | `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour and range | [Form](Form) |
@@ -26,12 +26,15 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Toolbar` | `toolbar` | `add_toolbar` | Buttons, toggles, groups, text, separators and spacers; drops to icons when narrow | [Toolbar](Toolbar) |
 | `ContextMenu` | `contextmenu` | — (`attach` / `show_at`) | Right-click menus with icons, shortcuts, danger/disabled items and submenus | [ContextMenu](ContextMenu) |
 | `ProgressBar` / `progress_html` | `progressbar` | `add_progressbar` | Determinate or indeterminate bars with states; also static markup | [ProgressBar](ProgressBar) |
+| `Pagination` | `pagination` | `add_pagination` | First/prev/next/last, page box or numbered buttons, page sizes, summary; unknown totals | [Pagination](Pagination) |
+| `Popup` | `popup` | — (`show` / `toggle` at an anchor) | Anchored popover for pickers, help and small forms | [Popup](Popup) |
+| `tooltip` / `tooltip_attr` | `popup` | — (functions) | Styled tooltips; every widget's `title` text uses them | [Popup and tooltips](Popup#tooltips) |
 
-**16 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+**19 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `ModalConfig`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
-`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `ProgressBarConfig`, `SidebarConfig`, `SidebarItem`, `ChatConfig`, `ChatAgentConfig`,
+`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
 `CardPanelCardConfig`, `ResourceBoardConfig`, `ResourceItem`.
 
@@ -43,9 +46,7 @@ working titles until they ship.
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
 | `Menu` (menu bar) | — | `menu` |
-| `Pagination` | Monguana's page controls | `pagination` |
-| Resizable layout cells (splitters) | fixed cell sizes | `layout` resizable cells |
-| `Popup` / tooltip | `title` attributes | `popup` |
+| DataTable editing, frozen columns, CSV export | — | `grid` editing, `leftSplit`, export |
 | `Chart` | — | `chart` |
 
 See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
@@ -54,6 +55,17 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: **`Popup`** and styled **tooltips** (`tooltip`,
+  `tooltip_attr`, `set_tooltips_enabled`). Toolbar, DataTable, Tree and
+  Sidebar `title` text now shows as a styled tooltip, also on keyboard focus;
+  DataTable cells and tree labels only show one when cut off
+  ([#36](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/36)).
+- **2026-10-06**: Resizable layout cells: `CellConfig(resizable=True,
+  max_size=...)`, `Layout.on_resize`, `set_size`, `get_size`. Cells are
+  now `border-box`, so sized cells are 2px smaller than before
+  ([#35](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/35)).
+- **2026-10-06**: **`Pagination`** added, with `page_slice` and
+  `Layout.add_pagination` ([#34](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/34)).
 - **2026-10-06**: Form **`combo`** field: searchable select with `multiple`
   chips and `allow_custom` ([#32](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/32), on `main` via
   [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33)).

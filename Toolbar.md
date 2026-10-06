@@ -38,7 +38,7 @@ Ids must be unique within a toolbar.
 
 | `ToolbarButton` | |
 |---|---|
-| `label`, `icon`, `tooltip` | Text, MDI class, hover text (defaults to the label) |
+| `label`, `icon`, `tooltip` | Text, MDI class, hover text (defaults to the label); shown as a styled [tooltip](Popup#tooltips), also on keyboard focus |
 | `variant` | `"default"`, `"primary"`, `"accent"` (a highlighted call to action, such as an update notice) or `"danger"` |
 | `toggle=True` | Stays pressed until clicked again |
 | `group="..."` | One of several: pressing one releases the rest of its group |

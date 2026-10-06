@@ -20,7 +20,9 @@ tree.on_action(lambda p: handle(p["action"], p["id"]))
 
 ## Nodes
 
-`TreeItem(id, label, icon, open_icon, badge, tooltip, items, data)`. A node with
+`TreeItem(id, label, icon, open_icon, badge, tooltip, items, data)`. A
+`tooltip` always shows on hover; without one, the label shows as a
+[tooltip](Popup#tooltips) only when it is cut off. A node with
 `items` is a **branch**, otherwise a **leaf**; branches default to folder icons.
 `data` travels in every event payload.
 

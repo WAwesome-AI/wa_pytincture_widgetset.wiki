@@ -32,7 +32,8 @@ see how Monguana points every column's `sort_by` at a hidden rank key.
 - `type="icon"`: the value is an MDI class, drawn as a glyph.
 - `icon_by="key"`: draw the MDI class in `row[key]` before a text cell's value;
   `row[key + "_title"]` is its tooltip.
-- `ellipsis` (default on): truncate with a tooltip.
+- `ellipsis` (default on): truncate, with a [tooltip](Popup#tooltips) of the full
+  text that shows only when the text is actually cut off.
 
 ## Context menu
 

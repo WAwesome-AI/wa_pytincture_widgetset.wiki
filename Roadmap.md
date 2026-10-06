@@ -5,7 +5,7 @@ built on wapyt hand-roll today. Counts are matching lines in each app's UI modul
 
 When one ships, move it to the shipped table in the [Widget Catalog](Widget-Catalog).
 
-**Shipped from this list:** [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu), [ProgressBar](ProgressBar) and the [Form](Form) field types, all 2026-10-06.
+**Shipped from this list:** [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu), [ProgressBar](ProgressBar), the [Form](Form) field types, [Pagination](Pagination), [resizable layout cells](Layout-and-MainWindow#resizable-cells) and [Popup and tooltips](Popup), all 2026-10-06.
 
 ## Priority 1: the apps are already building these
 
@@ -19,20 +19,11 @@ Form field types shipped on 2026-10-06: `date`, `time`, `datetime-local`,
 [#31](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/31), and `combo` in [#32](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/32) / [#33](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/33). Follow-ups if an app asks: combo options loaded from
 the server as you type, and a toggle group.
 
-### `Pagination`
-*dhxpyt: `pagination`.* Monguana pages query results itself (8 lines).
-`Pagination(total, page_size, page)`, `on_change` → `{page, page_size}`, a
-page-size selector, and an optional link to a `DataTable`.
-
-### Resizable layout cells
-*dhxpyt: resizable `layout` cells.* `CellConfig(resizable=True)` puts a
-drag handle between siblings; `on_resize` → sizes, to persist. Terminal panes
-already debounce `fit()` for exactly this (`fit_debounce_ms`).
-
-### `Popup` and tooltips
-*dhxpyt: `popup`.* An anchored popover (`Popup(content).show(anchor_el)`) for
-menus, pickers and help text; a `tooltip=` option on toolbar items and table
-cells instead of `title` attributes.
+Also shipped on 2026-10-06: [Pagination](Pagination) ([#34](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/34)),
+[resizable layout cells](Layout-and-MainWindow#resizable-cells)
+([#35](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/35)) and [Popup and tooltips](Popup) ([#36](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/36)).
+Follow-ups if an app asks: linking a `Pagination` to a `DataTable` directly
+(today the app calls `page_rows`), and saving splitter sizes for you.
 
 ### DataTable: editing, frozen columns, export
 *dhxpyt: `grid` editing, `leftSplit`, export.* Inline cell editing

@@ -21,6 +21,8 @@
 - [Message](Message)
 - [ContextMenu](ContextMenu)
 - [ProgressBar](ProgressBar)
+- [Pagination](Pagination)
+- [Popup and tooltips](Popup)
 
 **Guides**
 - [Events and Async](Events-and-Async)

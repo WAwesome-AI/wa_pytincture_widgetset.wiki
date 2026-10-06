@@ -10,7 +10,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 
 | dhxpyt | wapyt | Status | Notes |
 |---|---|---|---|
-| `layout` (`Layout`, `MainWindow`) | `Layout`, `MainWindow` | 🟡 | Same idea and `add_*` helpers. No resizable splitters; cells collapse, hide and show. wapyt needs `APP_ENTRYPOINT` because pyTincture only auto-detects dhxpyt's `MainWindow`. |
+| `layout` (`Layout`, `MainWindow`) | `Layout`, `MainWindow` | ✅ | Same idea and `add_*` helpers. Resizable cells with keyboard-accessible splitters; cells collapse, hide and show. wapyt needs `APP_ENTRYPOINT` because pyTincture only auto-detects dhxpyt's `MainWindow`. |
 | `grid` | `DataTable` | 🟡 | Sort, filter, single/multi selection, context menu, resizable/reorderable columns, drop upload. No inline cell editing, frozen columns, row spans, footer rows or export. |
 | `tree` | `Tree` | ✅ | Filter box, context menus by node kind and flags, persisted expansion. No drag-and-drop or checkboxes. |
 | `form` | `Form` | 🟡 | Text-like inputs, textarea, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, range. No file, avatar or toggle-group fields. See the field table below. |
@@ -22,8 +22,8 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | `toolbar` | `Toolbar` | ✅ | Buttons, toggles, one-of-several groups, text, badges, an icon-only compact mode; see [Toolbar](Toolbar). |
 | `menu`, `ContextMenu` (0.9.19) | `ContextMenu` | 🟡 | Right-click menus with submenus; see [ContextMenu](ContextMenu). No menu bar yet. |
 | `message` (alert/confirm/toast) | `message` | ✅ | Toasts plus awaitable `alert` / `confirm` / `prompt`; see [Message](Message). |
-| `pagination` | — | ❌ | |
-| `popup` | — | ❌ | No anchored popups or tooltips beyond `title`. |
+| `pagination` | `Pagination` | ✅ | Page box or numbered buttons, page sizes, summary, unknown totals; see [Pagination](Pagination). |
+| `popup` | `Popup`, `tooltip` | ✅ | Anchored popover plus styled tooltips across the widgets; see [Popup](Popup). |
 | `calendar` | `Form` `date` field | 🟡 | The browser's native date picker, as a form field only. No standalone month view with events. |
 | `timepicker` | `Form` `time` field | 🟡 | Native picker, as a form field only. |
 | `colorpicker` | `Form` `color` field | 🟡 | Native picker, as a form field only. |

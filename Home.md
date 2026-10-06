@@ -21,6 +21,9 @@ Apps built on it: [Monguana](https://github.com/El-Iguana/monguana_wapyt)
 | Put buttons along the top | [Toolbar](Toolbar) |
 | Add a right-click menu | [ContextMenu](ContextMenu) |
 | Show progress | [ProgressBar](ProgressBar) |
+| Page through results | [Pagination](Pagination) |
+| Let people resize panes | [Layout and MainWindow](Layout-and-MainWindow#resizable-cells) |
+| Open a popover or add tooltips | [Popup and tooltips](Popup) |
 | Change colours, fonts, icons | [Theming and Icons](Theming-and-Icons) |
 | Put user or model data on screen safely | [Security and Escaping](Security-and-Escaping) |
 | Move from dhxpyt, or find what wapyt lacks | [Comparison with dhxpyt](Comparison-with-dhxpyt) |
