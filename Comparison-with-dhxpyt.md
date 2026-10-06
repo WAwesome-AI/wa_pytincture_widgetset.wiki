@@ -39,6 +39,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | — | `Terminal` | ➕ | xterm.js + WebSocket relay. |
 | — | `ResourceBoard` | ➕ | Master/detail browser. |
 | — | `filetransfer` | ➕ | Native pickers and streaming transfers. |
+| — | `ProgressBar` | ➕ | Progress bars and static `progress_html`; dhxpyt has none. |
 
 ## Form fields
 

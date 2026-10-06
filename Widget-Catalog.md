@@ -25,12 +25,13 @@ without one are constructed with `container=` or have no DOM of their own.
 | `message` | `message` | — (functions) | Toasts, plus awaitable alert / confirm / prompt dialogs | [Message](Message) |
 | `Toolbar` | `toolbar` | `add_toolbar` | Buttons, toggles, groups, text, separators and spacers; drops to icons when narrow | [Toolbar](Toolbar) |
 | `ContextMenu` | `contextmenu` | — (`attach` / `show_at`) | Right-click menus with icons, shortcuts, danger/disabled items and submenus | [ContextMenu](ContextMenu) |
+| `ProgressBar` / `progress_html` | `progressbar` | `add_progressbar` | Determinate or indeterminate bars with states; also static markup | [ProgressBar](ProgressBar) |
 
-**15 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+**16 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `ModalConfig`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
-`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `SidebarConfig`, `SidebarItem`, `ChatConfig`, `ChatAgentConfig`,
+`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `ProgressBarConfig`, `SidebarConfig`, `SidebarItem`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
 `CardPanelCardConfig`, `ResourceBoardConfig`, `ResourceItem`.
 
@@ -43,7 +44,6 @@ working titles until they ship.
 |---|---|---|
 | `Menu` (menu bar) | — | `menu` |
 | `Pagination` | Monguana's page controls | `pagination` |
-| `ProgressBar` | ad-hoc progress markup for transfers and jobs | — (dhxpyt has none) |
 | Form field types: date, time, radio, toggle, slider, combo | plain text inputs | `form` controls, `calendar`, `timepicker`, `combobox`, `slider` |
 | Resizable layout cells (splitters) | fixed cell sizes | `layout` resizable cells |
 | `Popup` / tooltip | `title` attributes | `popup` |
@@ -55,6 +55,8 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: **`ProgressBar`** and `progress_html` added
+  ([#28](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/28)).
 - **2026-10-06**: Tree, DataTable and Terminal right-click menus now use
   `ContextMenu` (keyboard, focus, ARIA); their APIs are unchanged
   ([#27](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/27)).

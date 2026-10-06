@@ -20,6 +20,7 @@
 - [File Transfer](File-Transfer)
 - [Message](Message)
 - [ContextMenu](ContextMenu)
+- [ProgressBar](ProgressBar)
 
 **Guides**
 - [Events and Async](Events-and-Async)

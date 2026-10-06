@@ -5,16 +5,12 @@ built on wapyt hand-roll today. Counts are matching lines in each app's UI modul
 
 When one ships, move it to the shipped table in the [Widget Catalog](Widget-Catalog).
 
-**Shipped from this list:** [Message](Message) (toasts and dialogs), [Toolbar](Toolbar) and [ContextMenu](ContextMenu), all 2026-10-06.
+**Shipped from this list:** [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu) and [ProgressBar](ProgressBar), all 2026-10-06.
 
 ## Priority 1: the apps are already building these
 
-### `ProgressBar`
-*No dhxpyt equivalent.* IguanaXterm transfers and Monguana jobs draw their own
-progress (9 / 17 lines).
-
-- `ProgressBar(value, max, label, indeterminate)`, `set_value`, `set_label`;
-  a compact inline variant for table cells and toasts.
+All four shipped on 2026-10-06: [Message](Message), [Toolbar](Toolbar),
+[ContextMenu](ContextMenu) and [ProgressBar](ProgressBar).
 
 ## Priority 2: common gaps
 
