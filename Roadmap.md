@@ -25,10 +25,11 @@ Also shipped on 2026-10-06: [Pagination](Pagination) ([#34](https://github.com/W
 Follow-ups if an app asks: linking a `Pagination` to a `DataTable` directly
 (today the app calls `page_rows`), and saving splitter sizes for you.
 
-### DataTable: frozen columns, export
-*dhxpyt: `grid` `leftSplit`, export.* Inline cell editing shipped on
-2026-10-06 ([#37](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/37); see [DataTable](DataTable#editing-cells)). Still
-to do: frozen leading columns, and CSV export of the visible rows.
+### DataTable: export
+*dhxpyt: `grid` export.* Inline cell editing ([#37](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/37); see
+[DataTable](DataTable#editing-cells)) and frozen columns
+([#38](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/38); see [DataTable](DataTable#frozen-columns)) shipped on
+2026-10-06. Still to do: CSV export of the visible rows.
 
 ## Priority 3: when an app needs them
 

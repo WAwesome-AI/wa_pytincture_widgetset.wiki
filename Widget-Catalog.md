@@ -12,7 +12,7 @@ without one are constructed with `container=` or have no DOM of their own.
 |---|---|---|---|---|
 | `Layout` / `MainWindow` | `layout` | `add_layout` | Flexbox rows/columns of cells with optional drag-to-resize splitters; `MainWindow` is the app entrypoint base | [Layout and MainWindow](Layout-and-MainWindow) |
 | `Tree` | `tree` | `add_tree` | Nested, filterable nodes with per-kind right-click menus | [Tree](Tree) |
-| `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; inline cell editing; resizable/reorderable columns; drop upload | [DataTable](DataTable) |
+| `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; inline cell editing; resizable, reorderable and frozen columns; drop upload | [DataTable](DataTable) |
 | `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour and range | [Form](Form) |
 | `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body` | [ModalWindow](ModalWindow) |
 | `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
@@ -46,7 +46,7 @@ working titles until they ship.
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
 | `Menu` (menu bar) | — | `menu` |
-| DataTable frozen columns, CSV export | — | `grid` `leftSplit`, export |
+| DataTable CSV export | — | `grid` export |
 | `Chart` | — | `chart` |
 
 See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
@@ -55,6 +55,8 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-06**: `DataTable` frozen columns: `DataTableConfig(frozen_columns=N)`
+  and `set_frozen_columns` ([#38](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/38)).
 - **2026-10-06**: `DataTable` inline cell editing: `ColumnConfig(editable,
   editor, options, required)`, `on_edit`, `set_cell`, `set_cell_error`,
   `edit_cell`, `cancel_edit`. Row selection no longer redraws the table, so a

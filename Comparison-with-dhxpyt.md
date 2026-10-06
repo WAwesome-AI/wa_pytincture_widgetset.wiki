@@ -11,7 +11,7 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
 | dhxpyt | wapyt | Status | Notes |
 |---|---|---|---|
 | `layout` (`Layout`, `MainWindow`) | `Layout`, `MainWindow` | ✅ | Same idea and `add_*` helpers. Resizable cells with keyboard-accessible splitters; cells collapse, hide and show. wapyt needs `APP_ENTRYPOINT` because pyTincture only auto-detects dhxpyt's `MainWindow`. |
-| `grid` | `DataTable` | 🟡 | Sort, filter, single/multi selection, context menu, resizable/reorderable columns, drop upload, inline cell editing (text, number, select, checkbox, date). No frozen columns, row spans, footer rows or export. |
+| `grid` | `DataTable` | 🟡 | Sort, filter, single/multi selection, context menu, resizable/reorderable columns, drop upload, inline cell editing (text, number, select, checkbox, date), frozen leading columns. No row spans, footer rows or export. |
 | `tree` | `Tree` | ✅ | Filter box, context menus by node kind and flags, persisted expansion. No drag-and-drop or checkboxes. |
 | `form` | `Form` | 🟡 | Text-like inputs, textarea, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, range. No file, avatar or toggle-group fields. See the field table below. |
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |

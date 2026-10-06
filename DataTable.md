@@ -1,5 +1,6 @@
 A table of dict rows: sortable, filterable, selectable, editable in place,
-with a right-click menu, resizable and reorderable columns, and drop-to-upload.
+with a right-click menu, resizable, reorderable and frozen columns, and
+drop-to-upload.
 
 ```python
 from wapyt import ColumnConfig, DataTableConfig, TableAction
@@ -99,12 +100,34 @@ returns to where it was.
 | `sort_by`, `sort_dir` | Initial sort |
 | `group_dirs_first` | Row key whose truthy rows stay on top whatever the sort |
 | `resizable_columns`, `reorderable_columns`, `min_column_width` | Opt-in column layout editing |
+| `frozen_columns` | Leading columns that stay put while the table scrolls sideways; see [Frozen columns](#frozen-columns) |
 | `drop_upload` | Accept dropped files |
 | `filter_placeholder`, `empty_text`, `loading_text` | Copy |
 
 Once any column is resized, every column gets a pixel width and the table can
 scroll sideways. Persist layouts from `on_columns`; restore them with
 `set_columns` (widths included).
+
+## Frozen columns
+
+```python
+DataTableConfig(columns=[...], frozen_columns=2)   # dhxpyt's leftSplit
+table.set_frozen_columns(3)                        # later; 0 unfreezes
+```
+
+Added in [#38](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/38). The first N columns stay in place while the
+rest scroll sideways; with `selection="multi"` the checkbox column goes with
+them.
+
+- **Only matters once the table is wider than its panel**, which happens when
+  the column widths add up to more than the panel (fixed `width`s or
+  `resizable_columns`).
+- **They stay right as things change:** resizing a column or the panel moves
+  the frozen offsets, and sorts, `set_rows` and edits keep them.
+- **They look solid:** frozen cells carry the row's hover and selected tints,
+  so scrolled cells never show through, and the top-left corner stays on top
+  when you scroll both ways. The frozen edge has a line, and a shadow once the
+  table is scrolled.
 
 ## Events
 
@@ -127,11 +150,12 @@ Dropped files: read the handles with `get_dropped_files()` and pass them to
 `set_rows`, `get_rows`, `get_row`, `set_columns`, `get_column_state`,
 `move_column`, `get_selected_ids`, `get_selected_rows`, `select`,
 `clear_selection`, `sort`, `set_filter`, `set_busy`, `set_empty_text`,
-`set_cell`, `set_cell_error`, `edit_cell`, `cancel_edit`, `destroy`.
+`set_cell`, `set_cell_error`, `edit_cell`, `cancel_edit`, `set_frozen_columns`,
+`destroy`.
 
 Selecting rows updates them in place without redrawing the table (since
 [#37](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/37)), so focus and row positions hold steady while you click.
 
 ## Not yet
 
-No frozen columns, footer rows or export yet; see the [Roadmap](Roadmap).
+No footer rows or export yet; see the [Roadmap](Roadmap).
