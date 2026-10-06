@@ -1,5 +1,5 @@
-A table of dict rows: sortable, filterable, selectable, with a right-click menu,
-resizable and reorderable columns, and drop-to-upload.
+A table of dict rows: sortable, filterable, selectable, editable in place,
+with a right-click menu, resizable and reorderable columns, and drop-to-upload.
 
 ```python
 from wapyt import ColumnConfig, DataTableConfig, TableAction
@@ -27,13 +27,60 @@ see how Monguana points every column's `sort_by` at a hidden rank key.
 
 ## Columns
 
-`ColumnConfig(id, header, width, align, sortable, sort_by, type, ellipsis, icon_by)`:
+`ColumnConfig(id, header, width, align, sortable, sort_by, type, ellipsis, icon_by, editable, editor, options, required)`:
 
 - `type="icon"`: the value is an MDI class, drawn as a glyph.
 - `icon_by="key"`: draw the MDI class in `row[key]` before a text cell's value;
   `row[key + "_title"]` is its tooltip.
 - `ellipsis` (default on): truncate, with a [tooltip](Popup#tooltips) of the full
   text that shows only when the text is actually cut off.
+
+## Editing cells
+
+Added in [#37](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/37).
+
+```python
+DataTableConfig(columns=[
+    ColumnConfig(id="name", header="Name", editable=True, required=True),
+    ColumnConfig(id="qty", header="Qty", align="right", editable=True, editor="number"),
+    ColumnConfig(id="status", header="Status", editable=True, editor="select",
+                 options=["open", {"value": "done", "label": "Done"}]),
+    ColumnConfig(id="done", header="Done", editable=True, editor="checkbox"),
+    ColumnConfig(id="due", header="Due", editable=True, editor="date"),
+])
+
+def saved(e):                       # {id, column, value, old_value, row}
+    if not api.update(e["id"], e["column"], e["value"]):
+        table.set_cell(e["id"], e["column"], e["old_value"])
+        table.set_cell_error(e["id"], e["column"], "The server refused this change")
+
+table.on_edit(saved)
+```
+
+| `editor` | Edits with | `value` in `on_edit` |
+|---|---|---|
+| `text` (default) | a text box | string |
+| `number` | a text box that must parse as a number | number, or `None` when emptied |
+| `select` | a dropdown of `options`; the cell shows the option's label | the option's value |
+| `checkbox` | a checkbox drawn in the cell; click or Space toggles and saves | bool |
+| `date` | the browser's date picker | `"YYYY-MM-DD"`, or `None` |
+
+- **Start editing** by double-clicking an editable cell (other cells still
+  fire `on_activate`), or on a focused cell press Enter or F2, or just start
+  typing. Arrow keys move between editable cells, and the whole table is one
+  Tab stop.
+- **Finish** with Enter (save), Tab / Shift+Tab (save and move on), or Escape
+  (cancel; an enclosing [ModalWindow](ModalWindow) stays open). Clicking away
+  saves, or drops a value that is not valid.
+- **Validation:** a number that does not parse, or an emptied `required`
+  cell, keeps the editor open with the reason.
+- **Saving changes the row in place.** Only that cell is redrawn, so the row
+  stays where it is until the next sort, filter or `set_rows`.
+- **When the server says no,** `set_cell` puts a value back without firing
+  `on_edit`, and `set_cell_error` marks the cell red with the message as its
+  tooltip (`None` clears it; a successful edit clears it too).
+- `edit_cell(id, column)` opens an editor from code, for example on a row
+  you just added; `cancel_edit()` closes one without saving.
 
 ## Context menu
 
@@ -64,7 +111,8 @@ scroll sideways. Persist layouts from `on_columns`; restore them with
 | Method | Payload |
 |---|---|
 | `on_select` | `{ids, id, rows}` |
-| `on_activate` | `{id, row}` (double-click) |
+| `on_activate` | `{id, row}` (double-click; on an editable cell, a double-click edits instead) |
+| `on_edit` | `{id, column, value, old_value, row}` |
 | `on_action` | `{action, id, row, selected}` |
 | `on_sort` | `{column, direction}` |
 | `on_filter` | `{value}` |
@@ -79,9 +127,11 @@ Dropped files: read the handles with `get_dropped_files()` and pass them to
 `set_rows`, `get_rows`, `get_row`, `set_columns`, `get_column_state`,
 `move_column`, `get_selected_ids`, `get_selected_rows`, `select`,
 `clear_selection`, `sort`, `set_filter`, `set_busy`, `set_empty_text`,
-`destroy`.
+`set_cell`, `set_cell_error`, `edit_cell`, `cancel_edit`, `destroy`.
+
+Selecting rows updates them in place without redrawing the table (since
+[#37](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/37)), so focus and row positions hold steady while you click.
 
 ## Not yet
 
-No inline editing, frozen columns, footers or export; see the
-[Roadmap](Roadmap).
+No frozen columns, footer rows or export yet; see the [Roadmap](Roadmap).
