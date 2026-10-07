@@ -24,17 +24,18 @@ without one are constructed with `container=` or have no DOM of their own.
 | `filetransfer` | `filetransfer` | — (functions) | Native save/open/folder pickers and streaming uploads/downloads | [File Transfer](File-Transfer) |
 | `message` | `message` | — (functions) | Toasts, plus awaitable alert / confirm / prompt dialogs | [Message](Message) |
 | `Toolbar` | `toolbar` | `add_toolbar` | Buttons, toggles, groups, text, separators and spacers; drops to icons when narrow | [Toolbar](Toolbar) |
-| `ContextMenu` | `contextmenu` | — (`attach` / `show_at`) | Right-click menus with icons, shortcuts, danger/disabled items and submenus | [ContextMenu](ContextMenu) |
+| `ContextMenu` | `contextmenu` | — (`attach` / `show_at`) | Right-click menus with icons, shortcuts, danger/disabled items, checkable and radio items, and submenus | [ContextMenu](ContextMenu) |
+| `MenuBar` | `menubar` | `add_menubar` | File / Edit / View menu bar whose titles open ContextMenu dropdowns | [MenuBar](MenuBar) |
 | `ProgressBar` / `progress_html` | `progressbar` | `add_progressbar` | Determinate or indeterminate bars with states; also static markup | [ProgressBar](ProgressBar) |
 | `Pagination` | `pagination` | `add_pagination` | First/prev/next/last, page box or numbered buttons, page sizes, summary; unknown totals | [Pagination](Pagination) |
 | `Popup` | `popup` | — (`show` / `toggle` at an anchor) | Anchored popover for pickers, help and small forms | [Popup](Popup) |
 | `tooltip` / `tooltip_attr` | `popup` | — (functions) | Styled tooltips; every widget's `title` text uses them | [Popup and tooltips](Popup#tooltips) |
 
-**19 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+**20 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `ModalConfig`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
-`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `SidebarHeading`, `SidebarSeparator`, `SidebarSpacer`, `ChatConfig`, `ChatAgentConfig`,
+`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `MenuBarConfig`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `SidebarHeading`, `SidebarSeparator`, `SidebarSpacer`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
 `CardPanelCardConfig`, `ResourceBoardConfig`, `ResourceItem`.
 
@@ -45,7 +46,6 @@ working titles until they ship.
 
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
-| `MenuBar` | — | `menu` |
 | Two-thumb range slider | the single-thumb `range` field | `slider` `range` |
 | `Listbox` (rich, droppable items) | one-column DataTables | `listbox` |
 | `Kanban` (Listbox columns) | — | `kanban` |
@@ -57,7 +57,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
-- **2026-10-07**: `Form.clear()` and `reset()`; an unset range now starts at
+- **2026-10-07**: **`MenuBar`** added. `ContextMenu` gains persistent
+  `set_disabled` / `set_hidden` / `set_checked` and checkable and radio-group
+  items ([#44](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/44)).- **2026-10-07**: `Form.clear()` and `reset()`; an unset range now starts at
   the midpoint of its own min/max instead of its max
   ([#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43)).
 - **2026-10-07**: `DataTable` row and cell classes (`row_class_by`, column

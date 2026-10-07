@@ -43,7 +43,8 @@ every 🟡 / 🔷 row. Three quick wins first, then two larger items.
 ([#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41)), [DataTable row and cell classes](DataTable#row-and-cell-classes)
 and [hidden columns](DataTable#hidden-columns) ([#42](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/42)), and
 [`Form.clear()` / `reset()`](Form#clearing-and-resetting) ([#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43)).
-Still to do here: the menu bar and the two-thumb range slider.
+The [MenuBar](MenuBar) shipped the same day ([#44](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/44)). Still to do
+here: the two-thumb range slider.
 
 ### ~~ModalWindow events~~ *(shipped, #41)*
 Closing with ×, Escape or the backdrop tells the app nothing today, so it
@@ -64,7 +65,7 @@ without CSS selectors on ids (dhxpyt's `rowCss`, `add_row_css`,
 `ColumnConfig(hidden=True)` plus `hide_column` / `show_column` /
 `is_column_hidden`, kept in `get_column_state` so saved layouts restore it.
 
-### Menu bar
+### ~~Menu bar~~ *(shipped, #44)*
 A horizontal `MenuBar` mounted in a cell (dhxpyt `menu`): top-level labels
 that open the existing [ContextMenu](ContextMenu) dropdowns, with
 open-on-hover once one is open, Left / Right between menus, and the same

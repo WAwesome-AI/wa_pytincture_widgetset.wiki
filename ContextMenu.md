@@ -28,7 +28,7 @@ menu.on_select(lambda p: self.on_file_action(p["id"], p["target"]))
 
 ## Items
 
-`MenuItem(id, label, icon, shortcut, danger, disabled, items, separator)`
+`MenuItem(id, label, icon, shortcut, danger, disabled, items, separator, checkable, group, checked)`
 
 | Field | |
 |---|---|
@@ -39,6 +39,8 @@ menu.on_select(lambda p: self.on_file_action(p["id"], p["target"]))
 | `disabled` | Shown but not choosable |
 | `items` | A submenu; the item opens it instead of being chosen |
 | `separator=True` | A divider (every other field is ignored) |
+| `checkable`, `checked` | A tick that flips when chosen (`role="menuitemcheckbox"`) |
+| `group`, `checked` | One of a radio group: choosing it checks it and unchecks the others (`role="menuitemradio"`) |
 
 Separators that would lead, trail or double up after hiding items are dropped
 automatically.
@@ -71,7 +73,7 @@ Only one menu is open on a page at a time; opening another closes it.
 
 | Method | Payload |
 |---|---|
-| `on_select` | `{id, context, target}` |
+| `on_select` | `{id, context, target}`, plus `checked` (the new state) for checkable and group items |
 | `on_show` | `{context, target}` |
 | `on_hide` | `{context, target}`, whether chosen or dismissed |
 
@@ -94,6 +96,20 @@ there's no room on the right.
 ## Other methods
 
 `hide()`, `is_open()`, `set_items(items)`, `destroy()`.
+
+### Item state
+
+Added in [#44](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/44). Unlike `show_at(hide=, disable=)`, which applies
+to one opening, these persist:
+
+| Method | |
+|---|---|
+| `set_disabled(ids, disabled=True)` | `False` enables items, even ones declared `disabled` |
+| `set_hidden(ids, hidden=True)` | |
+| `set_checked(id, checked=True)` | Without firing `on_select`; checking a group item unchecks the rest |
+| `is_disabled`, `is_hidden`, `is_checked` | |
+
+For a menu bar across the top of the app, see [MenuBar](MenuBar).
 
 Tree, DataTable and Terminal use ContextMenu for their right-click menus,
 keeping `TreeAction` / `TableAction` as their API.

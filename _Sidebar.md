@@ -20,6 +20,7 @@
 - [File Transfer](File-Transfer)
 - [Message](Message)
 - [ContextMenu](ContextMenu)
+- [MenuBar](MenuBar)
 - [ProgressBar](ProgressBar)
 - [Pagination](Pagination)
 - [Popup and tooltips](Popup)

@@ -32,7 +32,7 @@ chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap
 | `chat` | `Chat` | ✅⭐ | wapyt's is much larger: multiple chats with persistence, model picker, artifact panel, push-to-talk and hands-free voice capture. |
 | `cardpanel` | `CardPanel` | ✅ | Searchable card grid with templates. |
 | `toolbar` | `Toolbar` | ✅ | Buttons, toggles, one-of-several groups, text, badges, an icon-only compact mode; see [Toolbar](Toolbar). |
-| `menu`, `ContextMenu` (0.9.19) | `ContextMenu` | 🟡 | Right-click menus with submenus; see [ContextMenu](ContextMenu). No menu bar, persistent item state, checked items or counts. |
+| `menu`, `ContextMenu` (0.9.19) | `ContextMenu`, `MenuBar` | 🟡 | Right-click menus and a menu bar, with submenus, checked and radio items and persistent item state; see [MenuBar](MenuBar). No badge counts or item HTML. |
 | `message` (alert/confirm/toast) | `message` | ✅ | Toasts plus awaitable `alert` / `confirm` / `prompt`; see [Message](Message). |
 | `pagination` | `Pagination` | ✅ | Page box or numbered buttons, page sizes, summary, unknown totals; see [Pagination](Pagination). |
 | `popup` | `Popup`, `tooltip` | ✅ | Anchored popover plus styled tooltips across the widgets; see [Popup](Popup). |
@@ -129,10 +129,11 @@ in [#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41); a veto
 Movable · resizable with minimum sizes · non-modal · position (`left`, `top`,
 `set_position`) · full screen · `set_size` after creation · a footer.
 
-### `menu` → ContextMenu (🟡)
-A **menu bar** (a horizontal menu in a cell) · persistent enable / disable /
-show / hide by id · checked items (`select`, `is_selected`) · badge counts ·
-placement relative to an element · item HTML.
+### `menu` → ContextMenu / MenuBar (🟡)
+*Since the review:* the menu bar, persistent enable / disable / show / hide and
+checked items shipped in [#44](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/44).
+Still missing: badge counts · placement relative to an element (`show_at`
+takes coordinates) · item HTML.
 
 ### `calendar` → `date` field (🟡🔷)
 Date ranges and linked calendars · `disabled_dates` (any rule, not just

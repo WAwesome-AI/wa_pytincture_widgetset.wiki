@@ -20,6 +20,7 @@ Apps built on it: [Monguana](https://github.com/El-Iguana/monguana_wapyt)
 | Show a toast or ask for confirmation | [Message](Message) |
 | Put buttons along the top | [Toolbar](Toolbar) |
 | Add a right-click menu | [ContextMenu](ContextMenu) |
+| Add a File / Edit / View menu bar | [MenuBar](MenuBar) |
 | Show progress | [ProgressBar](ProgressBar) |
 | Page through results | [Pagination](Pagination) |
 | Let people resize panes | [Layout and MainWindow](Layout-and-MainWindow#resizable-cells) |
