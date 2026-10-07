@@ -40,7 +40,7 @@ chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap
 | `timepicker` | `Form` `time` field | 🔷 | The browser's time field, as a form field only. |
 | `colorpicker` | `Form` `color` field | 🔷 | The browser's colour field, as a form field only. No palettes or transparency. |
 | `combobox` | `Form` `combo` field | 🟡🔷 | Search as you type, multi-select chips and custom values, as a form field only. |
-| `listbox` | `DataTable` | 🔷 | A one-column `DataTable` covers simple lists today. A proper `Listbox` (rich items, widgets inside, drag-and-drop) is planned as the base for `Kanban`: [Roadmap](Roadmap#priority-2c-listbox-then-kanban). |
+| `listbox` | `Listbox` | ✅⭐ | Rich items from fields or an escaped template, live widgets inside items, actions, selection, filter, pointer and keyboard drag-and-drop between lists; see [Listbox](Listbox). No virtual list yet. |
 | `slider` | `Form` `range` field | 🟡🔷 | Native slider with a value readout, as a form field only. |
 | `chart` | — | ❌ | |
 | `kanban` | — | ❌ | Planned on top of `Listbox`: [Roadmap](Roadmap#priority-2c-listbox-then-kanban). |
@@ -160,9 +160,10 @@ adding a typed value to the options (`add_option`).
 **Two-thumb ranges** (impossible with one native input) · tick marks and
 labels · vertical · inverse · a change event when the drag ends.
 
-### `listbox` → DataTable (🔷)
-Drag-and-drop reordering and moving items between lists · a mode without a
-header row · rich item templates · virtual scrolling.
+### `listbox` → Listbox (✅⭐)
+*Since the review:* a real `Listbox` shipped in [#45](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/45) with
+drag-and-drop, templates and widgets inside items, beyond dhxpyt's. Still
+missing: virtual scrolling for very long lists.
 
 ### `cardflow` → CardPanel / ResourceBoard (🔷)
 A list of row cards with columns, sorting and grouping, that expand in place

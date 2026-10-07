@@ -111,7 +111,9 @@ Requested 2026-10-07: a proper `Listbox` widget, designed from the start to be
 the column of a `Kanban` board. A one-column DataTable is not enough: items
 must hold rich HTML and live widgets, and be dragged within and between lists.
 
-### `Listbox`
+### ~~`Listbox`~~ *(shipped 2026-10-07, [#45](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/45); see [Listbox](Listbox))*
+Everything below shipped except virtual rendering for very long lists.
+
 *dhxpyt: `listbox` (drag modes, templates, virtual list), wapyt-only in what
 items can hold.*
 

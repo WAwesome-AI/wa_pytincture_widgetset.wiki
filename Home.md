@@ -21,6 +21,7 @@ Apps built on it: [Monguana](https://github.com/El-Iguana/monguana_wapyt)
 | Put buttons along the top | [Toolbar](Toolbar) |
 | Add a right-click menu | [ContextMenu](ContextMenu) |
 | Add a File / Edit / View menu bar | [MenuBar](MenuBar) |
+| Show draggable cards, or lists you can move items between | [Listbox](Listbox) |
 | Show progress | [ProgressBar](ProgressBar) |
 | Page through results | [Pagination](Pagination) |
 | Let people resize panes | [Layout and MainWindow](Layout-and-MainWindow#resizable-cells) |
