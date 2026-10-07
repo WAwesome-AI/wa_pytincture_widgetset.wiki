@@ -99,22 +99,62 @@ Not scheduled; picked up when an app asks. Details per row are in the
   disabled and highlighted days, an inline month view (toward the
   [Scheduler](Spec-Scheduler)) · colour palettes and alpha · combo item
   templates, server search while typing, virtual list, select-all.
-- **Listbox:** drag-and-drop between lists, a header-less DataTable mode.
+- **Listbox:** now its own item, [Priority 2c](#priority-2c-listbox-then-kanban).
 - **Cardflow:** sortable, groupable row cards that expand in place.
 - **Theming:** set colour variables from Python · `prefers-color-scheme` ·
   Chat, CardPanel and ResourceBoard on the tokens (also under Foundations).
 
-## Priority 3: when an app needs them
+## Priority 2c: Listbox, then Kanban
 
+Requested 2026-10-07: a proper `Listbox` widget, designed from the start to be
+the column of a `Kanban` board. A one-column DataTable is not enough: items
+must hold rich HTML and live widgets, and be dragged within and between lists.
+
+### `Listbox`
+*dhxpyt: `listbox` (drag modes, templates, virtual list), wapyt-only in what
+items can hold.*
+
+- **Rich items, safely.** Each item renders from an `item_template`, escaped by
+  default with the same `{keyHtml}` opt-out ResourceBoard uses, so app data
+  cannot inject markup. Plain `title` / `subtitle` / `icon` / `badge` / `meta`
+  fields cover the common card without a template.
+- **Live widgets inside items.** `list.item_body(id)` returns an element to
+  mount wapyt widgets into (a [Toolbar](Toolbar), a [ProgressBar](ProgressBar),
+  a small [Form](Form)), like `ModalWindow.body`. Declared `ListAction`s
+  (icon buttons on each item, shown on hover / focus) cover the simple case and
+  fire `on_action {id, action}`.
+- **Interaction does not fight the drag.** Buttons, inputs and links inside an
+  item stay clickable and focusable; a drag starts only from the item itself
+  or a `drag_handle=True` grip, and only past a small movement threshold.
+- **Drag and drop:** reorder within a list, and move between lists that share
+  a `group` name (with `copy` and `accept` rules per list). Pointer events,
+  not HTML5 drag-and-drop, so it works on touch and shows a real placeholder;
+  auto-scroll near the edges; Escape cancels. **Keyboard too:** Space picks an
+  item up, arrows move it (Left / Right to the neighbouring list), Space drops,
+  Escape cancels, with live-region announcements.
+- **The app decides.** A drop applies at once and fires
+  `on_move {id, from_list, to_list, from_index, to_index}`; if the server
+  refuses, `move(id, to_list, index)` / `set_items` puts it back. Same
+  act-then-revert shape as DataTable editing; no veto events.
+- **List features:** single / multi selection, keyboard navigation,
+  `on_activate`, a filter box, an empty state, `add_item` / `update_item` /
+  `remove_item` without a full redraw, and virtual rendering for long lists.
+
+### `Kanban`
+*dhxpyt: `kanban`.* A row of `Listbox` columns sharing one drag group: column
+headers with counts and optional WIP limits, add-card buttons, collapsible and
+reorderable columns, horizontal scroll, and swimlanes later. A card is a
+Listbox item, so everything above (templates, widgets in cards, keyboard
+moves, revert on refusal) comes with it. `on_move` reports column changes and
+order changes alike.
+
+## Priority 3: when an app needs them
 | Candidate | dhxpyt | Notes |
 |---|---|---|
 | `Chart` | `chart` | pyTincture's CSP (`script-src 'self'`) means vendoring a library; prefer small dependency-free SVG charts (line, bar, pie, sparkline) |
 | `Scheduler` (was "standalone `Calendar`") | `calendar` (picker only) | **Spec written: [Scheduler spec](Spec-Scheduler).** Day / week / month / agenda views with drag-and-drop appointments; a mini month picker could ship first |
 | Movable `Window` | `window` | Non-modal, draggable, resizable |
-| `Kanban` | `kanban` | Columns of draggable cards; could build on `CardPanel` |
 | Tree drag-and-drop and checkboxes | `tree` | Reorder and multi-check |
-| `Listbox` | `listbox` | A one-column `DataTable` covers most uses |
-
 ## Not planned
 
 | dhxpyt | Why |

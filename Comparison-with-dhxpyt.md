@@ -40,10 +40,10 @@ chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap
 | `timepicker` | `Form` `time` field | 🔷 | The browser's time field, as a form field only. |
 | `colorpicker` | `Form` `color` field | 🔷 | The browser's colour field, as a form field only. No palettes or transparency. |
 | `combobox` | `Form` `combo` field | 🟡🔷 | Search as you type, multi-select chips and custom values, as a form field only. |
-| `listbox` | `DataTable` | 🔷 | A one-column `DataTable` covers most uses; no drag-and-drop between lists. |
+| `listbox` | `DataTable` | 🔷 | A one-column `DataTable` covers simple lists today. A proper `Listbox` (rich items, widgets inside, drag-and-drop) is planned as the base for `Kanban`: [Roadmap](Roadmap#priority-2c-listbox-then-kanban). |
 | `slider` | `Form` `range` field | 🟡🔷 | Native slider with a value readout, as a form field only. |
 | `chart` | — | ❌ | |
-| `kanban` | — | ❌ | |
+| `kanban` | — | ❌ | Planned on top of `Listbox`: [Roadmap](Roadmap#priority-2c-listbox-then-kanban). |
 | `ribbon` | — | ❌ | |
 | `cardflow` | `CardPanel`, `ResourceBoard` | 🔷 | A searchable card grid and a master/detail board cover the card-list cases; no sortable, groupable, expand-in-place row cards. |
 | `theme` (module) | `MainWindow.set_theme`, `--wapyt-*` tokens | 🟡🔷 | Light/dark via `data-wapyt-theme`; font via `--wapyt-font-family`. |

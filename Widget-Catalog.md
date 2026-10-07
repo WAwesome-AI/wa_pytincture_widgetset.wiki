@@ -47,6 +47,8 @@ working titles until they ship.
 |---|---|---|
 | `MenuBar` | — | `menu` |
 | Two-thumb range slider | the single-thumb `range` field | `slider` `range` |
+| `Listbox` (rich, droppable items) | one-column DataTables | `listbox` |
+| `Kanban` (Listbox columns) | — | `kanban` |
 | `Chart` | — | `chart` |
 
 See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
