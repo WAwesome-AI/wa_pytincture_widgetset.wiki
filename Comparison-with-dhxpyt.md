@@ -182,7 +182,8 @@ required-file validation, and the files in `get_values`. wapyt's
 ## Moving code from dhxpyt
 
 - Replace `from dhxpyt.layout import MainWindow` with `from wapyt import MainWindow`,
-  add `APP_ENTRYPOINT`, and switch `widget.py` to `wapyt` / `0.1.0`.
+  add `APP_ENTRYPOINT`, and switch `widget.py` to `wapyt` and the wapyt version
+  you use (see [Getting Started](Getting-Started#2-tell-pytincture-which-widgetset-to-load)).
 - `Grid` → `DataTable`: `GridConfig(columns=[GridColumnConfig(...)], data=...)`
   becomes `DataTableConfig(columns=[ColumnConfig(...)], rows=...)`, with
   `id_field` naming the row key.

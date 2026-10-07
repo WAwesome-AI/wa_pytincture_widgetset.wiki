@@ -57,7 +57,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
-- **2026-10-07**: **`Kanban`** added, built from Listbox columns: counts and
+- **2026-10-07**: Version **0.2.0.dev0**, working toward 0.2.0. CI on every
+  pull request, and a tag-driven release workflow that publishes to PyPI
+  ([#47](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/47); see [Development](Development#versioning-and-releasing)).- **2026-10-07**: **`Kanban`** added, built from Listbox columns: counts and
   WIP limits (optionally strict), add-card buttons, collapsible and
   reorderable columns, a board-wide filter and selection
   ([#46](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/46)).- **2026-10-07**: **`Listbox`** added: rich items with an escaped template,
