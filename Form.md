@@ -35,7 +35,7 @@ An unknown `type` raises `ValueError` when the config is serialized.
 | `checkbox_group` | several checkboxes | list of values |
 | `date`, `time`, `datetime-local` | native pickers | ISO string (`2026-10-06`, `14:30`, `2026-10-06T14:30`), or `None` |
 | `color` | native colour picker | `#rrggbb` |
-| `range` | slider with its value shown beside it | number |
+| `range` | slider with its value shown beside it; without a `value` it starts at the midpoint of `min`–`max` | number |
 | `hidden` | none | string |
 
 ```python
@@ -120,9 +120,26 @@ revalidate everything**. Show its errors with `set_error(field_id, message)`
 
 ## Methods
 
-`get_values`, `set_values`, `set_field_options`, `show_field`, `hide_field`,
-`set_field_disabled`, `set_busy`, `focus_first`, `submit`, `validate`,
-`set_error`, `set_errors`, `clear_errors`.
+`get_values`, `set_values`, `clear`, `reset`, `set_field_options`,
+`show_field`, `hide_field`, `set_field_disabled`, `set_busy`, `focus_first`,
+`submit`, `validate`, `set_error`, `set_errors`, `clear_errors`.
+
+### Clearing and resetting
+
+Added in [#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43).
+
+```python
+form.on_submit(lambda v: (save(v), form.clear()))   # ready for the next entry
+form.reset()                                         # back to the configured values
+```
+
+- `clear(values=True, errors=True)` empties every field and/or removes the
+  error messages. Checkboxes and toggles turn off, groups and combos empty,
+  and a select ends with nothing chosen. A range or colour field cannot be
+  blank, so a range goes to its `min` and a colour to `#000000`.
+- `reset()` puts back each field's configured `value`; a field without one
+  goes back to how a fresh form shows it.
+- Neither fires `on_change`, like `set_values`.
 
 `set_field_options` works on `select`, `combo`, `radio` and `checkbox_group`.
 Picks that are still offered stay picked.

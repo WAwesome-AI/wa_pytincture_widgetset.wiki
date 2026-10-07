@@ -39,21 +39,27 @@ Form field types (time, color, combo).
 Added 2026-10-06 from the [gap review](Comparison-with-dhxpyt#gaps-by-row) of
 every 🟡 / 🔷 row. Three quick wins first, then two larger items.
 
-### ModalWindow events *(quick win)*
+**Quick wins shipped 2026-10-07:** [ModalWindow events](ModalWindow#events)
+([#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41)), [DataTable row and cell classes](DataTable#row-and-cell-classes)
+and [hidden columns](DataTable#hidden-columns) ([#42](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/42)), and
+[`Form.clear()` / `reset()`](Form#clearing-and-resetting) ([#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43)).
+Still to do here: the menu bar and the two-thumb range slider.
+
+### ~~ModalWindow events~~ *(shipped, #41)*
 Closing with ×, Escape or the backdrop tells the app nothing today, so it
 cannot save a draft or clean up. `on_show`, `on_hide` and `on_close` (with
 how it closed: button, escape, backdrop, code), matching dhxpyt's
 `afterShow` / `afterHide`. A veto stays out, per wapyt's
 act-then-revert shape.
 
-### DataTable row and cell classes *(quick win)*
+### ~~DataTable row and cell classes~~ *(shipped, #42)*
 `datatable.js` already honours an undocumented `row["_class"]`. Replace it
 with a documented `row_class` (a row key naming the class) and
 `ColumnConfig(cell_class=...)`, so apps can tint overdue rows or flag cells
 without CSS selectors on ids (dhxpyt's `rowCss`, `add_row_css`,
 `add_cell_css`).
 
-### Form `clear()` and DataTable hidden columns *(quick wins)*
+### ~~Form `clear()` and DataTable hidden columns~~ *(shipped, #42 / #43)*
 `Form.clear(values=True, errors=True)` to reset a form for the next entry.
 `ColumnConfig(hidden=True)` plus `hide_column` / `show_column` /
 `is_column_hidden`, kept in `get_column_state` so saved layouts restore it.

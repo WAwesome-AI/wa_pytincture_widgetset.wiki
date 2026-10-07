@@ -28,7 +28,7 @@ see how Monguana points every column's `sort_by` at a hidden rank key.
 
 ## Columns
 
-`ColumnConfig(id, header, width, align, sortable, sort_by, type, ellipsis, icon_by, editable, editor, options, required)`:
+`ColumnConfig(id, header, width, align, sortable, sort_by, type, ellipsis, icon_by, editable, editor, options, required, hidden, css, cell_class_by)`:
 
 - `type="icon"`: the value is an MDI class, drawn as a glyph.
 - `icon_by="key"`: draw the MDI class in `row[key]` before a text cell's value;
@@ -101,12 +101,54 @@ returns to where it was.
 | `group_dirs_first` | Row key whose truthy rows stay on top whatever the sort |
 | `resizable_columns`, `reorderable_columns`, `min_column_width` | Opt-in column layout editing |
 | `frozen_columns` | Leading columns that stay put while the table scrolls sideways; see [Frozen columns](#frozen-columns) |
+| `row_class_by` | Row key holding class names for that row; see [Row and cell classes](#row-and-cell-classes) |
 | `drop_upload` | Accept dropped files |
 | `filter_placeholder`, `empty_text`, `loading_text` | Copy |
 
 Once any column is resized, every column gets a pixel width and the table can
 scroll sideways. Persist layouts from `on_columns`; restore them with
-`set_columns` (widths included).
+`set_columns` (widths and hidden columns included).
+
+## Row and cell classes
+
+Added in [#42](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/42). Style rows and cells from their data, with your
+own CSS:
+
+```python
+DataTableConfig(row_class_by="status_class", columns=[
+    ColumnConfig(id="task", header="Task"),
+    ColumnConfig(id="due", header="Due", css="num", cell_class_by="due_class"),
+])
+# rows: {"id": "1", "task": "Invoice", "due": "...", "status_class": "overdue", "due_class": "late"}
+```
+
+| Option | Adds |
+|---|---|
+| `DataTableConfig(row_class_by="key")` | The class names in `row[key]` (a space-separated string or a list) to the row |
+| `ColumnConfig(css="...")` | Fixed classes to the column's header and every cell |
+| `ColumnConfig(cell_class_by="key")` | The class names in `row[key]` to that column's cell in each row |
+
+Only values that look like class names are applied, so data cannot break the
+markup. Classes stay through edits and `set_cell`. The older `row["_class"]`
+still works.
+
+## Hidden columns
+
+Added in [#42](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/42).
+
+```python
+ColumnConfig(id="internal_id", header="ID", hidden=True)
+table.hide_column("owner"); table.show_column("owner")
+```
+
+- A hidden column keeps its place and width, so showing it puts it back where
+  it was.
+- It does not render, match the filter, freeze, edit, or export (unless named
+  in `to_csv(columns=[...])`).
+- `on_columns` fires with `reason="hide"` or `"show"`, and `get_column_state()`
+  includes `hidden`, so a saved layout restores it.
+- Methods: `hide_column`, `show_column`, `set_column_hidden(id, hidden)`,
+  `is_column_hidden`.
 
 ## Frozen columns
 
@@ -172,7 +214,7 @@ labels.
 | `on_action` | `{action, id, row, selected}` |
 | `on_sort` | `{column, direction}` |
 | `on_filter` | `{value}` |
-| `on_columns` | `{reason: "resize" \| "reorder", column, columns: [{id, width}]}` |
+| `on_columns` | `{reason: "resize" \| "reorder" \| "hide" \| "show", column, columns: [{id, width, hidden}]}` |
 | `on_drop` | `{files: [{name, size, type}]}` (metadata only) |
 
 Dropped files: read the handles with `get_dropped_files()` and pass them to
@@ -184,6 +226,7 @@ Dropped files: read the handles with `get_dropped_files()` and pass them to
 `move_column`, `get_selected_ids`, `get_selected_rows`, `select`,
 `clear_selection`, `sort`, `set_filter`, `set_busy`, `set_empty_text`,
 `set_cell`, `set_cell_error`, `edit_cell`, `cancel_edit`, `set_frozen_columns`,
+`hide_column`, `show_column`, `set_column_hidden`, `is_column_hidden`,
 `to_csv`, `export_csv`, `destroy`.
 
 Selecting rows updates them in place without redrawing the table (since

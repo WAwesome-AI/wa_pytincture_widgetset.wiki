@@ -14,7 +14,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Tree` | `tree` | `add_tree` | Nested, filterable nodes with per-kind right-click menus | [Tree](Tree) |
 | `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; inline cell editing; resizable, reorderable and frozen columns; CSV export; drop upload | [DataTable](DataTable) |
 | `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour and range | [Form](Form) |
-| `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body` | [ModalWindow](ModalWindow) |
+| `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body`; show / hide / close events | [ModalWindow](ModalWindow) |
 | `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
 | `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail: icons, badges, nested groups (a flyout when collapsed), headings, separators, a bottom spacer | [Sidebar](Sidebar) |
 | `Chat` | `chat` | `add_chat` | Streaming AI chat: multi-chat history, model picker, artifacts, voice capture | [Chat](Chat) |
@@ -46,7 +46,6 @@ working titles until they ship.
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
 | `MenuBar` | — | `menu` |
-| ModalWindow events, DataTable row/cell classes and hidden columns, `Form.clear()` | — | `window` events, `grid` `rowCss` / hidden columns, `form.clear` |
 | Two-thumb range slider | the single-thumb `range` field | `slider` `range` |
 | `Chart` | — | `chart` |
 
@@ -56,7 +55,15 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
-- **2026-10-06**: `Sidebar` groups (`SidebarItem(items=...)`, nested, a flyout
+- **2026-10-07**: `Form.clear()` and `reset()`; an unset range now starts at
+  the midpoint of its own min/max instead of its max
+  ([#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43)).
+- **2026-10-07**: `DataTable` row and cell classes (`row_class_by`, column
+  `css`, `cell_class_by`) and hidden columns (`hidden`, `hide_column`,
+  `show_column`) ([#42](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/42)).
+- **2026-10-07**: `ModalWindow` `on_show` / `on_hide` / `on_close` with the
+  close reason; only the topmost modal answers Escape
+  ([#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41)).- **2026-10-06**: `Sidebar` groups (`SidebarItem(items=...)`, nested, a flyout
   on the collapsed rail), `SidebarHeading`, `SidebarSeparator`,
   `SidebarSpacer`, keyboard navigation, `on_toggle` and expand-state
   persistence; its styles moved onto the `--wapyt-*` tokens

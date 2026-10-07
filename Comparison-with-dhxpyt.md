@@ -28,7 +28,7 @@ chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap
 | `form` | `Form` | 🟡 | Text-like inputs, textarea, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, range. No file, avatar or toggle-group fields. See the field table below. |
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |
 | `sidebar` | `Sidebar` | ✅ | Icons, badges, nested groups (a flyout when collapsed), headings, separators, spacers, keyboard navigation; see [Sidebar](Sidebar). |
-| `window` | `ModalWindow` | 🟡 | Modal dialog only, and it fires no events. No movable, resizable or non-modal windows. |
+| `window` | `ModalWindow` | 🟡 | Modal dialog with show / hide / close events. No movable, resizable or non-modal windows. |
 | `chat` | `Chat` | ✅⭐ | wapyt's is much larger: multiple chats with persistence, model picker, artifact panel, push-to-talk and hands-free voice capture. |
 | `cardpanel` | `CardPanel` | ✅ | Searchable card grid with templates. |
 | `toolbar` | `Toolbar` | ✅ | Buttons, toggles, one-of-several groups, text, badges, an icon-only compact mode; see [Toolbar](Toolbar). |
@@ -94,15 +94,18 @@ What each 🟡 / 🔷 row lacks, most useful first. Pure DHTMLX plumbing (`css`,
   palettes, two thumbs). Those need a custom widget, likely in a [Popup](Popup).
 
 ### `grid` → DataTable (🟡)
-Hide/show columns (`hidden`, `is_column_hidden`) · a filter per column header
-· `scroll_to(row, column)` · row and cell CSS hooks (`rowCss`, `add_row_css`;
-an undocumented `row["_class"]` exists) · row drag-and-drop · cell templates
+*Since the review:* hidden columns and row/cell classes shipped in
+[#42](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/42).
+
+A filter per column header · `scroll_to(row, column)` · row drag-and-drop · cell templates
 and column `format` · `hide_row` / `show_row` · row spans · footer rows and
 top/bottom/right splits · per-cell click and hover events · `rowHeight`,
 `autoHeight` · fit-to-content column widths · xlsx / pdf / png export.
 
 ### `form` → Form (🟡)
-`clear()` to reset values · labels on the left (`labelPosition`,
+*Since the review:* `clear()` and `reset()` shipped in [#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43).
+
+Labels on the left (`labelPosition`,
 `labelWidth`, `hiddenLabel`) · focus and blur events, `set_focus(name)` ·
 changing a field's label, placeholder or `required` at runtime
 (`set_properties`) · disabling or hiding the whole form · `maxlength` · field
@@ -120,8 +123,10 @@ wapyt's shape is `on_submit` → the app calls the BFF).
   preview.
 
 ### `window` → ModalWindow (🟡)
-**Events:** closing with ×, Escape or the backdrop tells the app nothing ·
-movable · resizable with minimum sizes · non-modal · position (`left`, `top`,
+*Since the review:* show / hide / close events (with how it closed) shipped
+in [#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41); a veto stays out by design.
+
+Movable · resizable with minimum sizes · non-modal · position (`left`, `top`,
 `set_position`) · full screen · `set_size` after creation · a footer.
 
 ### `menu` → ContextMenu (🟡)

@@ -31,7 +31,31 @@ form.focus_first()
 | `set_content(component)` | **Replaces** the body, destroying anything mounted in it |
 | `set_title(title)` | |
 | `show()` / `hide()` | `hide()` leaves the overlay in the DOM |
-| `close()` | Removes the dialog and its Escape listener |
+| `close()` | Removes the dialog and its Escape listener; safe to call twice |
+| `is_visible()` | |
+
+## Events
+
+Added in [#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41).
+
+```python
+modal.on_hide(lambda e: save_draft() if e["reason"] != "code" else None)
+modal.on_close(lambda e: self.open_modals.remove(modal))
+```
+
+| Event | Payload |
+|---|---|
+| `on_show` | `{}` when it becomes visible (not again while it already is) |
+| `on_hide` | `{reason}` when it stops being visible |
+| `on_close` | `{reason}` when it is removed; nothing fires after it |
+
+`reason` is how it went away: `"button"` (the ×), `"escape"`, `"backdrop"`,
+or `"code"` (your own `hide()` / `close()`). With `dispose_on_close=True` a
+dismissal fires `on_hide` then `on_close`. There is no event that can stop a
+close: wapyt lets it happen and lets the app react.
+
+**Stacked modals:** only the topmost visible one answers Escape, so one press
+closes one dialog.
 
 The modal is mounted on `<body>`, outside any layout, and takes its font from
 `--wapyt-font-family` ([Theming and Icons](Theming-and-Icons)).
