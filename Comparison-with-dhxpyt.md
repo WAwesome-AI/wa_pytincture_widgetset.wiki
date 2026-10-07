@@ -43,7 +43,7 @@ chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap
 | `listbox` | `Listbox` | ✅⭐ | Rich items from fields or an escaped template, live widgets inside items, actions, selection, filter, pointer and keyboard drag-and-drop between lists; see [Listbox](Listbox). No virtual list yet. |
 | `slider` | `Form` `range` field | 🟡🔷 | Native slider with a value readout, as a form field only. |
 | `chart` | — | ❌ | |
-| `kanban` | — | ❌ | Planned on top of `Listbox`: [Roadmap](Roadmap#priority-2c-listbox-then-kanban). |
+| `kanban` | `Kanban` | ✅⭐ | Listbox columns: cards with templates and live widgets, pointer and keyboard moves, WIP limits, add-card, collapsible and reorderable columns; see [Kanban](Kanban). No swimlanes yet. |
 | `ribbon` | — | ❌ | |
 | `cardflow` | `CardPanel`, `ResourceBoard` | 🔷 | A searchable card grid and a master/detail board cover the card-list cases; no sortable, groupable, expand-in-place row cards. |
 | `theme` (module) | `MainWindow.set_theme`, `--wapyt-*` tokens | 🟡🔷 | Light/dark via `data-wapyt-theme`; font via `--wapyt-font-family`. |

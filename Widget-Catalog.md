@@ -26,17 +26,18 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Toolbar` | `toolbar` | `add_toolbar` | Buttons, toggles, groups, text, separators and spacers; drops to icons when narrow | [Toolbar](Toolbar) |
 | `ContextMenu` | `contextmenu` | — (`attach` / `show_at`) | Right-click menus with icons, shortcuts, danger/disabled items, checkable and radio items, and submenus | [ContextMenu](ContextMenu) |
 | `MenuBar` | `menubar` | `add_menubar` | File / Edit / View menu bar whose titles open ContextMenu dropdowns | [MenuBar](MenuBar) |
+| `Kanban` | `kanban` | `add_kanban` | Listbox columns with counts, WIP limits, add-card buttons, collapsible and reorderable columns, a board-wide filter | [Kanban](Kanban) |
 | `Listbox` | `listbox` | `add_listbox` | Rich items (fields or an escaped template) hosting live widgets; actions, selection, filter; drag-and-drop within and between lists | [Listbox](Listbox) |
 | `ProgressBar` / `progress_html` | `progressbar` | `add_progressbar` | Determinate or indeterminate bars with states; also static markup | [ProgressBar](ProgressBar) |
 | `Pagination` | `pagination` | `add_pagination` | First/prev/next/last, page box or numbered buttons, page sizes, summary; unknown totals | [Pagination](Pagination) |
 | `Popup` | `popup` | — (`show` / `toggle` at an anchor) | Anchored popover for pickers, help and small forms | [Popup](Popup) |
 | `tooltip` / `tooltip_attr` | `popup` | — (functions) | Styled tooltips; every widget's `title` text uses them | [Popup and tooltips](Popup#tooltips) |
 
-**21 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+**22 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `ModalConfig`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
-`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `MenuBarConfig`, `ListboxConfig`, `ListAction`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `SidebarHeading`, `SidebarSeparator`, `SidebarSpacer`, `ChatConfig`, `ChatAgentConfig`,
+`ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `MenuBarConfig`, `ListboxConfig`, `ListAction`, `KanbanConfig`, `KanbanColumn`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `SidebarHeading`, `SidebarSeparator`, `SidebarSpacer`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
 `CardPanelCardConfig`, `ResourceBoardConfig`, `ResourceItem`.
 
@@ -48,7 +49,6 @@ working titles until they ship.
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
 | Two-thumb range slider | the single-thumb `range` field | `slider` `range` |
-| `Kanban` (Listbox columns) | — | `kanban` |
 | `Chart` | — | `chart` |
 
 See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
@@ -57,7 +57,10 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
-- **2026-10-07**: **`Listbox`** added: rich items with an escaped template,
+- **2026-10-07**: **`Kanban`** added, built from Listbox columns: counts and
+  WIP limits (optionally strict), add-card buttons, collapsible and
+  reorderable columns, a board-wide filter and selection
+  ([#46](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/46)).- **2026-10-07**: **`Listbox`** added: rich items with an escaped template,
   `item_body` for live widgets, `ListAction`s, selection, a filter, and
   pointer and keyboard drag-and-drop within and between lists
   ([#45](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/45)).- **2026-10-07**: **`MenuBar`** added. `ContextMenu` gains persistent

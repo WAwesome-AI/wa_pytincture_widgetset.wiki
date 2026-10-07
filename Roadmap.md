@@ -143,7 +143,9 @@ items can hold.*
   `on_activate`, a filter box, an empty state, `add_item` / `update_item` /
   `remove_item` without a full redraw, and virtual rendering for long lists.
 
-### `Kanban`
+### ~~`Kanban`~~ *(shipped 2026-10-07, [#46](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/46); see [Kanban](Kanban))*
+Everything below shipped except swimlanes.
+
 *dhxpyt: `kanban`.* A row of `Listbox` columns sharing one drag group: column
 headers with counts and optional WIP limits, add-card buttons, collapsible and
 reorderable columns, horizontal scroll, and swimlanes later. A card is a

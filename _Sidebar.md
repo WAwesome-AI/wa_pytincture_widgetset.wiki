@@ -22,6 +22,7 @@
 - [ContextMenu](ContextMenu)
 - [MenuBar](MenuBar)
 - [Listbox](Listbox)
+- [Kanban](Kanban)
 - [ProgressBar](ProgressBar)
 - [Pagination](Pagination)
 - [Popup and tooltips](Popup)
