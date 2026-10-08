@@ -27,6 +27,7 @@
 - [ProgressBar](ProgressBar)
 - [Pagination](Pagination)
 - [Popup and tooltips](Popup)
+- [Chart](Chart)
 
 **Guides**
 - [Events and Async](Events-and-Async)

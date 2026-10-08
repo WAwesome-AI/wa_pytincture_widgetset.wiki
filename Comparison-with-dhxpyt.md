@@ -43,7 +43,7 @@ for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review
 | `combobox` | `Form` `combo` field | 🟡🔷 | Search as you type, multi-select chips and custom values, as a form field only. |
 | `listbox` | `Listbox` | ✅⭐ | Rich items from fields or an escaped template, live widgets inside items, actions, selection, filter, pointer and keyboard drag-and-drop between lists; see [Listbox](Listbox). No virtual list yet. |
 | `slider` | `Form` `range` field | 🟡🔷 | One thumb (native) or two (`range=True`), tick marks and labels, a value readout; as a form field only. |
-| `chart` | — | ❌ | |
+| `chart` | `Chart` | ✅ | [Chart](Chart) on Chart.js: line, area, bar, pie, doughnut, polar area, scatter, bubble, radar; fills and follows resizable containers; one value axis by design. |
 | `kanban` | `Kanban` | ✅⭐ | Listbox columns: cards with templates and live widgets, pointer and keyboard moves, WIP limits, add-card, collapsible and reorderable columns; see [Kanban](Kanban). No swimlanes yet. |
 | `ribbon` | — | ❌ | Not planned: `Toolbar` with groups and dropdowns covers the need. |
 | `cardflow` | `CardPanel`, `ResourceBoard` | 🔷 | A searchable card grid and a master/detail board cover the card-list cases; no sortable, groupable, expand-in-place row cards. |

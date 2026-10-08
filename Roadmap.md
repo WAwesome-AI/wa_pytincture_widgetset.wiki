@@ -159,7 +159,7 @@ order changes alike.
 ## Priority 3: when an app needs them
 | Candidate | dhxpyt | Notes |
 |---|---|---|
-| `Chart` | `chart` | pyTincture's CSP (`script-src 'self'`) means vendoring a library; prefer small dependency-free SVG charts (line, bar, pie, sparkline) |
+| ~~`Chart`~~ | `chart` | Shipped as [Chart](Chart) in [#65](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/65), on a vendored Chart.js (the CSP rules out a CDN) |
 | `Scheduler` (was "standalone `Calendar`") | `calendar` (picker only) | **Spec written: [Scheduler spec](Spec-Scheduler).** Day / week / month / agenda views with drag-and-drop appointments; a mini month picker could ship first |
 | ~~Movable `Window`~~ | `window` | Shipped as [Window](Window) in [#64](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/64) |
 | ~~Tree drag-and-drop, checkboxes~~ and inline rename | `tree` | Checkboxes and drag-and-drop shipped in [#63](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/63); inline rename, copy-drag and dragging between trees remain. See the [Tree gaps](Comparison-with-dhxpyt#tree--tree-) |
