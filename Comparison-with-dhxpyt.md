@@ -108,12 +108,14 @@ top/bottom/right splits · per-cell click and hover events · `rowHeight`,
 ### `form` → Form (🟡)
 *Since the review:* `clear()` and `reset()` shipped in [#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43); buttons and
 labels on the left (`labelPosition`, `labelWidth`, `hiddenLabel`) in [#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53);
-fieldsets, spacers and static text in [#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54).
+fieldsets, spacers and static text in [#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54); validation
+callables and `successMessage` in [#55](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/55) (a Python function, run in the
+browser).
 
 Focus and blur events, `set_focus(name)` ·
 changing a field's label, placeholder or `required` at runtime
 (`set_properties`) · disabling or hiding the whole form · `maxlength` · field
-icons · a validation callable and `successMessage` / `preMessage` · form
+icons · `preMessage` · form
 `title`, `padding`, nested rows/cols · posting from the form itself (`send`;
 wapyt's shape is `on_submit` → the app calls the BFF).
 

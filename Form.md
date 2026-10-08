@@ -235,6 +235,39 @@ FieldConfig(id="labels", label="Labels", type="combo", multiple=True,
 - `set_values` and `set_field_options` drop values that are not options
   unless `allow_custom` is on.
 
+## Validators
+
+Added in [#55](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/55).
+
+```python
+def end_after_start(value, values):
+    start = values.get("start")
+    return f"Must be after {start}" if start and value <= start else None
+
+FieldConfig(id="end", label="End", type="date", validate=end_after_start,
+            success_message="Looks good")
+form.set_validator("port", lambda v, vals: None if v < 1024 else "Use a port below 1024")
+```
+
+- `validate=fn` is an ordinary Python function. Your app's UI code runs in
+  the browser under Pyodide, so the form calls it directly, like an event
+  handler. It gets the field's value and `values`, the whole form, so rules
+  that compare fields work.
+- Return `None` (or `""` or `True`) when the value is fine, or the message
+  to show. `False` shows "Invalid value". If it raises, the field shows
+  "Invalid value" and the traceback goes to the browser console (as
+  warnings: Pyodide prints Python errors there).
+- It runs after the built-in checks (`required`, bounds, `min_length`,
+  `pattern`, `matches`) pass, and only when the field has a value and is
+  shown and enabled. An empty optional field is never passed to it.
+- `set_validator(id, fn)` adds or replaces one later; `set_validator(id,
+  None)` removes it.
+- `success_message` shows under the field, in green, once it passes; the
+  next edit clears it.
+- Validators are synchronous. One that needs to ask the server can't be
+  written this way yet: validate on the BFF and show its answer with
+  `set_error`.
+
 ## Validation is a convenience
 
 `on_submit` fires only after client-side validation passes, but **the BFF must

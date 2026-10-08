@@ -56,6 +56,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: Form **validators**: `FieldConfig(validate=fn)` runs a Python function in the
+  browser, `set_validator` changes it, and `success_message` shows once a field
+  passes ([#55](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/55)).
 - **2026-10-08**: Form **fieldsets** (`FormFieldset`, nestable, hide / disable as a unit),
   **spacers** (`FormSpacer`) and **static** fields (`type="static"`). Validation
   now skips hidden and disabled fields ([#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54)).
