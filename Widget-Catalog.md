@@ -51,6 +51,7 @@ working titles until they ship.
 
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
+| `Scheduler` | the `date` field's native picker | `calendar` (a picker only; this goes further: day / week / month views with drag-and-drop appointments, see [Spec: Scheduler](Spec-Scheduler)) |
 
 See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
