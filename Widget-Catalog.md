@@ -23,7 +23,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | `ResourceBoard` | `resourceboard` | `add_resourceboard` | Master/detail list with a templated detail pane | [ResourceBoard](ResourceBoard) |
 | `filetransfer` | `filetransfer` | — (functions) | Native save/open/folder pickers and streaming uploads/downloads | [File Transfer](File-Transfer) |
 | `message` | `message` | — (functions) | Toasts, plus awaitable alert / confirm / prompt dialogs | [Message](Message) |
-| `Toolbar` | `toolbar` | `add_toolbar` | Buttons, toggles, groups, text, separators and spacers; drops to icons when narrow | [Toolbar](Toolbar) |
+| `Toolbar` | `toolbar` | `add_toolbar` | Buttons, toggles, groups, dropdown and split buttons, text, separators and spacers; drops to icons when narrow | [Toolbar](Toolbar) |
 | `ContextMenu` | `contextmenu` | — (`attach` / `show_at`) | Right-click menus with icons, shortcuts, danger/disabled items, checkable and radio items, and submenus | [ContextMenu](ContextMenu) |
 | `MenuBar` | `menubar` | `add_menubar` | File / Edit / View menu bar whose titles open ContextMenu dropdowns | [MenuBar](MenuBar) |
 | `Kanban` | `kanban` | `add_kanban` | Listbox columns with counts, WIP limits, add-card buttons, collapsible and reorderable columns, a board-wide filter | [Kanban](Kanban) |
@@ -56,6 +56,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: `Toolbar` **dropdown and split buttons**: `ToolbarButton(items=[MenuItem...], split=)`,
+  `on_select`, `on_open`, `set_menu_items`, `set_checked`, and `set_disabled` /
+  `set_hidden` for menu items ([#50](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/50)).
 - **2026-10-08**: Form **two-thumb range** (`FieldConfig(type="range", range=True)`
   reads `[low, high]`) and tick marks (`ticks`, `major_ticks`, `tick_labels`)
   for every range field; the range readout no longer resizes the track

@@ -31,7 +31,7 @@ chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap
 | `window` | `ModalWindow` | 🟡 | Modal dialog with show / hide / close events. No movable, resizable or non-modal windows. |
 | `chat` | `Chat` | ✅⭐ | wapyt's is much larger: multiple chats with persistence, model picker, artifact panel, push-to-talk and hands-free voice capture. |
 | `cardpanel` | `CardPanel` | ✅ | Searchable card grid with templates. |
-| `toolbar` | `Toolbar` | ✅ | Buttons, toggles, one-of-several groups, text, badges, an icon-only compact mode; see [Toolbar](Toolbar). |
+| `toolbar` | `Toolbar` | 🟡 | Buttons, toggles, one-of-several groups, dropdown and split buttons, text, badges, an icon-only compact mode; see [Toolbar](Toolbar). No search input, date picker or loading state. |
 | `menu`, `ContextMenu` (0.9.19) | `ContextMenu`, `MenuBar` | 🟡 | Right-click menus and a menu bar, with submenus, checked and radio items and persistent item state; see [MenuBar](MenuBar). No badge counts or item HTML. |
 | `message` (alert/confirm/toast) | `message` | ✅ | Toasts plus awaitable `alert` / `confirm` / `prompt`; see [Message](Message). |
 | `pagination` | `Pagination` | ✅ | Page box or numbered buttons, page sizes, summary, unknown totals; see [Pagination](Pagination). |
@@ -121,6 +121,15 @@ wapyt's shape is `on_submit` → the app calls the BFF).
 - **Text (🟡):** a read-only labelled value that `get_values` returns.
 - **Toggle group, Avatar (❌):** segmented buttons; an image upload with
   preview.
+
+### `toolbar` → Toolbar (🟡)
+*Since the review:* dropdown menus (dhxpyt's `MenuItemConfig` with `items`)
+shipped as dropdown and split buttons in [#50](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/50), and the row moved from
+✅ to 🟡 on a 2026-10-08 re-check against dhxpyt's configs.
+
+An `InputConfig` search box in the bar · a `DatePickerConfig` button · a
+`loading` spinner state on buttons · `hotkey` bindings · image buttons and
+custom HTML items (wapyt keeps markup out of the toolbar on purpose).
 
 ### `window` → ModalWindow (🟡)
 *Since the review:* show / hide / close events (with how it closed) shipped

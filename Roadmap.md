@@ -97,6 +97,8 @@ Not scheduled; picked up when an app asks. Details per row are in the
 - **ModalWindow → Window:** movable, resizable, non-modal, position, full
   screen (the existing Priority 3 "Movable `Window`").
 - **ContextMenu:** badge counts · placement relative to an element.
+- **Toolbar:** a search input · a loading state on buttons · hotkeys ·
+  a date-picker button. Dropdown and split buttons shipped in [#50](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/50).
 - **Pickers as custom widgets** (likely in a [Popup](Popup)): date ranges,
   disabled and highlighted days, an inline month view (toward the
   [Scheduler](Spec-Scheduler)) · colour palettes and alpha · combo item
