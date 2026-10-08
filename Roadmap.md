@@ -90,8 +90,9 @@ Not scheduled; picked up when an app asks. Details per row are in the
   fit-to-content widths · xlsx / pdf export.
 - **Form:** focus / blur events and `set_focus(name)` · `set_properties` at runtime ·
   whole-form disable / hide · `maxlength` · field icons · per-option disabled
-  in groups · validation hooks (server-side; Python callables cannot run in
-  the browser) · `success_message` · a file field (file list, drop zone,
+  in groups · Python validation callables (they run in the
+  browser under Pyodide like any handler; synchronous checks first, async
+  ones that ask the BFF later) · `success_message` · a file field (file list, drop zone,
   required files), then avatar · toggle group. Buttons and labels on the
   left shipped in [#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53); fieldsets, spacers and static fields in [#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54). The rest is in this order of value.
 - **ModalWindow → Window:** movable, resizable, non-modal, position, full
