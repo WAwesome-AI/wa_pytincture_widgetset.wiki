@@ -19,6 +19,7 @@ Apps built on it: [Monguana](https://github.com/El-Iguana/monguana_wapyt)
 | Handle events and call the backend | [Events and Async](Events-and-Async) |
 | Show a toast or ask for confirmation | [Message](Message) |
 | Build a form: fields, buttons, sections, validation | [Form](Form) |
+| Show nested items people can tick or drag around | [Tree](Tree) |
 | Put buttons and dropdown menus along the top | [Toolbar](Toolbar) |
 | Add a right-click menu | [ContextMenu](ContextMenu) |
 | Add a File / Edit / View menu bar | [MenuBar](MenuBar) |
