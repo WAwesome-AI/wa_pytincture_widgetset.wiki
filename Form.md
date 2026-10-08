@@ -36,6 +36,7 @@ An unknown `type` raises `ValueError` when the config is serialized.
 | `date`, `time`, `datetime-local` | native pickers | ISO string (`2026-10-06`, `14:30`, `2026-10-06T14:30`), or `None` |
 | `color` | native colour picker | `#rrggbb` |
 | `range` | slider with its value shown beside it; without a `value` it starts at the midpoint of `min`–`max`. With `range=True` it has two thumbs; see [Two-thumb ranges and ticks](#two-thumb-ranges-and-ticks) | number; `[low, high]` with `range=True` |
+| `static` | a read-only value shown as text, with its label; see [Fieldsets, spacers and static fields](#fieldsets-spacers-and-static-fields) | whatever was set (string, number…), or `None` |
 | `hidden` | none | string |
 
 ```python
@@ -169,6 +170,46 @@ FieldConfig(id="q", label="Search", type="search", placeholder="Search", hidden_
 - `hidden_label=True` hides a label from sight but keeps it as the field's
   accessible name, for a search box whose placeholder says what it is.
 
+## Fieldsets, spacers and static fields
+
+Added in [#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54).
+
+```python
+from wapyt import FormFieldset, FormSpacer
+
+FormConfig(columns=2, label_position="left", fields=[
+    FieldConfig(id="created", label="Created", type="static", value="2026-10-08"),
+    FormSpacer(),                                    # leaves the next cell empty
+    FormFieldset("conn", "Connection", span=2, columns=2, fields=[
+        FieldConfig(id="host", label="Host", required=True),
+        FieldConfig(id="port", label="Port", type="number", value=22),
+    ]),
+    FieldConfig(id="use_proxy", label="Use a proxy", type="toggle", span=2),
+    FormFieldset("proxy", "Proxy", span=2, disabled=True, fields=[
+        FieldConfig(id="proxy_host", label="Proxy host", required=True),
+    ]),
+])
+form.on_change(lambda p: p["id"] == "use_proxy" and form.set_field_disabled("proxy", not p["value"]))
+```
+
+- **`FormFieldset`** is a titled, bordered group with its own grid
+  (`columns` 1–3) that takes `span` in the grid around it, and can be nested.
+  `show_field`, `hide_field` and `set_field_disabled` with its id act on
+  everything inside. `label_position` and `label_width` set on it apply to
+  its fields. Its fields stay flat in `get_values`.
+- **`FormSpacer`** is an empty cell (`span` cells wide) or, with `height`, a
+  fixed gap. Give it an `id` to show or hide it.
+- **`type="static"`** shows a value as text beside or under its label.
+  `get_values` returns it as it was set, `set_values` changes it, and
+  `placeholder` shows while it is empty. It is read out with its label but is
+  not a tab stop, and it cannot be `required`.
+- **Hidden and disabled fields are not validated**: a field that is hidden or
+  disabled, directly or through a fieldset, never blocks a submit. That is
+  what makes optional sections like the proxy above work. Those fields still
+  appear in `get_values`.
+- `set_values`, `clear` and `reset` don't fire `on_change`, so re-apply any
+  sections you switch on and off after calling them.
+
 ## Combo
 
 A select you can type into, for long lists and for tag-style picks.
@@ -197,7 +238,8 @@ FieldConfig(id="labels", label="Labels", type="combo", multiple=True,
 ## Validation is a convenience
 
 `on_submit` fires only after client-side validation passes, but **the BFF must
-revalidate everything**. Show its errors with `set_error(field_id, message)`
+revalidate everything**. Fields that are hidden or disabled (directly or
+through a fieldset) are skipped, but still sent. Show its errors with `set_error(field_id, message)`
 (`None` for form-wide) or `set_errors({...})`, and disable the buttons with
 `set_busy(True)` while the call is in flight.
 
@@ -241,5 +283,5 @@ Picks that are still offered stay picked.
 
 ## Not yet
 
-No file, avatar or toggle-group fields, fieldsets or spacers. Range tick labels are plain numbers (no units or custom text). Combo options can't be loaded from the
+No file, avatar or toggle-group fields. Range tick labels are plain numbers (no units or custom text). Combo options can't be loaded from the
 server as you type. See the [Roadmap](Roadmap).
