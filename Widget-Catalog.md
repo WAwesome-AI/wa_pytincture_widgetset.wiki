@@ -11,7 +11,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | Widget | Module | Mount | What it is | Page |
 |---|---|---|---|---|
 | `Layout` / `MainWindow` | `layout` | `add_layout` | Flexbox rows/columns of cells with optional drag-to-resize splitters; `MainWindow` is the app entrypoint base | [Layout and MainWindow](Layout-and-MainWindow) |
-| `Tree` | `tree` | `add_tree` | Nested, filterable nodes with per-kind right-click menus | [Tree](Tree) |
+| `Tree` | `tree` | `add_tree` | Nested, filterable nodes with per-kind right-click menus, checkboxes, drag-and-drop and full keyboard support | [Tree](Tree) |
 | `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; inline cell editing; resizable, reorderable and frozen columns; CSV export; drop upload | [DataTable](DataTable) |
 | `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, and range (one or two thumbs, with ticks); toggle groups, file and avatar fields, buttons anywhere, fieldsets, spacers and static values, labels on top or on the left, Python validators (sync or async) | [Form](Form) |
 | `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body`; show / hide / close events | [ModalWindow](ModalWindow) |
@@ -57,6 +57,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: `Tree` **checkboxes** (cascading or independent), **drag-and-drop** (pointer and
+  Alt+arrows, act-then-revert `on_move` / `move`) and **keyboard / screen-reader** support,
+  which it had none of ([#63](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/63)).
 - **2026-10-08**: Form **toggle groups** (`type="toggle_group"`, one choice or `multiple`, icons on segments) ([#62](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/62)).
 - **2026-10-08**: Form **file** and **avatar** fields; `get_files` / `adopt_files` hand files to `filetransfer` ([#61](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/61)).
 - **2026-10-08**: Form **async validators** (`async def`; submit waits); blur validation can no longer swallow a click ([#60](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/60)).

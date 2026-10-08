@@ -25,7 +25,7 @@ for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review
 |---|---|---|---|
 | `layout` (`Layout`, `MainWindow`) | `Layout`, `MainWindow` | ✅ | Same idea and `add_*` helpers. Resizable cells with keyboard-accessible splitters; cells collapse, hide and show. wapyt needs `APP_ENTRYPOINT` because pyTincture only auto-detects dhxpyt's `MainWindow`. |
 | `grid` | `DataTable` | 🟡 | Sort, filter, single/multi selection, context menu, resizable/reorderable columns, drop upload, inline cell editing (text, number, select, checkbox, date), frozen leading columns, CSV export with a formula-injection guard. No row spans or footer rows. |
-| `tree` | `Tree` | 🟡 | Filter box, context menus by node kind and flags, persisted expansion. No checkboxes, drag-and-drop or inline rename. |
+| `tree` | `Tree` | 🟡 | Filter box, context menus by node kind and flags, persisted expansion, checkboxes (cascading), drag-and-drop, keyboard and screen-reader support. No inline rename. |
 | `form` | `Form` | ✅ | Every dhxpyt control (file and avatar fields, toggle groups, static text, two-thumb range included), buttons anywhere, fieldsets and spacers, labels on top or on the left, Python validators (sync or async), focus events, `set_properties`, whole-form disable and hide. Not copied: posting from the form itself, `before*` vetoes, `on_keydown`, a form title. See the field table below. |
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |
 | `sidebar` | `Sidebar` | ✅ | Icons, badges, nested groups (a flyout when collapsed), headings, separators, spacers, keyboard navigation; see [Sidebar](Sidebar). |
@@ -132,12 +132,13 @@ custom HTML items (wapyt keeps markup out of the toolbar on purpose).
 
 ### `tree` → Tree (🟡)
 Moved from ✅ on the 2026-10-08 re-check: the row's own note listed missing
-features.
+features. *Since then:* checkboxes (`checkbox`, `check_item`, `get_checked`,
+cascading or not) and drag-and-drop (`dragMode`, `dropBehaviour`, with
+per-node draggable / droppable) shipped in [#63](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/63), together with keyboard and
+screen-reader support dhxpyt's wrapper did not have.
 
-Checkboxes (`checkbox`, `check_item`, `get_checked`) · drag-and-drop with
-copy and drop rules (`dragMode`, `dragCopy`, `dropBehaviour`) · inline rename
-(`editable`, `edit_item`) · item templates · `focus_item`. Drag-and-drop and
-checkboxes are on the [Roadmap](Roadmap#priority-3-when-an-app-needs-them).
+Still missing: inline rename (`editable`, `edit_item`) · item templates ·
+`dragCopy` (copy instead of move) · dragging between two trees.
 
 ### `window` → ModalWindow (🟡)
 *Since the review:* show / hide / close events (with how it closed) shipped
