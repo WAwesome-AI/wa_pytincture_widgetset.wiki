@@ -35,7 +35,8 @@ without one are constructed with `container=` or have no DOM of their own.
 
 **22 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
-`FormConfig`, `FieldConfig`, `SelectOption`, `ModalConfig`, `TabWidgetConfig`,
+`FormConfig`, `FieldConfig`, `SelectOption`, `FormButton`, `FormFieldset`,
+`FormSpacer`, `ModalConfig`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
 `ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `MenuBarConfig`, `ListboxConfig`, `ListAction`, `KanbanConfig`, `KanbanColumn`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `SidebarHeading`, `SidebarSeparator`, `SidebarSpacer`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
