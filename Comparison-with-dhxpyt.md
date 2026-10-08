@@ -26,7 +26,7 @@ for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review
 | `layout` (`Layout`, `MainWindow`) | `Layout`, `MainWindow` | ✅ | Same idea and `add_*` helpers. Resizable cells with keyboard-accessible splitters; cells collapse, hide and show. wapyt needs `APP_ENTRYPOINT` because pyTincture only auto-detects dhxpyt's `MainWindow`. |
 | `grid` | `DataTable` | 🟡 | Sort, filter, single/multi selection, context menu, resizable/reorderable columns, drop upload, inline cell editing (text, number, select, checkbox, date), frozen leading columns, CSV export with a formula-injection guard. No row spans or footer rows. |
 | `tree` | `Tree` | 🟡 | Filter box, context menus by node kind and flags, persisted expansion. No checkboxes, drag-and-drop or inline rename. |
-| `form` | `Form` | 🟡 | Text-like inputs, textarea, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, one- and two-thumb range, static text; buttons anywhere, fieldsets and spacers, labels on top or on the left, Python validators. No file, avatar or toggle-group fields, focus events or runtime `set_properties`. See the field table below. |
+| `form` | `Form` | 🟡 | Text-like inputs, textarea, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, one- and two-thumb range, static text; buttons anywhere, fieldsets and spacers, labels on top or on the left, Python validators. No file, avatar or toggle-group fields, keydown events or runtime `set_properties`. See the field table below. |
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |
 | `sidebar` | `Sidebar` | ✅ | Icons, badges, nested groups (a flyout when collapsed), headings, separators, spacers, keyboard navigation; see [Sidebar](Sidebar). |
 | `window` | `ModalWindow` | 🟡 | Modal dialog with show / hide / close events. No movable, resizable or non-modal windows. |
@@ -110,9 +110,9 @@ top/bottom/right splits · per-cell click and hover events · `rowHeight`,
 labels on the left (`labelPosition`, `labelWidth`, `hiddenLabel`) in [#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53);
 fieldsets, spacers and static text in [#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54); validation
 callables and `successMessage` in [#55](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/55) (a Python function, run in the
-browser).
+browser); focus and blur events and `set_focus` in [#56](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/56).
 
-Focus and blur events, `set_focus(name)` ·
+`on_keydown` ·
 changing a field's label, placeholder or `required` at runtime
 (`set_properties`) · disabling or hiding the whole form · `maxlength` · field
 icons · `preMessage` · form

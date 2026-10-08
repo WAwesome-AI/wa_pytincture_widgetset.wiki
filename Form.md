@@ -285,12 +285,33 @@ through a fieldset) are skipped, but still sent. Show its errors with `set_error
 | `on_change` | `{id, value}`: per keystroke or drag for text, number, date, colour and range fields; per pick for select, combo, checkbox, toggle and groups |
 | `on_invalid` | `{errors}`, plus `id` when a `submit=True` button was pressed |
 | `on_click` | `{id}` from a `FormButton`; `{id, values}` from a `submit=True` one, once validation passes |
+| `on_focus` | `{id}` when focus moves into a field |
+| `on_blur` | `{id, value}` when focus leaves a field |
+
+### Focus
+
+Added in [#56](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/56).
+
+```python
+form.on_blur(lambda p: form.validate_field(p["id"]))   # check each field as it is left
+form.set_focus("host")                                  # False if hidden, disabled or static
+form.get_focused()                                      # "host", or None
+```
+
+- `on_focus` and `on_blur` fire once per field: moving between radio options,
+  the two thumbs of a range, or a combo's chips stays inside the field and
+  fires nothing. Form buttons don't fire them.
+- `set_focus(id)` focuses a field (a radio group's checked option, a range's
+  low thumb) or a `FormButton`, and returns whether it could.
+- `validate_field(id)` runs one field's checks and shows only its result,
+  leaving the other fields' messages alone. It returns the message, or `None`.
 
 ## Methods
 
 `get_values`, `set_values`, `clear`, `reset`, `set_field_options`,
 `show_field`, `hide_field`, `set_field_disabled`, `set_busy`, `focus_first`,
-`submit`, `validate`, `set_error`, `set_errors`, `clear_errors`,
+`set_focus`, `get_focused`, `submit`, `validate`, `validate_field`,
+`set_error`, `set_errors`, `clear_errors`, `set_validator`,
 `set_button_text`, `set_button_loading`.
 
 ### Clearing and resetting

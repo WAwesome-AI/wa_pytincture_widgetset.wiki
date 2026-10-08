@@ -57,6 +57,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: Form `on_focus` / `on_blur` (per field), `set_focus`, `get_focused` and
+  `validate_field` for validate-on-blur; removing a combo chip no longer blurs the
+  field ([#56](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/56)).
 - **2026-10-08**: Form **validators**: `FieldConfig(validate=fn)` runs a Python function in the
   browser, `set_validator` changes it, and `success_message` shows once a field
   passes ([#55](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/55)).

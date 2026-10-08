@@ -88,12 +88,12 @@ Not scheduled; picked up when an app asks. Details per row are in the
   drag-and-drop · cell templates and column `format` · hide/show rows · row
   spans · footer rows · per-cell click events · row height options ·
   fit-to-content widths · xlsx / pdf export.
-- **Form:** focus / blur events and `set_focus(name)` · `set_properties` at runtime ·
+- **Form:** `set_properties` at runtime ·
   whole-form disable / hide · `maxlength` · field icons · per-option disabled
   in groups · async validators that ask the BFF (synchronous
   Python validators and `success_message` shipped in [#55](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/55)) · a file field (file list, drop zone,
   required files), then avatar · toggle group. Buttons and labels on the
-  left shipped in [#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53); fieldsets, spacers and static fields in [#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54). The rest is in this order of value.
+  left shipped in [#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53); fieldsets, spacers and static fields in [#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54); focus and blur events, `set_focus` and `validate_field` in [#56](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/56). The rest is in this order of value.
 - **ModalWindow → Window:** movable, resizable, non-modal, position, full
   screen (the existing Priority 3 "Movable `Window`").
 - **ContextMenu:** badge counts · placement relative to an element.
