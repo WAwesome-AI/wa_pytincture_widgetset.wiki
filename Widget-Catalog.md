@@ -60,6 +60,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: **wapyt 0.2.0.dev1 published to PyPI** as a pre-release, the first release from
+  this repository ([#68](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/68)). Since: the iCal export no longer prints a `SyntaxWarning` on import, and CI
+  fails on source warnings ([#69](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/69)).
 - **2026-10-08**: **`Scheduler`** added: day, week, work week, month and agenda views; drag (or
   keyboard) to create, move and resize; act-then-`revert`; iCal export and a print view ([#67](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/67)).
 - **2026-10-08**: **`Chart`** added, on a vendored Chart.js 4.5.1: fills and follows its container

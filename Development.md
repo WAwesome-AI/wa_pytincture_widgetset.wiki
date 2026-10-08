@@ -150,38 +150,48 @@ The version lives in three places that must agree: `pyproject.toml`,
 pyTincture reads it by parsing the file) and the asset manifest.
 `tests/test_release_metadata.py` checks they do.
 
-`main` is **`0.2.0.dev0`**, a development release on the way to 0.2.0. 0.2.0
-is released once the [Roadmap](Roadmap)'s parity items and the
-[Scheduler](Spec-Scheduler) are done.
+`main` is **`0.2.0.dev1`**, a development release on the way to 0.2.0; it is
+on PyPI as a pre-release (below). 0.2.0 is released once the
+[Roadmap](Roadmap)'s parity items and the [Scheduler](Scheduler) are done.
 
 **To release** (a maintainer):
 
-1. Set the version in all three places (for a final release, drop `.dev0`),
-   run `python3 scripts/generate_assets_manifest.py .`, and merge.
+1. Set the version in all three places (for a final release, drop the
+   `.devN`), run `python3 scripts/generate_assets_manifest.py .`, open a PR
+   and merge it.
 2. Tag `main` and push the tag:
 
    ```bash
-   git tag v0.2.0 && git push origin v0.2.0
+   git tag -a v0.2.0 -m "wapyt 0.2.0" && git push origin v0.2.0
    ```
 
 3. `.github/workflows/release.yml` checks the tag equals all three versions,
-   re-runs the CI checks, builds and verifies the files, publishes them to
-   PyPI, and creates a GitHub release with them. Versions ending in `aN`,
-   `bN`, `rcN` or `.devN` are marked pre-release, and pip installs them only
-   with `--pre`.
+   re-runs the CI checks, and builds and verifies the files.
+4. The publish step then **waits for approval**: in the Actions run, click
+   **Review deployments**, tick `pypi`, **Approve and deploy**. It publishes
+   to PyPI and creates a GitHub release with the files. Versions ending in
+   `aN`, `bN`, `rcN` or `.devN` are marked pre-release, and pip installs
+   them only with `--pre` (or the exact version).
 
 Publishing uses PyPI **trusted publishing**: no API token is stored anywhere.
 
-**One-time setup before the first release:**
+**Set up (done 2026-10-08):**
 
-- On PyPI, an owner of the `wapyt` project adds a trusted publisher: owner
-  `WAwesome-AI`, repository `wa_pytincture_widgetset`, workflow
-  `release.yml`, environment `pypi`. (wapyt 0.1.0 was published in December
-  2025 from the original `schapman1974/wA_pytincture_widgetset` repository.)
-- On GitHub, create the `pypi` environment in this repository's settings;
-  adding required reviewers means a tag cannot publish without approval.
+- PyPI: the `wapyt` project's owners are Stephen and `el-iguana26`; its
+  trusted publisher is owner `WAwesome-AI`, repository
+  `wa_pytincture_widgetset`, workflow `release.yml`, environment `pypi`.
+  (wapyt 0.1.0 was published in December 2025 from the original
+  `schapman1974/wA_pytincture_widgetset` repository.)
+- GitHub: the `pypi` environment has a required reviewer and only accepts
+  `v*` tags, so nothing publishes without a release tag and an approval.
 - TestPyPI cannot be used to rehearse: the name `wapyt` there belongs to an
   unrelated project. Rehearse with a `.devN` tag on PyPI instead.
+
+**Releases from this repository:**
+
+| Version | Date | Notes |
+|---|---|---|
+| [0.2.0.dev1](https://pypi.org/project/wapyt/0.2.0.dev1/) | 2026-10-08 | Trial run of the pipeline ([#68](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/68), [GitHub release](https://github.com/WAwesome-AI/wa_pytincture_widgetset/releases/tag/v0.2.0.dev1)). Everything through the Scheduler. Prints a harmless `SyntaxWarning` on import from the iCal code, fixed after it in [#69](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/69). |
 
 ## Contributing
 
