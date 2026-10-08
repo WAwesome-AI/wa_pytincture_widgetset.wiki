@@ -13,7 +13,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Layout` / `MainWindow` | `layout` | `add_layout` | Flexbox rows/columns of cells with optional drag-to-resize splitters; `MainWindow` is the app entrypoint base | [Layout and MainWindow](Layout-and-MainWindow) |
 | `Tree` | `tree` | `add_tree` | Nested, filterable nodes with per-kind right-click menus | [Tree](Tree) |
 | `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; inline cell editing; resizable, reorderable and frozen columns; CSV export; drop upload | [DataTable](DataTable) |
-| `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, and range (one or two thumbs, with ticks) | [Form](Form) |
+| `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, and range (one or two thumbs, with ticks); buttons anywhere, labels on top or on the left | [Form](Form) |
 | `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body`; show / hide / close events | [ModalWindow](ModalWindow) |
 | `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
 | `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail: icons, badges, nested groups (a flyout when collapsed), headings, separators, a bottom spacer | [Sidebar](Sidebar) |
@@ -56,6 +56,10 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: Form **buttons** (`FormButton` among the fields or in the action
+  row, `on_click`, submit buttons that validate first, `set_button_loading`) and
+  **labels on the left** (`label_position`, `label_width`, `hidden_label`); the
+  action row wraps ([#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53)).
 - **2026-10-08**: CI can commit a regenerated asset manifest to a pull request
   whose manifest went stale, once a `MANIFEST_BOT_TOKEN` secret is set; until
   then a stale manifest fails with the command to run ([#51](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/51); see

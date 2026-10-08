@@ -62,7 +62,7 @@ for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review
 | `TextareaConfig` | ✅ `textarea` |
 | `SelectConfig` | ✅ `select` |
 | `CheckboxConfig` | ✅ `checkbox` |
-| `ButtonConfig` | 🟡 submit/cancel buttons only (`submit_text`, `cancel_text`) |
+| `ButtonConfig` | ✅ `FormButton` among the fields or in the action row: `on_click`, icon, variants (incl. link), `full`, loading spinner, `submit=True`. No `url` (the app navigates in `on_click`) |
 | `FieldsetConfig`, `ContainerConfig`, `SpacerConfig` | 🟡 multi-column layout through `columns` and `span`; Container is 🔷 (put the widget next to the form) |
 | `TextConfig` | 🟡 a `help` line under a field, or a `readonly` text field |
 | `ComboConfig` | 🟡 `combo` (`multiple`, `allow_custom`); no item template, select-all or virtual list |
@@ -105,19 +105,16 @@ top/bottom/right splits · per-cell click and hover events · `rowHeight`,
 `autoHeight` · fit-to-content column widths · xlsx / pdf / png export.
 
 ### `form` → Form (🟡)
-*Since the review:* `clear()` and `reset()` shipped in [#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43).
+*Since the review:* `clear()` and `reset()` shipped in [#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43); buttons and
+labels on the left (`labelPosition`, `labelWidth`, `hiddenLabel`) in [#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53).
 
-Labels on the left (`labelPosition`,
-`labelWidth`, `hiddenLabel`) · focus and blur events, `set_focus(name)` ·
+Focus and blur events, `set_focus(name)` ·
 changing a field's label, placeholder or `required` at runtime
 (`set_properties`) · disabling or hiding the whole form · `maxlength` · field
 icons · a validation callable and `successMessage` / `preMessage` · form
 `title`, `padding`, nested rows/cols · posting from the form itself (`send`;
 wapyt's shape is `on_submit` → the app calls the BFF).
 
-- **Buttons (🟡):** any number, anywhere, each with `click(name)`, icon,
-  colour, flat/link style, full width and a loading spinner; wapyt has a fixed
-  Submit and Cancel.
 - **Fieldset / Spacer (🟡):** titled, bordered groups with their own nested
   rows/cols that hide or disable as a unit; a spacer to push controls apart.
 - **Text (🟡):** a read-only labelled value that `get_values` returns.

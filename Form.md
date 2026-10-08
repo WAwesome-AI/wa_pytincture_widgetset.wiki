@@ -104,6 +104,71 @@ FieldConfig(id="price", label="Price", type="range", range=True,
 - Accessibility: the label names a group of two sliders ("Price minimum",
   "Price maximum"). Each slider reports the other as its limit.
 
+## Buttons
+
+Added in [#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53).
+
+```python
+from wapyt import FormButton
+
+form = Form(FormConfig(
+    fields=[
+        FieldConfig(id="host", label="Host", required=True),
+        FormButton("test", "Test connection", "mdi-lan-connect"),   # among the fields
+    ],
+    buttons=[                                                        # in the action row
+        FormButton("delete", "Delete", "mdi-delete", variant="danger"),
+        FormButton("save_close", "Save and close", submit=True),
+    ],
+    cancel_text="Cancel",
+), container=modal.body)
+
+def clicked(p):
+    if p["id"] == "test":
+        form.set_button_loading("test")       # spinner until the check returns
+    elif p["id"] == "save_close":
+        save(p["values"]); modal.hide()
+form.on_click(clicked)
+```
+
+- A `FormButton` in `fields` takes a grid cell, so `span` works; one in
+  `buttons` goes in the action row, before Cancel and Submit, and the row
+  wraps when it runs out of room.
+- `on_click` fires with `{id}`. With **`submit=True`** the form validates
+  first: if it passes, `on_click` gets `{id, values}`; if not, `on_invalid`
+  fires with the errors and this `id`, and focus goes to the first bad field.
+  It never fires `on_submit`, and Enter in a field still submits through the
+  main Submit button.
+- `variant`: `default` (outlined), `primary`, `danger` or `link`. `full=True`
+  stretches it across its cell. `icon` and `tooltip` as elsewhere.
+- `set_button_loading(id, True)` shows a spinner and disables the button;
+  `set_button_text(id, text)` relabels it. `show_field`, `hide_field` and
+  `set_field_disabled` take button ids too. `set_busy` also disables
+  `submit=True` buttons.
+- Ids are unique across fields and buttons. Buttons never appear in
+  `get_values`.
+
+## Labels on the left
+
+Added in [#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53).
+
+```python
+FormConfig(label_position="left", label_width=150, fields=[...])
+FieldConfig(id="notes", label="Notes", type="textarea", label_position="top")  # override
+FieldConfig(id="q", label="Search", type="search", placeholder="Search", hidden_label=True)
+```
+
+- `label_position="left"` puts labels in a column beside the controls, each on
+  its control's first line of text. Help text and errors stay under the
+  control. Checkbox and toggle labels move to the label column too, and
+  buttons among the fields line up with the controls.
+- `label_width` is pixels or any CSS length (`"30%"`, `"12rem"`); default
+  160px. Both can be set per field.
+- When a row would leave its control less than 160px (a narrow modal, a phone),
+  that row puts its label back on top, and returns once there is room.
+- `hidden_label=True` hides a label from sight but keeps it as the field's
+  accessible name, for a search box whose placeholder says what it is.
+
 ## Combo
 
 A select you can type into, for long lists and for tag-style picks.
@@ -143,13 +208,15 @@ revalidate everything**. Show its errors with `set_error(field_id, message)`
 | `on_submit` | values dict |
 | `on_cancel` | `{}` |
 | `on_change` | `{id, value}`: per keystroke or drag for text, number, date, colour and range fields; per pick for select, combo, checkbox, toggle and groups |
-| `on_invalid` | `{errors}` |
+| `on_invalid` | `{errors}`, plus `id` when a `submit=True` button was pressed |
+| `on_click` | `{id}` from a `FormButton`; `{id, values}` from a `submit=True` one, once validation passes |
 
 ## Methods
 
 `get_values`, `set_values`, `clear`, `reset`, `set_field_options`,
 `show_field`, `hide_field`, `set_field_disabled`, `set_busy`, `focus_first`,
-`submit`, `validate`, `set_error`, `set_errors`, `clear_errors`.
+`submit`, `validate`, `set_error`, `set_errors`, `clear_errors`,
+`set_button_text`, `set_button_loading`.
 
 ### Clearing and resetting
 
@@ -174,5 +241,5 @@ Picks that are still offered stay picked.
 
 ## Not yet
 
-No file, avatar or toggle-group fields. Range tick labels are plain numbers (no units or custom text). Combo options can't be loaded from the
+No file, avatar or toggle-group fields, fieldsets or spacers. Range tick labels are plain numbers (no units or custom text). Combo options can't be loaded from the
 server as you type. See the [Roadmap](Roadmap).
