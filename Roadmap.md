@@ -88,12 +88,13 @@ Not scheduled; picked up when an app asks. Details per row are in the
   drag-and-drop · cell templates and column `format` · hide/show rows · row
   spans · footer rows · per-cell click events · row height options ·
   fit-to-content widths · xlsx / pdf export.
-- **Form:** `set_properties` at runtime ·
-  whole-form disable / hide · `maxlength` · field icons · per-option disabled
-  in groups · async validators that ask the BFF (synchronous
-  Python validators and `success_message` shipped in [#55](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/55)) · a file field (file list, drop zone,
-  required files), then avatar · toggle group. Buttons and labels on the
-  left shipped in [#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53); fieldsets, spacers and static fields in [#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54); focus and blur events, `set_focus` and `validate_field` in [#56](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/56). The rest is in this order of value.
+- **Form:** done for parity on 2026-10-08: buttons and left labels ([#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53)),
+  fieldsets, spacers and static fields ([#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54)), validators ([#55](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/55), async in [#60](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/60)),
+  focus events ([#56](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/56)), `set_properties` ([#57](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/57)), whole-form disable / hide
+  ([#58](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/58)), `max_length`, icons and disabled options ([#59](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/59)), file and avatar
+  fields ([#61](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/61)) and toggle groups ([#62](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/62)). Left if an app asks: `on_keydown`, a
+  form title, combo item templates and server search, toggle-group
+  full-width segments.
 - **ModalWindow → Window:** movable, resizable, non-modal, position, full
   screen (the existing Priority 3 "Movable `Window`").
 - **ContextMenu:** badge counts · placement relative to an element.

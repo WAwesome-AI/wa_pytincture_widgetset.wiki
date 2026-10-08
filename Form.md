@@ -36,6 +36,9 @@ An unknown `type` raises `ValueError` when the config is serialized.
 | `date`, `time`, `datetime-local` | native pickers | ISO string (`2026-10-06`, `14:30`, `2026-10-06T14:30`), or `None` |
 | `color` | native colour picker | `#rrggbb` |
 | `range` | slider with its value shown beside it; without a `value` it starts at the midpoint of `min`–`max`. With `range=True` it has two thumbs; see [Two-thumb ranges and ticks](#two-thumb-ranges-and-ticks) | number; `[low, high]` with `range=True` |
+| `toggle_group` | segmented buttons over `options`: one choice (a radio group) or several with `multiple=True`; see [Toggle groups](#toggle-groups) | the choice or `None`; a list with `multiple=True` |
+| `file` | drop zone, Choose button and a list of picked files; see [File and avatar fields](#file-and-avatar-fields) | list of `{name, size, type}` |
+| `avatar` | round picture button with Remove | the picture's URL as set, `{name, size, type}` once a new one is chosen, or `None` |
 | `static` | a read-only value shown as text, with its label; see [Fieldsets, spacers and static fields](#fieldsets-spacers-and-static-fields) | whatever was set (string, number…), or `None` |
 | `hidden` | none | string |
 
@@ -61,15 +64,18 @@ are refused, because the pickers have none. They still read back as strings.
 | `FieldConfig` | |
 |---|---|
 | `value`, `placeholder`, `help` | Initial value, hint, help line |
-| `required`, `min_length`, `pattern`, `matches` | Validation (`pattern` is a JS regex; `matches` names another field). A required `checkbox_group` or multiple combo needs at least one value |
+| `required`, `min_length`, `max_length`, `pattern`, `matches` | Validation (`pattern` is a JS regex; `matches` names another field). `max_length` also stops typing at the limit. A required `checkbox_group`, multiple combo, multiple toggle group or file field needs at least one value |
 | `min`, `max`, `step` | Bounds for `number`, `range`, `date`, `time` and `datetime-local`; out-of-range values fail validation |
-| `*_message` | Override the validation copy (`required_message`, `min_length_message`, `pattern_message`, `matches_message`, `range_message`) |
-| `options` | Choices for `select`, `combo`, `radio` and `checkbox_group`: strings or `SelectOption(value, label)` |
+| `*_message` | Override the validation copy (`required_message`, `min_length_message`, `max_length_message`, `pattern_message`, `matches_message`, `range_message`) |
+| `options` | Choices for `select`, `combo`, `radio`, `checkbox_group` and `toggle_group`: strings or `SelectOption(value, label, disabled=False, icon=None)`. A disabled option shows but can't be picked; `icon` is shown on toggle-group buttons |
+| `icon` | An MDI icon inside text-like inputs, date/time pickers, `select` and `combo`, on the left |
+| `accept`, `max_size`, `max_files` | `file` / `avatar` rules: accepted types (`".csv,.txt"`, `"image/*"`), largest file in bytes, most files (file with `multiple`) |
 | `inline` | Put `radio` / `checkbox_group` options in a row |
 | `show_value` | `False` hides a `range` field's value |
 | `range` | Two thumbs on a `range` field |
 | `ticks`, `major_ticks`, `tick_labels` | Tick marks under a `range` field |
-| `multiple`, `allow_custom` | `combo` only; see below |
+| `multiple` | Several values: a `combo` (chips), a `toggle_group`, or a `file` field |
+| `allow_custom` | `combo` only; see below |
 | `rows` | `textarea` height |
 | `span` | Columns to span when `FormConfig(columns > 1)` |
 | `disabled`, `readonly`, `autocomplete` | Control state |
@@ -210,6 +216,61 @@ form.on_change(lambda p: p["id"] == "use_proxy" and form.set_field_disabled("pro
 - `set_values`, `clear` and `reset` don't fire `on_change`, so re-apply any
   sections you switch on and off after calling them.
 
+## File and avatar fields
+
+Added in [#61](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/61).
+
+```python
+from wapyt import filetransfer
+
+FieldConfig(id="docs", label="Attachments", type="file", multiple=True,
+            accept=".csv,.txt", max_size=5_000_000, max_files=3, required=True)
+FieldConfig(id="pic", label="Avatar", type="avatar", value=user["avatar_url"])
+
+async def save(values):
+    for file_id in form.adopt_files("docs"):
+        await filetransfer.upload("/api/upload", file_id)
+```
+
+- **`type="file"`** shows a drop zone with a Choose button, and the picked
+  files with their sizes and a × to remove each. Files that break a rule
+  (`accept`, `max_size`, `max_files`) aren't added; the message says which and
+  why. Picking the same file twice adds it once.
+- **`type="avatar"`** is a round picture: click it (or press Enter, or drop
+  an image on it) to choose a new one, or Remove. It can start from the URL of
+  an existing picture (same-origin, https or a `data:` URL).
+- The form never uploads anything itself. `get_values` reports
+  `{name, size, type}`; `form.get_files(id)` returns the browser `File`
+  objects, and `form.adopt_files(id)` hands them to
+  [filetransfer](File-Transfer) and returns ids for `filetransfer.upload`,
+  with progress and the CSRF token.
+- `set_values` can clear a file field, or give an avatar a URL; files can't
+  be put in from code.
+
+## Toggle groups
+
+Added in [#62](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/62).
+
+```python
+FieldConfig(id="view", label="View", type="toggle_group", value="list", options=[
+    SelectOption("list", "List", icon="mdi-format-list-bulleted"),
+    SelectOption("grid", "Grid", icon="mdi-view-grid"),
+])
+FieldConfig(id="days", label="Days", type="toggle_group", multiple=True, options=["Mon", "Tue", "Wed"])
+```
+
+- One choice works like radio buttons: arrow keys move and select.
+- `multiple=True` makes toggle buttons: arrow keys move, Space or Enter
+  presses. The value is a list.
+- The group is one Tab stop. Disabled options are skipped.
+
+## Max length, icons and disabled options
+
+Added in [#59](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/59): `max_length` stops typing at the limit (and a longer value
+from `set_values` fails validation); `icon="mdi-magnify"` puts an icon inside
+the field; `SelectOption(..., disabled=True)` shows an option that can't be
+picked in a select, radio group, checkbox group, combo or toggle group.
+
 ## Combo
 
 A select you can type into, for long lists and for tag-style picks.
@@ -264,9 +325,25 @@ form.set_validator("port", lambda v, vals: None if v < 1024 else "Use a port bel
   None)` removes it.
 - `success_message` shows under the field, in green, once it passes; the
   next edit clears it.
-- Validators are synchronous. One that needs to ask the server can't be
-  written this way yet: validate on the BFF and show its answer with
-  `set_error`.
+- A validator can be an `async def`, to ask the BFF ("is this name
+  taken?"). While it runs the field shows a small spinner after its label;
+  the answer replaces it, unless the value has changed since. Submitting
+  waits for outstanding checks, with Submit disabled, and an edit during the
+  wait cancels that submit. `validate()` and `validate_field()` don't wait;
+  `await form.validate_async()` and `await form.validate_field_async(id)`
+  do. Added in [#60](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/60).
+
+```python
+async def username_free(value, values):
+    taken = await bff.call("user_exists", value)
+    return "That name is taken" if taken else None
+
+FieldConfig(id="user", label="Username", validate=username_free, success_message="Available")
+```
+
+Messages that blur validation shows (`on_blur` → `validate_field`) wait
+while the mouse button is held down, so a message line appearing under a
+field can't move the button being clicked out from under the pointer.
 
 ## Validation is a convenience
 
@@ -312,7 +389,34 @@ form.get_focused()                                      # "host", or None
 `show_field`, `hide_field`, `set_field_disabled`, `set_busy`, `focus_first`,
 `set_focus`, `get_focused`, `submit`, `validate`, `validate_field`,
 `set_error`, `set_errors`, `clear_errors`, `set_validator`,
-`set_button_text`, `set_button_loading`.
+`validate_async`, `validate_field_async`, `set_properties`, `get_properties`,
+`disable`, `enable`, `is_disabled`, `hide`, `show`, `is_visible`,
+`get_files`, `adopt_files`, `set_button_text`, `set_button_loading`.
+
+### Changing fields after the form is built
+
+Added in [#57](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/57).
+
+```python
+form.set_properties("email", label="Work email", required=True, help="We never share it")
+form.set_properties("hours", min=6, max=22)        # a range re-snaps and redraws its ticks
+form.set_properties("save", text="Saving…", variant="primary")
+form.get_properties("email")                        # {"label": "Work email", "required": True, ...}
+```
+
+Fields take `label`, `placeholder`, `help`, `icon`, `required`, `readonly`,
+`min` / `max` / `step`, `min_length` / `max_length`, `pattern`, `matches`,
+`options`, `success_message` and the `*_message` overrides; `None` clears an
+optional one. Buttons take `text`, `icon`, `tooltip` and `variant`. Anything
+else raises `ValueError`.
+
+### The whole form
+
+Added in [#58](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/58). `form.disable()` disables every field and button, Submit
+and Cancel included; `enable()` brings them back, leaving fields you disabled
+yourself disabled. `submit()` does nothing while the form is disabled.
+`hide()` / `show()` hide it, keeping the values. `FormConfig(disabled=True,
+hidden=True)` sets the starting state.
 
 ### Clearing and resetting
 
@@ -337,5 +441,5 @@ Picks that are still offered stay picked.
 
 ## Not yet
 
-No file, avatar or toggle-group fields. Range tick labels are plain numbers (no units or custom text). Combo options can't be loaded from the
+No `on_keydown`, form `title` or nested rows inside a row. Range tick labels are plain numbers (no units or custom text). Combo options can't be loaded from the
 server as you type. See the [Roadmap](Roadmap).

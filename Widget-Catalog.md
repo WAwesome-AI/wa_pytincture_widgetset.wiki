@@ -13,7 +13,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Layout` / `MainWindow` | `layout` | `add_layout` | Flexbox rows/columns of cells with optional drag-to-resize splitters; `MainWindow` is the app entrypoint base | [Layout and MainWindow](Layout-and-MainWindow) |
 | `Tree` | `tree` | `add_tree` | Nested, filterable nodes with per-kind right-click menus | [Tree](Tree) |
 | `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; inline cell editing; resizable, reorderable and frozen columns; CSV export; drop upload | [DataTable](DataTable) |
-| `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, and range (one or two thumbs, with ticks); buttons anywhere, fieldsets, spacers and static values, labels on top or on the left | [Form](Form) |
+| `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, and range (one or two thumbs, with ticks); toggle groups, file and avatar fields, buttons anywhere, fieldsets, spacers and static values, labels on top or on the left, Python validators (sync or async) | [Form](Form) |
 | `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body`; show / hide / close events | [ModalWindow](ModalWindow) |
 | `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
 | `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail: icons, badges, nested groups (a flyout when collapsed), headings, separators, a bottom spacer | [Sidebar](Sidebar) |
@@ -57,6 +57,12 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: Form **toggle groups** (`type="toggle_group"`, one choice or `multiple`, icons on segments) ([#62](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/62)).
+- **2026-10-08**: Form **file** and **avatar** fields; `get_files` / `adopt_files` hand files to `filetransfer` ([#61](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/61)).
+- **2026-10-08**: Form **async validators** (`async def`; submit waits); blur validation can no longer swallow a click ([#60](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/60)).
+- **2026-10-08**: Form `max_length`, field `icon`s and `SelectOption(disabled=True)` ([#59](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/59)).
+- **2026-10-08**: Form `disable()` / `enable()` / `hide()` / `show()` for the whole form ([#58](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/58)).
+- **2026-10-08**: Form `set_properties` / `get_properties` ([#57](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/57)).
 - **2026-10-08**: Form `on_focus` / `on_blur` (per field), `set_focus`, `get_focused` and
   `validate_field` for validate-on-blur; removing a combo chip no longer blurs the
   field ([#56](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/56)).

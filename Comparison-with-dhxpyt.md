@@ -26,7 +26,7 @@ for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review
 | `layout` (`Layout`, `MainWindow`) | `Layout`, `MainWindow` | ✅ | Same idea and `add_*` helpers. Resizable cells with keyboard-accessible splitters; cells collapse, hide and show. wapyt needs `APP_ENTRYPOINT` because pyTincture only auto-detects dhxpyt's `MainWindow`. |
 | `grid` | `DataTable` | 🟡 | Sort, filter, single/multi selection, context menu, resizable/reorderable columns, drop upload, inline cell editing (text, number, select, checkbox, date), frozen leading columns, CSV export with a formula-injection guard. No row spans or footer rows. |
 | `tree` | `Tree` | 🟡 | Filter box, context menus by node kind and flags, persisted expansion. No checkboxes, drag-and-drop or inline rename. |
-| `form` | `Form` | 🟡 | Text-like inputs, textarea, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, one- and two-thumb range, static text; buttons anywhere, fieldsets and spacers, labels on top or on the left, Python validators. No file, avatar or toggle-group fields, keydown events or runtime `set_properties`. See the field table below. |
+| `form` | `Form` | ✅ | Every dhxpyt control (file and avatar fields, toggle groups, static text, two-thumb range included), buttons anywhere, fieldsets and spacers, labels on top or on the left, Python validators (sync or async), focus events, `set_properties`, whole-form disable and hide. Not copied: posting from the form itself, `before*` vetoes, `on_keydown`, a form title. See the field table below. |
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |
 | `sidebar` | `Sidebar` | ✅ | Icons, badges, nested groups (a flyout when collapsed), headings, separators, spacers, keyboard navigation; see [Sidebar](Sidebar). |
 | `window` | `ModalWindow` | 🟡 | Modal dialog with show / hide / close events. No movable, resizable or non-modal windows. |
@@ -66,17 +66,17 @@ for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review
 | `FieldsetConfig`, `SpacerConfig` | ✅ `FormFieldset` (titled, own grid, nests, hides / disables as a unit) and `FormSpacer` |
 | `ContainerConfig` | 🔷 put the widget next to the form |
 | `TextConfig` | ✅ `type="static"`, returned by `get_values` |
-| `ComboConfig` | 🟡 `combo` (`multiple`, `allow_custom`); no item template, select-all or virtual list |
-| `CheckboxGroupConfig` | ✅ `checkbox_group` (no per-option disabled) |
+| `ComboConfig` | 🟡 `combo` (`multiple`, `allow_custom`, `icon`, disabled options); no item template, select-all or virtual list |
+| `CheckboxGroupConfig` | ✅ `checkbox_group` (per-option `disabled`) |
 | `RadioGroupConfig` | ✅ `radio` |
 | `ToggleConfig` | 🔷 `toggle` is a switch; dhxpyt's is a pressable button with on/off text and icons |
-| `ToggleGroupConfig` | ❌ |
+| `ToggleGroupConfig` | ✅ `toggle_group` (one choice or `multiple`, icons, disabled options) |
 | `DatepickerConfig` | 🔷 `date`, `datetime-local` (native picker); see the `calendar` gaps |
 | `TimepickerConfig` | 🔷 `time` (native picker) |
 | `ColorpickerConfig` | 🔷 `color` (native picker) |
 | `SliderConfig` | 🟡🔷 `range`, two-thumb `range=True`, `ticks` / `major_ticks` / `tick_labels`; no vertical slider or custom tick text |
-| `AvatarConfig` | ❌ |
-| `SimpleVaultConfig` (file upload) | 🔷 `filetransfer.pick_files` + `upload`, outside the form |
+| `AvatarConfig` | ✅ `avatar` (preview, Remove, start from a URL); uploads go through `filetransfer` |
+| `SimpleVaultConfig` (file upload) | ✅ `file` (drop zone, file list, `accept` / `max_size` / `max_files`, required); the upload itself is `adopt_files` + `filetransfer.upload`, not `target` / `autosend` |
 
 ## Gaps by row
 
@@ -105,22 +105,21 @@ and column `format` · `hide_row` / `show_row` · row spans · footer rows and
 top/bottom/right splits · per-cell click and hover events · `rowHeight`,
 `autoHeight` · fit-to-content column widths · xlsx / pdf / png export.
 
-### `form` → Form (🟡)
+### `form` → Form (✅)
 *Since the review:* `clear()` and `reset()` shipped in [#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43); buttons and
 labels on the left (`labelPosition`, `labelWidth`, `hiddenLabel`) in [#53](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/53);
 fieldsets, spacers and static text in [#54](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/54); validation
 callables and `successMessage` in [#55](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/55) (a Python function, run in the
-browser); focus and blur events and `set_focus` in [#56](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/56).
+browser); focus and blur events and `set_focus` in [#56](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/56); on 2026-10-08
+`set_properties` ([#57](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/57)), whole-form disable / hide ([#58](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/58)), `maxlength`,
+field icons and per-option disabled ([#59](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/59)), async validators ([#60](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/60)), file and
+avatar fields ([#61](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/61)) and toggle groups ([#62](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/62)). That closes every control
+and the methods apps use, so the row is ✅.
 
-`on_keydown` ·
-changing a field's label, placeholder or `required` at runtime
-(`set_properties`) · disabling or hiding the whole form · `maxlength` · field
-icons · `preMessage` · form
-`title`, `padding`, nested rows/cols · posting from the form itself (`send`;
-wapyt's shape is `on_submit` → the app calls the BFF).
-
-- **Toggle group, Avatar (❌):** segmented buttons; an image upload with
-  preview.
+Left out on purpose or not yet asked for: `on_keydown` · `preMessage` · a form
+`title` and `padding` · nested rows / cols inside a row · posting from the
+form itself (`send`, `target`, `autosend`; wapyt's shape is `on_submit` or
+`adopt_files` → the app calls the BFF) · `before*` vetoes.
 
 ### `toolbar` → Toolbar (🟡)
 *Since the review:* dropdown menus (dhxpyt's `MenuItemConfig` with `items`)
@@ -195,10 +194,11 @@ Setting colour variables from Python (dhxpyt's `css_vars`) · named themes
 beyond light and dark · `prefers-color-scheme` · Chat, CardPanel and
 ResourceBoard still use their own colours.
 
-### `SimpleVaultConfig` → filetransfer (🔷)
-A file field inside the form: a file list with remove buttons, a drop zone,
-required-file validation, and the files in `get_values`. wapyt's
-`filetransfer` already does the transfer (picking, progress, CSRF).
+### `SimpleVaultConfig` → `file` field (✅)
+*Since the review:* the `file` field shipped in [#61](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/61): drop zone, file list
+with remove buttons, `accept` / `max_size` / `max_files`, required files and
+metadata in `get_values`. The transfer stays with `filetransfer` (picking,
+progress, CSRF) through `form.adopt_files`.
 
 ## Moving code from dhxpyt
 
