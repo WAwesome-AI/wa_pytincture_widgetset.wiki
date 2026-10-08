@@ -123,7 +123,9 @@ request:
 5. `scripts/check_dist.py dist`, which opens the wheel and the sdist and
    checks them the way pyTincture will: the manifest names the right version,
    every asset's SHA-256 matches, and the wheel declares no runtime
-   dependencies (micropip would try to resolve them in the browser).
+   dependencies (micropip would try to resolve them in the browser), and that it
+   installs nothing at the top level besides `wapyt` and its dist-info (until
+   [#66](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/66) the wheel also installed `tests` and `scripts` packages).
 
 On pull requests a `manifest` job runs first ([#51](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/51)). If the manifest is
 current, the steps above run as usual. If it is stale:

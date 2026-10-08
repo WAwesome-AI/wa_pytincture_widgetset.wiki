@@ -28,6 +28,7 @@
 - [Pagination](Pagination)
 - [Popup and tooltips](Popup)
 - [Chart](Chart)
+- [Scheduler](Scheduler)
 
 **Guides**
 - [Events and Async](Events-and-Async)

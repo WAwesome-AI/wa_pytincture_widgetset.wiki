@@ -37,7 +37,7 @@ for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review
 | `message` (alert/confirm/toast) | `message` | ✅ | Toasts plus awaitable `alert` / `confirm` / `prompt`; see [Message](Message). |
 | `pagination` | `Pagination` | ✅ | Page box or numbered buttons, page sizes, summary, unknown totals; see [Pagination](Pagination). |
 | `popup` | `Popup`, `tooltip` | ✅ | Anchored popover plus styled tooltips across the widgets; see [Popup](Popup). |
-| `calendar` | `Form` `date` field | 🟡🔷 | The browser's native date picker, as a form field only. A drag-and-drop `Scheduler` is specced: see [Spec: Scheduler](Spec-Scheduler). |
+| `calendar` | `Form` `date` field, `Scheduler` | 🟡🔷⭐ | The `date` field is the browser's picker; [Scheduler](Scheduler) goes well beyond dhxpyt's picker-only calendar: day / week / month / agenda views with drag-and-drop appointments. Still no standalone inline date picker with ranges or disabled days. |
 | `timepicker` | `Form` `time` field | 🔷 | The browser's time field, as a form field only. |
 | `colorpicker` | `Form` `color` field | 🔷 | The browser's colour field, as a form field only. No palettes or transparency. |
 | `combobox` | `Form` `combo` field | 🟡🔷 | Search as you type, multi-select chips and custom values, as a form field only. |
@@ -156,8 +156,8 @@ takes coordinates) · item HTML.
 Date ranges and linked calendars · `disabled_dates` (any rule, not just
 min/max) · highlighted days (`mark`) · an inline, always-visible calendar ·
 week numbers · month and year selection modes · the display format and week
-start (the browser decides). The [Scheduler spec](Spec-Scheduler) covers the
-large version.
+start (the browser decides). The large version shipped as the
+[Scheduler](Scheduler) in [#67](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/67) (its mini month is not yet a standalone picker).
 
 ### `timepicker` → `time` field (🔷)
 An apply/close step with its events · a fixed 12/24h format (the locale

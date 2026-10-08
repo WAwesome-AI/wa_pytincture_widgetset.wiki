@@ -1,6 +1,4 @@
-**Status: spec, not started.** Requested 2026-10-06: revisit the standalone
-`Calendar` as a full scheduler with drag-and-drop schedule items
-(appointments). Nothing here is built yet; names are working titles.
+**Status: built** in [#67](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/67) (2026-10-08): see [Scheduler](Scheduler) for how to use it. This page keeps the design and the decisions; the resource timeline is still to come.
 
 dhxpyt's `calendar` is a date picker only (DHTMLX sells its Scheduler
 separately and dhxpyt does not wrap it), so this would be a wapyt-only widget
@@ -77,14 +75,17 @@ A grid role structure with labelled slots ("Tuesday 7 October, 9:30"), a
 roving focus across slots and items, items announced with their time range,
 keyboard equivalents for every drag, and reduced-motion respected.
 
-## Open questions
+## Decisions (2026-10-08)
 
-- Time zones: naive local times only (like the Form pickers), or a `tz` per
-  item shown in the viewer's zone?
-- Do we need the resource timeline in the first version, or day/week/month
-  only?
-- Conflicts: just show overlaps, or let the app reject an overlapping drop?
-- Printing / export (iCal) in scope?
+- **Time zones:** naive local times only, like the Form pickers. The app
+  converts to the viewer's zone before handing items over; aware datetimes
+  are refused.
+- **First version:** day, week, work week, month and agenda, with the toolbar
+  and a mini month. The resource timeline comes later.
+- **Conflicts:** overlaps are shown side by side, and the app decides: a drop
+  applies, the event fires, and the app calls `revert(id)` if the server
+  refuses (the act-then-revert shape of Listbox, Kanban and Tree).
+- **Export:** both iCal export (`export_ics`) and a print view (`print()`).
 
 ## Building on
 

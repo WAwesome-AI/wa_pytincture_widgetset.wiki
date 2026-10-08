@@ -22,6 +22,7 @@ Apps built on it: [Monguana](https://github.com/El-Iguana/monguana_wapyt)
 | Show nested items people can tick or drag around | [Tree](Tree) |
 | Open a window people can move, resize and stack | [Window](Window) |
 | Draw a chart, or fill a resizable dashboard with them | [Chart](Chart) |
+| Show a calendar people can book and drag appointments in | [Scheduler](Scheduler) |
 | Put buttons and dropdown menus along the top | [Toolbar](Toolbar) |
 | Add a right-click menu | [ContextMenu](ContextMenu) |
 | Add a File / Edit / View menu bar | [MenuBar](MenuBar) |

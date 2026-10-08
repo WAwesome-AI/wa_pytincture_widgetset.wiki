@@ -160,7 +160,7 @@ order changes alike.
 | Candidate | dhxpyt | Notes |
 |---|---|---|
 | ~~`Chart`~~ | `chart` | Shipped as [Chart](Chart) in [#65](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/65), on a vendored Chart.js (the CSP rules out a CDN) |
-| `Scheduler` (was "standalone `Calendar`") | `calendar` (picker only) | **Spec written: [Scheduler spec](Spec-Scheduler).** Day / week / month / agenda views with drag-and-drop appointments; a mini month picker could ship first |
+| ~~`Scheduler`~~ | `calendar` (picker only) | Shipped as [Scheduler](Scheduler) in [#67](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/67) (day / week / work week / month / agenda, iCal, print). Next: the resource timeline |
 | ~~Movable `Window`~~ | `window` | Shipped as [Window](Window) in [#64](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/64) |
 | ~~Tree drag-and-drop, checkboxes~~ and inline rename | `tree` | Checkboxes and drag-and-drop shipped in [#63](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/63); inline rename, copy-drag and dragging between trees remain. See the [Tree gaps](Comparison-with-dhxpyt#tree--tree-) |
 ## Not planned

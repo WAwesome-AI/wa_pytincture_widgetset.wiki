@@ -17,6 +17,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body`; show / hide / close events | [ModalWindow](ModalWindow) |
 | `Window` | `window` | — (`Window(cfg)`) | Floating window: move, resize, maximise, stack; non-modal by default, optional footer | [Window](Window) |
 | `Chart` | `chart` | `add_chart` | Chart.js charts (line, area, bar, pie, doughnut, scatter, bubble, radar) that fill and follow their container, for resizable dashboards | [Chart](Chart) |
+| `Scheduler` | `scheduler` | `add_scheduler` | Day / week / month / agenda calendar: drag to create, move and resize appointments, keyboard throughout, iCal export, print view | [Scheduler](Scheduler) |
 | `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
 | `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail: icons, badges, nested groups (a flyout when collapsed), headings, separators, a bottom spacer | [Sidebar](Sidebar) |
 | `Chat` | `chat` | `add_chat` | Streaming AI chat: multi-chat history, model picker, artifacts, voice capture | [Chat](Chat) |
@@ -35,10 +36,10 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Popup` | `popup` | — (`show` / `toggle` at an anchor) | Anchored popover for pickers, help and small forms | [Popup](Popup) |
 | `tooltip` / `tooltip_attr` | `popup` | — (functions) | Styled tooltips; every widget's `title` text uses them | [Popup and tooltips](Popup#tooltips) |
 
-**24 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+**25 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `FormButton`, `FormFieldset`,
-`FormSpacer`, `ModalConfig`, `WindowConfig`, `ChartConfig`, `ChartDataset`, `TabWidgetConfig`,
+`FormSpacer`, `ModalConfig`, `WindowConfig`, `ChartConfig`, `ChartDataset`, `SchedulerConfig`, `ScheduleItem`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
 `ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `MenuBarConfig`, `ListboxConfig`, `ListAction`, `KanbanConfig`, `KanbanColumn`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `SidebarHeading`, `SidebarSeparator`, `SidebarSpacer`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
@@ -51,7 +52,7 @@ working titles until they ship.
 
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
-| `Scheduler` | the `date` field's native picker | `calendar` (a picker only; this goes further: day / week / month views with drag-and-drop appointments, see [Spec: Scheduler](Spec-Scheduler)) |
+| Scheduler resource timeline | — | (DHTMLX Scheduler's timeline; dhxpyt has none) |
 
 See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
@@ -59,6 +60,8 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: **`Scheduler`** added: day, week, work week, month and agenda views; drag (or
+  keyboard) to create, move and resize; act-then-`revert`; iCal export and a print view ([#67](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/67)).
 - **2026-10-08**: **`Chart`** added, on a vendored Chart.js 4.5.1: fills and follows its container
   (tested in gridstack dashboards), a validated light / dark palette keyed by series, one value axis,
   a data table for screen readers, live `append` ([#65](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/65)).
