@@ -51,6 +51,24 @@ CI fails a pull request whose manifest is out of date. (Before CI existed the
 manifest on `main` had gone stale across many PRs, which would have made a
 PyPI wheel unusable; [#47](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/47) fixed it.)
 
+### Two pull requests that both change assets
+
+The manifest holds one hash per file, so two open PRs that both touch
+`wapyt/assets/` (often both editing `wapyt.css`) cannot both be right. Once
+one merges and the other is updated from `main`, the second one's manifest
+is stale and CI fails ([#49](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/49) did, after
+[#50](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/50)). Regenerate on the updated branch and push:
+
+```bash
+git pull                                   # the branch, now including main
+python3 scripts/generate_assets_manifest.py .
+git commit -am "Regenerate the asset manifest" && git push
+```
+
+CI can do this itself if the repository has a `MANIFEST_BOT_TOKEN` secret;
+see [Continuous integration](#continuous-integration). It has none at the
+moment, so this step is manual.
+
 Keep `icons.js` first among the scripts: `sidebar.js` and `chat.js` call
 `wapyt.icons` while rendering. Otherwise each widget's JS touches only its own
 `globalThis.wapyt.*` entry.
@@ -106,6 +124,22 @@ request:
    checks them the way pyTincture will: the manifest names the right version,
    every asset's SHA-256 matches, and the wheel declares no runtime
    dependencies (micropip would try to resolve them in the browser).
+
+On pull requests a `manifest` job runs first ([#51](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/51)). If the manifest is
+current, the steps above run as usual. If it is stale:
+
+- **With the `MANIFEST_BOT_TOKEN` repository secret set** (a fine-grained
+  token for this repository only, *Contents: read and write*), and the PR
+  coming from a branch in this repository, CI regenerates the manifest,
+  commits "Regenerate the asset manifest" as `github-actions[bot]` to the
+  branch and pushes it. That push starts a new run that tests the fixed
+  commit. Pull before pushing more work to that branch.
+- **Otherwise** (no secret, which is the case today, or a PR from a fork)
+  the job fails with the command to run.
+
+The secret is needed because a push made with the built-in `GITHUB_TOKEN`
+doesn't work as a check: on a test PR, GitHub held the run it started for
+approval, and a run started another way wasn't shown on the PR.
 
 ## Versioning and releasing
 

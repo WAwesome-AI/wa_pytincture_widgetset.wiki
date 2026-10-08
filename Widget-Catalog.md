@@ -56,6 +56,10 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: CI can commit a regenerated asset manifest to a pull request
+  whose manifest went stale, once a `MANIFEST_BOT_TOKEN` secret is set; until
+  then a stale manifest fails with the command to run ([#51](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/51); see
+  [Development](Development#two-pull-requests-that-both-change-assets)).
 - **2026-10-08**: `Toolbar` **dropdown and split buttons**: `ToolbarButton(items=[MenuItem...], split=)`,
   `on_select`, `on_open`, `set_menu_items`, `set_checked`, and `set_disabled` /
   `set_hidden` for menu items ([#50](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/50)).

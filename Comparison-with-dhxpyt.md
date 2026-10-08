@@ -15,8 +15,9 @@ counterpart. Gaps feed the [Roadmap](Roadmap).
   the question is whether wapyt should also offer the dhxpyt shape.
 - A row can be both (🟡🔷).
 
-Reviewed against dhxpyt's configs, wrappers and events on 2026-10-06. Gaps
-chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review).
+Reviewed against dhxpyt's configs, wrappers and events on 2026-10-06, and the
+✅ rows re-checked on 2026-10-08 (Tree and Toolbar moved to 🟡). Gaps chosen
+for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review).
 
 ## Widgets
 
@@ -24,7 +25,7 @@ chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap
 |---|---|---|---|
 | `layout` (`Layout`, `MainWindow`) | `Layout`, `MainWindow` | ✅ | Same idea and `add_*` helpers. Resizable cells with keyboard-accessible splitters; cells collapse, hide and show. wapyt needs `APP_ENTRYPOINT` because pyTincture only auto-detects dhxpyt's `MainWindow`. |
 | `grid` | `DataTable` | 🟡 | Sort, filter, single/multi selection, context menu, resizable/reorderable columns, drop upload, inline cell editing (text, number, select, checkbox, date), frozen leading columns, CSV export with a formula-injection guard. No row spans or footer rows. |
-| `tree` | `Tree` | ✅ | Filter box, context menus by node kind and flags, persisted expansion. No drag-and-drop or checkboxes. |
+| `tree` | `Tree` | 🟡 | Filter box, context menus by node kind and flags, persisted expansion. No checkboxes, drag-and-drop or inline rename. |
 | `form` | `Form` | 🟡 | Text-like inputs, textarea, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, range. No file, avatar or toggle-group fields. See the field table below. |
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |
 | `sidebar` | `Sidebar` | ✅ | Icons, badges, nested groups (a flyout when collapsed), headings, separators, spacers, keyboard navigation; see [Sidebar](Sidebar). |
@@ -44,10 +45,10 @@ chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap
 | `slider` | `Form` `range` field | 🟡🔷 | One thumb (native) or two (`range=True`), tick marks and labels, a value readout; as a form field only. |
 | `chart` | — | ❌ | |
 | `kanban` | `Kanban` | ✅⭐ | Listbox columns: cards with templates and live widgets, pointer and keyboard moves, WIP limits, add-card, collapsible and reorderable columns; see [Kanban](Kanban). No swimlanes yet. |
-| `ribbon` | — | ❌ | |
+| `ribbon` | — | ❌ | Not planned: `Toolbar` with groups and dropdowns covers the need. |
 | `cardflow` | `CardPanel`, `ResourceBoard` | 🔷 | A searchable card grid and a master/detail board cover the card-list cases; no sortable, groupable, expand-in-place row cards. |
 | `theme` (module) | `MainWindow.set_theme`, `--wapyt-*` tokens | 🟡🔷 | Light/dark via `data-wapyt-theme`; font via `--wapyt-font-family`. |
-| `gpu` (WebGPU helper) | — | ❌ | Not a widget; out of scope. |
+| `gpu` (WebGPU helper) | — | ❌ | Not planned: not a widget. |
 | — | `Terminal` | ⭐ | xterm.js + WebSocket relay. |
 | — | `ResourceBoard` | ⭐ | Master/detail browser. |
 | — | `filetransfer` | ⭐ | Native pickers and streaming transfers. |
@@ -91,7 +92,8 @@ What each 🟡 / 🔷 row lacks, most useful first. Pure DHTMLX plumbing (`css`,
 - **Native controls.** The date, time, colour and range fields use the
   browser's own control: mobile pickers, accessibility and locale formats come
   free, but nothing *inside* the picker can be changed (ranges, disabled days,
-  palettes, two thumbs). Those need a custom widget, likely in a [Popup](Popup).
+  palettes). Those need a custom widget, likely in a [Popup](Popup), as the
+  two-thumb range did (it is wapyt's own slider, not a native input).
 
 ### `grid` → DataTable (🟡)
 *Since the review:* hidden columns and row/cell classes shipped in
@@ -131,6 +133,15 @@ An `InputConfig` search box in the bar · a `DatePickerConfig` button · a
 `loading` spinner state on buttons · `hotkey` bindings · image buttons and
 custom HTML items (wapyt keeps markup out of the toolbar on purpose).
 
+### `tree` → Tree (🟡)
+Moved from ✅ on the 2026-10-08 re-check: the row's own note listed missing
+features.
+
+Checkboxes (`checkbox`, `check_item`, `get_checked`) · drag-and-drop with
+copy and drop rules (`dragMode`, `dragCopy`, `dropBehaviour`) · inline rename
+(`editable`, `edit_item`) · item templates · `focus_item`. Drag-and-drop and
+checkboxes are on the [Roadmap](Roadmap#priority-3-when-an-app-needs-them).
+
 ### `window` → ModalWindow (🟡)
 *Since the review:* show / hide / close events (with how it closed) shipped
 in [#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41); a veto stays out by design.
@@ -166,8 +177,11 @@ scrolling for big lists · a select-all button · a "3 selected" summary ·
 adding a typed value to the options (`add_option`).
 
 ### `slider` → `range` field (🟡🔷)
-**Two-thumb ranges** (impossible with one native input) · tick marks and
-labels · vertical · inverse · a change event when the drag ends.
+*Since the review:* two-thumb ranges and tick marks with labels shipped in
+[#49](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/49).
+
+Vertical · inverse · a change event when the drag ends · custom tick
+text · standalone use outside a Form.
 
 ### `listbox` → Listbox (✅⭐)
 *Since the review:* a real `Listbox` shipped in [#45](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/45) with
