@@ -95,8 +95,7 @@ Not scheduled; picked up when an app asks. Details per row are in the
   fields ([#61](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/61)) and toggle groups ([#62](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/62)). Left if an app asks: `on_keydown`, a
   form title, combo item templates and server search, toggle-group
   full-width segments.
-- **ModalWindow → Window:** movable, resizable, non-modal, position, full
-  screen (the existing Priority 3 "Movable `Window`").
+- ~~**ModalWindow → Window:**~~ shipped as a separate [Window](Window) in [#64](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/64).
 - **ContextMenu:** badge counts · placement relative to an element.
 - **Toolbar:** a search input · a loading state on buttons · hotkeys ·
   a date-picker button. Dropdown and split buttons shipped in [#50](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/50).
@@ -162,7 +161,7 @@ order changes alike.
 |---|---|---|
 | `Chart` | `chart` | pyTincture's CSP (`script-src 'self'`) means vendoring a library; prefer small dependency-free SVG charts (line, bar, pie, sparkline) |
 | `Scheduler` (was "standalone `Calendar`") | `calendar` (picker only) | **Spec written: [Scheduler spec](Spec-Scheduler).** Day / week / month / agenda views with drag-and-drop appointments; a mini month picker could ship first |
-| Movable `Window` | `window` | Non-modal, draggable, resizable |
+| ~~Movable `Window`~~ | `window` | Shipped as [Window](Window) in [#64](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/64) |
 | ~~Tree drag-and-drop, checkboxes~~ and inline rename | `tree` | Checkboxes and drag-and-drop shipped in [#63](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/63); inline rename, copy-drag and dragging between trees remain. See the [Tree gaps](Comparison-with-dhxpyt#tree--tree-) |
 ## Not planned
 

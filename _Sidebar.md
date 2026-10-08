@@ -10,6 +10,7 @@
 - [DataTable](DataTable)
 - [Form](Form)
 - [ModalWindow](ModalWindow)
+- [Window](Window)
 - [TabWidget](TabWidget)
 - [Toolbar](Toolbar)
 - [Sidebar](Sidebar)

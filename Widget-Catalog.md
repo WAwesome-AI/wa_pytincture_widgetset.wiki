@@ -15,6 +15,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; inline cell editing; resizable, reorderable and frozen columns; CSV export; drop upload | [DataTable](DataTable) |
 | `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, and range (one or two thumbs, with ticks); toggle groups, file and avatar fields, buttons anywhere, fieldsets, spacers and static values, labels on top or on the left, Python validators (sync or async) | [Form](Form) |
 | `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body`; show / hide / close events | [ModalWindow](ModalWindow) |
+| `Window` | `window` | — (`Window(cfg)`) | Floating window: move, resize, maximise, stack; non-modal by default, optional footer | [Window](Window) |
 | `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
 | `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail: icons, badges, nested groups (a flyout when collapsed), headings, separators, a bottom spacer | [Sidebar](Sidebar) |
 | `Chat` | `chat` | `add_chat` | Streaming AI chat: multi-chat history, model picker, artifacts, voice capture | [Chat](Chat) |
@@ -33,10 +34,10 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Popup` | `popup` | — (`show` / `toggle` at an anchor) | Anchored popover for pickers, help and small forms | [Popup](Popup) |
 | `tooltip` / `tooltip_attr` | `popup` | — (functions) | Styled tooltips; every widget's `title` text uses them | [Popup and tooltips](Popup#tooltips) |
 
-**22 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+**23 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `FormButton`, `FormFieldset`,
-`FormSpacer`, `ModalConfig`, `TabWidgetConfig`,
+`FormSpacer`, `ModalConfig`, `WindowConfig`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
 `ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `MenuBarConfig`, `ListboxConfig`, `ListAction`, `KanbanConfig`, `KanbanColumn`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `SidebarHeading`, `SidebarSeparator`, `SidebarSpacer`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
@@ -57,6 +58,8 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: **`Window`** added: a movable, resizable, stackable window, non-modal by
+  default, with maximise, a footer and keyboard moving ([#64](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/64)).
 - **2026-10-08**: `Tree` **checkboxes** (cascading or independent), **drag-and-drop** (pointer and
   Alt+arrows, act-then-revert `on_move` / `move`) and **keyboard / screen-reader** support,
   which it had none of ([#63](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/63)).

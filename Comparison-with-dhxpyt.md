@@ -29,7 +29,7 @@ for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review
 | `form` | `Form` | ✅ | Every dhxpyt control (file and avatar fields, toggle groups, static text, two-thumb range included), buttons anywhere, fieldsets and spacers, labels on top or on the left, Python validators (sync or async), focus events, `set_properties`, whole-form disable and hide. Not copied: posting from the form itself, `before*` vetoes, `on_keydown`, a form title. See the field table below. |
 | `tabbar` (`Tabbar`) | `TabWidget` | ✅ | Badges, closable and disabled tabs, keep-alive panels. Mount with `container=tabs.get_cell(id)`, not `tabbar.add_*`. |
 | `sidebar` | `Sidebar` | ✅ | Icons, badges, nested groups (a flyout when collapsed), headings, separators, spacers, keyboard navigation; see [Sidebar](Sidebar). |
-| `window` | `ModalWindow` | 🟡 | Modal dialog with show / hide / close events. No movable, resizable or non-modal windows. |
+| `window` | `Window`, `ModalWindow` | ✅ | [Window](Window): movable, resizable, non-modal or modal, maximise, position and size from code, footer, stacking, keyboard. `ModalWindow` stays as the simple centred dialog. |
 | `chat` | `Chat` | ✅⭐ | wapyt's is much larger: multiple chats with persistence, model picker, artifact panel, push-to-talk and hands-free voice capture. |
 | `cardpanel` | `CardPanel` | ✅ | Searchable card grid with templates. |
 | `toolbar` | `Toolbar` | 🟡 | Buttons, toggles, one-of-several groups, dropdown and split buttons, text, badges, an icon-only compact mode; see [Toolbar](Toolbar). No search input, date picker or loading state. |
@@ -140,12 +140,11 @@ screen-reader support dhxpyt's wrapper did not have.
 Still missing: inline rename (`editable`, `edit_item`) · item templates ·
 `dragCopy` (copy instead of move) · dragging between two trees.
 
-### `window` → ModalWindow (🟡)
-*Since the review:* show / hide / close events (with how it closed) shipped
-in [#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41); a veto stays out by design.
-
-Movable · resizable with minimum sizes · non-modal · position (`left`, `top`,
-`set_position`) · full screen · `set_size` after creation · a footer.
+### `window` → Window (✅)
+*Since the review:* `ModalWindow` got show / hide / close events in
+[#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41), and a separate [Window](Window) in [#64](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/64) covers the rest:
+movable, resizable with minimum and maximum sizes, non-modal (or modal),
+`left` / `top` and `set_position`, `set_size`, maximise, and a footer.
 
 ### `menu` → ContextMenu / MenuBar (🟡)
 *Since the review:* the menu bar, persistent enable / disable / show / hide and

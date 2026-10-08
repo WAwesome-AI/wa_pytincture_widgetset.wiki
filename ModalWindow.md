@@ -1,4 +1,5 @@
-A modal dialog shell. Build a widget into its body, or give it markup.
+A modal dialog shell. Build a widget into its body, or give it markup. For a
+window people can move, resize or keep open beside the page, use [Window](Window).
 
 ```python
 from wapyt import Form, FormConfig, ModalConfig, ModalWindow
