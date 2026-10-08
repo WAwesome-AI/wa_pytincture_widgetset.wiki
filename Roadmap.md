@@ -5,7 +5,7 @@ built on wapyt hand-roll today. Counts are matching lines in each app's UI modul
 
 When one ships, move it to the shipped table in the [Widget Catalog](Widget-Catalog).
 
-**Shipped from this list:** [Sidebar groups](Sidebar) (Priority 3, [#40](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/40)), [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu), [ProgressBar](ProgressBar), the [Form](Form) field types, [Pagination](Pagination), [resizable layout cells](Layout-and-MainWindow#resizable-cells), [Popup and tooltips](Popup) and DataTable editing, frozen columns and CSV export, all 2026-10-06.
+**Shipped from this list:** [Sidebar groups](Sidebar) (Priority 3, [#40](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/40)), [Message](Message), [Toolbar](Toolbar), [ContextMenu](ContextMenu), [ProgressBar](ProgressBar), the [Form](Form) field types, [Pagination](Pagination), [resizable layout cells](Layout-and-MainWindow#resizable-cells), [Popup and tooltips](Popup) and DataTable editing, frozen columns and CSV export, all 2026-10-06. Then [ModalWindow events](ModalWindow#events), DataTable row classes and hidden columns, `Form.clear()`, the [MenuBar](MenuBar), [Listbox](Listbox) and [Kanban](Kanban) on 2026-10-07, and the [two-thumb range slider](Form#two-thumb-ranges-and-ticks) on 2026-10-08.
 
 ## Priority 1: the apps are already building these
 
@@ -43,8 +43,9 @@ every 🟡 / 🔷 row. Three quick wins first, then two larger items.
 ([#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41)), [DataTable row and cell classes](DataTable#row-and-cell-classes)
 and [hidden columns](DataTable#hidden-columns) ([#42](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/42)), and
 [`Form.clear()` / `reset()`](Form#clearing-and-resetting) ([#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43)).
-The [MenuBar](MenuBar) shipped the same day ([#44](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/44)). Still to do
-here: the two-thumb range slider.
+The [MenuBar](MenuBar) shipped the same day ([#44](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/44)). The
+[two-thumb range slider](Form#two-thumb-ranges-and-ticks) shipped 2026-10-08
+([#49](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/49)), which completes Priority 2b.
 
 ### ~~ModalWindow events~~ *(shipped, #41)*
 Closing with ×, Escape or the backdrop tells the app nothing today, so it
@@ -73,7 +74,7 @@ open-on-hover once one is open, Left / Right between menus, and the same
 ContextMenu persistent `enable` / `disable` / `show` / `hide` by id and
 checked items, which a menu bar needs.
 
-### Two-thumb range slider
+### ~~Two-thumb range slider~~ *(shipped, #49)*
 `FieldConfig(type="range", range=True)` reading back `[low, high]`, plus tick
 marks (`ticks`, `major_ticks`, labels). One native input cannot have two
 thumbs, so this is a small custom slider (pointer and keyboard, two

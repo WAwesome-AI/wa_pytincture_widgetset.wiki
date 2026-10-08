@@ -41,7 +41,7 @@ chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap
 | `colorpicker` | `Form` `color` field | 🔷 | The browser's colour field, as a form field only. No palettes or transparency. |
 | `combobox` | `Form` `combo` field | 🟡🔷 | Search as you type, multi-select chips and custom values, as a form field only. |
 | `listbox` | `Listbox` | ✅⭐ | Rich items from fields or an escaped template, live widgets inside items, actions, selection, filter, pointer and keyboard drag-and-drop between lists; see [Listbox](Listbox). No virtual list yet. |
-| `slider` | `Form` `range` field | 🟡🔷 | Native slider with a value readout, as a form field only. |
+| `slider` | `Form` `range` field | 🟡🔷 | One thumb (native) or two (`range=True`), tick marks and labels, a value readout; as a form field only. |
 | `chart` | — | ❌ | |
 | `kanban` | `Kanban` | ✅⭐ | Listbox columns: cards with templates and live widgets, pointer and keyboard moves, WIP limits, add-card, collapsible and reorderable columns; see [Kanban](Kanban). No swimlanes yet. |
 | `ribbon` | — | ❌ | |
@@ -72,7 +72,7 @@ chosen for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap
 | `DatepickerConfig` | 🔷 `date`, `datetime-local` (native picker); see the `calendar` gaps |
 | `TimepickerConfig` | 🔷 `time` (native picker) |
 | `ColorpickerConfig` | 🔷 `color` (native picker) |
-| `SliderConfig` | 🟡🔷 `range`; no two-thumb range or ticks |
+| `SliderConfig` | 🟡🔷 `range`, two-thumb `range=True`, `ticks` / `major_ticks` / `tick_labels`; no vertical slider or custom tick text |
 | `AvatarConfig` | ❌ |
 | `SimpleVaultConfig` (file upload) | 🔷 `filetransfer.pick_files` + `upload`, outside the form |
 

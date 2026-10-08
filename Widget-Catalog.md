@@ -13,7 +13,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Layout` / `MainWindow` | `layout` | `add_layout` | Flexbox rows/columns of cells with optional drag-to-resize splitters; `MainWindow` is the app entrypoint base | [Layout and MainWindow](Layout-and-MainWindow) |
 | `Tree` | `tree` | `add_tree` | Nested, filterable nodes with per-kind right-click menus | [Tree](Tree) |
 | `DataTable` | `datatable` | `add_datatable` | Sortable, filterable, selectable rows; inline cell editing; resizable, reorderable and frozen columns; CSV export; drop upload | [DataTable](DataTable) |
-| `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour and range | [Form](Form) |
+| `Form` | `form` | `add_form` | Declarative fields with client-side validation and error slots: text, select, combo, checkbox, toggle, radio and checkbox groups, date/time, colour, and range (one or two thumbs, with ticks) | [Form](Form) |
 | `ModalWindow` | `modal` | — (`ModalWindow(cfg)`) | Dialog shell; mount widgets into `modal.body`; show / hide / close events | [ModalWindow](ModalWindow) |
 | `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
 | `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail: icons, badges, nested groups (a flyout when collapsed), headings, separators, a bottom spacer | [Sidebar](Sidebar) |
@@ -48,7 +48,6 @@ working titles until they ship.
 
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
-| Two-thumb range slider | the single-thumb `range` field | `slider` `range` |
 | `Chart` | — | `chart` |
 
 See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
@@ -57,21 +56,29 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-08**: Form **two-thumb range** (`FieldConfig(type="range", range=True)`
+  reads `[low, high]`) and tick marks (`ticks`, `major_ticks`, `tick_labels`)
+  for every range field; the range readout no longer resizes the track
+  ([#49](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/49)).
 - **2026-10-07**: `FormConfig(submit_text=None)` / `cancel_text=None` now hide
   the button (the default "Save" used to come back), and a Form or DataTable
   mounted with `container=tabs.get_cell(id)` no longer shows through an
   inactive tab ([#48](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/48)).
 - **2026-10-07**: Version **0.2.0.dev0**, working toward 0.2.0. CI on every
   pull request, and a tag-driven release workflow that publishes to PyPI
-  ([#47](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/47); see [Development](Development#versioning-and-releasing)).- **2026-10-07**: **`Kanban`** added, built from Listbox columns: counts and
+  ([#47](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/47); see [Development](Development#versioning-and-releasing)).
+- **2026-10-07**: **`Kanban`** added, built from Listbox columns: counts and
   WIP limits (optionally strict), add-card buttons, collapsible and
   reorderable columns, a board-wide filter and selection
-  ([#46](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/46)).- **2026-10-07**: **`Listbox`** added: rich items with an escaped template,
+  ([#46](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/46)).
+- **2026-10-07**: **`Listbox`** added: rich items with an escaped template,
   `item_body` for live widgets, `ListAction`s, selection, a filter, and
   pointer and keyboard drag-and-drop within and between lists
-  ([#45](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/45)).- **2026-10-07**: **`MenuBar`** added. `ContextMenu` gains persistent
+  ([#45](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/45)).
+- **2026-10-07**: **`MenuBar`** added. `ContextMenu` gains persistent
   `set_disabled` / `set_hidden` / `set_checked` and checkable and radio-group
-  items ([#44](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/44)).- **2026-10-07**: `Form.clear()` and `reset()`; an unset range now starts at
+  items ([#44](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/44)).
+- **2026-10-07**: `Form.clear()` and `reset()`; an unset range now starts at
   the midpoint of its own min/max instead of its max
   ([#43](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/43)).
 - **2026-10-07**: `DataTable` row and cell classes (`row_class_by`, column
@@ -79,7 +86,8 @@ Record widget additions here, newest first.
   `show_column`) ([#42](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/42)).
 - **2026-10-07**: `ModalWindow` `on_show` / `on_hide` / `on_close` with the
   close reason; only the topmost modal answers Escape
-  ([#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41)).- **2026-10-06**: `Sidebar` groups (`SidebarItem(items=...)`, nested, a flyout
+  ([#41](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/41)).
+- **2026-10-06**: `Sidebar` groups (`SidebarItem(items=...)`, nested, a flyout
   on the collapsed rail), `SidebarHeading`, `SidebarSeparator`,
   `SidebarSpacer`, keyboard navigation, `on_toggle` and expand-state
   persistence; its styles moved onto the `--wapyt-*` tokens

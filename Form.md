@@ -35,7 +35,7 @@ An unknown `type` raises `ValueError` when the config is serialized.
 | `checkbox_group` | several checkboxes | list of values |
 | `date`, `time`, `datetime-local` | native pickers | ISO string (`2026-10-06`, `14:30`, `2026-10-06T14:30`), or `None` |
 | `color` | native colour picker | `#rrggbb` |
-| `range` | slider with its value shown beside it; without a `value` it starts at the midpoint of `min`–`max` | number |
+| `range` | slider with its value shown beside it; without a `value` it starts at the midpoint of `min`–`max`. With `range=True` it has two thumbs; see [Two-thumb ranges and ticks](#two-thumb-ranges-and-ticks) | number; `[low, high]` with `range=True` |
 | `hidden` | none | string |
 
 ```python
@@ -66,6 +66,8 @@ are refused, because the pickers have none. They still read back as strings.
 | `options` | Choices for `select`, `combo`, `radio` and `checkbox_group`: strings or `SelectOption(value, label)` |
 | `inline` | Put `radio` / `checkbox_group` options in a row |
 | `show_value` | `False` hides a `range` field's value |
+| `range` | Two thumbs on a `range` field |
+| `ticks`, `major_ticks`, `tick_labels` | Tick marks under a `range` field |
 | `multiple`, `allow_custom` | `combo` only; see below |
 | `rows` | `textarea` height |
 | `span` | Columns to span when `FormConfig(columns > 1)` |
@@ -76,6 +78,31 @@ are refused, because the pickers have none. They still read back as strings.
 A date outside its bounds gets "Must be 2026-01-01 or later", quoting the ISO
 date even though the picker shows the browser's locale format. Pass
 `range_message` for friendlier copy.
+
+## Two-thumb ranges and ticks
+
+Added in [#49](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/49).
+
+```python
+FieldConfig(id="price", label="Price", type="range", range=True,
+            min=0, max=500, step=10, value=(50, 200),
+            ticks=50, major_ticks=100)
+```
+
+- **`range=True`** gives a `range` field two thumbs. It reads back as
+  `[low, high]` (in `get_values`, `on_change` and `on_submit`) and takes a
+  list or tuple wherever it takes a value. `None` for either end means that
+  bound, so `[None, 2000]` is "up to 2000". Without a `value` it spans the
+  whole range. Values snap to `step` and a reversed pair is put in order.
+- The thumbs cannot cross. Drag a thumb, or press the track to move the
+  nearer one. Keyboard: arrows step, Page Up / Page Down move a tenth of the
+  range, Home / End go as far as the thumb can.
+- `on_change` fires as a thumb moves, like the single slider.
+- **Ticks** work on one- and two-thumb ranges: a mark every `ticks` units
+  and a longer one every `major_ticks`, counted from `min`. Major ticks show
+  their value unless `tick_labels=False`.
+- Accessibility: the label names a group of two sliders ("Price minimum",
+  "Price maximum"). Each slider reports the other as its limit.
 
 ## Combo
 
@@ -136,7 +163,8 @@ form.reset()                                         # back to the configured va
 - `clear(values=True, errors=True)` empties every field and/or removes the
   error messages. Checkboxes and toggles turn off, groups and combos empty,
   and a select ends with nothing chosen. A range or colour field cannot be
-  blank, so a range goes to its `min` and a colour to `#000000`.
+  blank, so a range goes to its `min`, a two-thumb range to `[min, max]` and
+  a colour to `#000000`.
 - `reset()` puts back each field's configured `value`; a field without one
   goes back to how a fresh form shows it.
 - Neither fires `on_change`, like `set_values`.
@@ -146,5 +174,5 @@ Picks that are still offered stay picked.
 
 ## Not yet
 
-No file, avatar or toggle-group fields. Combo options can't be loaded from the
+No file, avatar or toggle-group fields. Range tick labels are plain numbers (no units or custom text). Combo options can't be loaded from the
 server as you type. See the [Roadmap](Roadmap).
