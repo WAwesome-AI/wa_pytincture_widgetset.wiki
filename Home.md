@@ -8,7 +8,7 @@ the commercial DHTMLX suite.
 Apps built on it: [Monguana](https://github.com/El-Iguana/monguana_wapyt)
 (MongoDB manager), [IguanaXterm](https://github.com/El-Iguana/iguanaxterm_wapyt)
 (SSH/SFTP/remote-desktop client), wAwesomeChat (multi-provider AI chat) and the
-[Orpheus](https://github.com/JotunheimPress/orpheus) media server's browser player.
+the Orpheus media server's browser player.
 
 ## Start here
 

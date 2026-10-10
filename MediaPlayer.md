@@ -6,7 +6,7 @@ of its own to the bar.
 
 Added in [#70](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/70); the app's own buttons and
 shuffle-without-repeats in [#71](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/71). Built for
-[Orpheus](https://github.com/JotunheimPress/orpheus)'s browser player (films, series and music), and kept general
+the Orpheus media server's browser player (films, series and music), and kept general
 enough for a chat's voice notes or an app's previews.
 
 ```python
