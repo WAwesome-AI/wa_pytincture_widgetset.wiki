@@ -25,6 +25,7 @@ the Orpheus media server's browser player.
 | Draw a chart, or fill a resizable dashboard with them | [Chart](Chart) |
 | Show a calendar people can book and drag appointments in | [Scheduler](Scheduler) |
 | Play video or music, with a queue, a docked music bar and subtitles | [MediaPlayer](MediaPlayer) |
+| Connect the player to my own media server, or play files from disk | [MediaPlayer: connecting your media server](MediaPlayer-Integration) |
 | Put buttons and dropdown menus along the top | [Toolbar](Toolbar) |
 | Add a right-click menu | [ContextMenu](ContextMenu) |
 | Add a File / Edit / View menu bar | [MenuBar](MenuBar) |

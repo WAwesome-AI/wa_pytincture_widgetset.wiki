@@ -61,6 +61,12 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-10**: `MediaPlayer` works with **any media source**: `MediaItem(headers=…)` on every HLS request,
+  `live=True` (the live edge), a **Quality** menu with `on_levels` / `set_quality`, `refresh()` for an expiring URL,
+  error `code`s with the HTTP `status`; a refused playlist is reported at once instead of hanging. New guide:
+  [MediaPlayer: connecting your media server](MediaPlayer-Integration), with a runnable demo
+  ([#72](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/72)).
+
 - **2026-10-10**: `MediaPlayer` **buttons of the app's own** in the bar (`MediaAction`, `on_action`,
   `set_action`), and **shuffle deals every item once** before any repeats — turned on mid-queue, after items are
   added, and across passes with repeat all ([#71](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/71)).

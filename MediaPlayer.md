@@ -5,9 +5,13 @@ they are reached, exclusive groups, the keyboard and the OS media keys come with
 of its own to the bar.
 
 Added in [#70](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/70); the app's own buttons and
-shuffle-without-repeats in [#71](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/71). Built for
-the Orpheus media server's browser player (films, series and music), and kept general
-enough for a chat's voice notes or an app's previews.
+shuffle-without-repeats in [#71](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/71); headers, live
+streams, quality and `refresh()` in [#72](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/72).
+
+**It works with any media source.** It plays URLs and asks the app for them when it needs them; it has no idea
+what server — if any — is behind them. Files on the viewer's disk, a CDN, cookies, Bearer tokens, expiring
+signed URLs, a transcoding server's per-play sessions, live channels: each is a few lines, shown in
+**[MediaPlayer: connecting your media server](MediaPlayer-Integration)**, with a runnable demo.
 
 ```python
 from wapyt import MediaItem, MediaPlayerConfig, MediaTextTrack
@@ -117,12 +121,32 @@ player.on_action(on_action)
   bar's top, not the button's.
 - Compact mode hides them, as it hides the subtitles menu.
 
-## Subtitles and audio tracks
+## Subtitles, audio tracks and quality
 
-`MediaTextTrack(src, label, language, kind="subtitles", default=False)` adds a WebVTT track; the bar's
-subtitles button lists them, with the audio tracks of an HLS stream, and `C` cycles them. `set_text_track(index)`
+`MediaTextTrack(src, label, language, kind="subtitles", default=False)` adds a WebVTT track; the bar's menu
+lists them (and `C` cycles them), with a file's own audio tracks where the browser exposes them, and an HLS
+stream's renditions under **Quality** (Auto, 1080p, 720p…). The bundled hls.js light build has no alternate
+audio renditions and no in-playlist subtitles, so give subtitles as WebVTT files. `set_text_track(index)`
 (None turns them off) and `set_audio_track(index)` choose from code; `on_tracks` reports what's available and
 showing. A track on another origin needs CORS and `cross_origin="anonymous"`.
+
+**Quality.** An HLS stream with several renditions plays adaptively. `on_levels` reports them (`index`,
+`height`, `width`, `bitrate`, `label`), the one playing (`current`) and whether the choice is automatic
+(`auto`); `set_quality(index)` fixes one and `set_quality(None)` returns to automatic. `show_quality=False`
+leaves it out of the menu.
+
+## Authentication, live streams and expiring URLs
+
+- **`MediaItem(headers={"Authorization": "Bearer …"})`** adds headers to every request of an HLS stream —
+  playlists, keys, segments. A plain file URL can't carry headers (the browser makes that request); use a
+  cookie, a token in the URL or a signed URL for those, and the player warns in the console if you try.
+- **`cross_origin="use-credentials"`** sends cookies with the media element's requests and hls.js's.
+- **`MediaItem(live=True)`** starts a live stream at its live edge and shows LIVE instead of a duration.
+- **`refresh(index=None)`** fetches the current item's URL again — an expired signed URL, a dropped server
+  session — and resumes where it was: `unload` (reason `refresh`), then `resolve` with `refresh: True` and the
+  `position`. Call it from `on_error` when `status` is 401, 403 or 410.
+
+[MediaPlayer: connecting your media server](MediaPlayer-Integration) has each of these end to end.
 
 ## HLS and the page's Content-Security-Policy
 
@@ -162,6 +186,7 @@ a growing VOD playlist as live); an item's `start` sets another position.
 | `controls` | `False` for a player driven entirely from code |
 | `muted`, `volume`, `rate` | Initial state (volume 0–1, rate 0.25–4) |
 | `repeat`, `shuffle`, `show_shuffle`, `show_repeat` | Queue behaviour and its buttons |
+| `show_quality` | An HLS stream's renditions in the menu |
 | `queue_line` | "3 of 14 · up next: …" in the bar |
 | `group` | Exclusive group name |
 | `keyboard`, `media_session` | Keyboard shortcuts; OS media controls |
@@ -178,7 +203,9 @@ a growing VOD playlist as live); an item's `start` sets another position.
 | `src` | A file or an HLS playlist; leave out to resolve it when reached |
 | `title`, `subtitle`, `album` | The bar's two lines, and the OS media controls |
 | `poster` | Video poster, and the bar's cover |
-| `type`, `kind` | `"hls"` or a MIME type; `"audio"` / `"video"` when the URL doesn't say |
+| `type`, `kind` | `"hls"` or a MIME type; `"audio"` / `"video"` when the URL doesn't say (a `blob:` URL never does) |
+| `headers` | HTTP headers for an HLS stream's requests |
+| `live` | A live stream: start at the live edge |
 | `start` | Start position in seconds |
 | `text_tracks` | `MediaTextTrack` entries |
 | `data` | Handed back in every event about the item |
@@ -202,7 +229,9 @@ a growing VOD playlist as live); an item's `start` sets another position.
 | `set_volume`, `set_muted`, `set_rate`, `set_shuffle`, `set_repeat` | State |
 | `set_text_track(i)`, `set_audio_track(i)`, `set_mode(m)`, `fullscreen(on=None)` | Tracks, shape, full screen |
 | `set_actions(list)`, `set_action(id, …)` | The app's own buttons |
-| `state()` | `index`, `count`, `paused`, `ended`, `position`, `duration` (None when live), `live`, `volume`, `muted`, `rate`, `shuffle`, `repeat`, `mode`, `order`, `tracks` |
+| `refresh(index=None, keep_position=True)` | Fetch an item's URL again and carry on |
+| `set_quality(index or None)` | A fixed HLS rendition, or automatic |
+| `state()` | `index`, `count`, `paused`, `ended`, `position`, `duration` (None when live), `live`, `volume`, `muted`, `rate`, `shuffle`, `repeat`, `mode`, `order`, `tracks`, `quality` |
 | `destroy()` | Stop and remove it (an `unload` with reason `destroy`) |
 
 ## Events
@@ -213,10 +242,11 @@ Every event about an item carries `{index, title, subtitle, kind, data}`.
 |---|---|
 | `on_play`, `on_pause`, `on_ended` | — |
 | `on_change` | `previous`, `reason` (`load`, `select`, `next`, `previous`, `ended`, `remove`) |
-| `on_resolve` | — (answer with a dict, or `resolve()`) |
-| `on_unload` | `reason` — the place to close a session |
+| `on_resolve` | `refresh` and `position` when `refresh()` asked (answer with a dict, or `resolve()`) |
+| `on_unload` | `reason` — the place to close a session (`refresh` when the URL is being renewed) |
 | `on_time_update` | `position`, `duration` (throttled by `time_update_interval`) |
-| `on_error` | `message`, `fatal`, `code` (`csp` for a blocking policy) |
+| `on_error` | `message`, `fatal`, `code` (`network`, `media`, `decode`, `unsupported`, `csp`, `aborted`, `error`), `status` (HTTP, for HLS) |
+| `on_levels` | `levels`, `current`, `auto` |
 | `on_action` | `action`, `rect` |
 | `on_queue_end` | The queue ran out (repeat off) |
 | `on_tracks`, `on_volume`, `on_mode`, `on_fullscreen` | What changed |

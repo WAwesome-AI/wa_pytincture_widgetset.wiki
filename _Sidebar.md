@@ -30,6 +30,7 @@
 - [Chart](Chart)
 - [Scheduler](Scheduler)
 - [MediaPlayer](MediaPlayer)
+  - [Connecting your media server](MediaPlayer-Integration)
 
 **Guides**
 - [Events and Async](Events-and-Async)
