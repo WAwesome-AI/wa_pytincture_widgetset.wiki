@@ -18,6 +18,7 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Window` | `window` | — (`Window(cfg)`) | Floating window: move, resize, maximise, stack; non-modal by default, optional footer | [Window](Window) |
 | `Chart` | `chart` | `add_chart` | Chart.js charts (line, area, bar, pie, doughnut, scatter, bubble, radar) that fill and follow their container, for resizable dashboards | [Chart](Chart) |
 | `Scheduler` | `scheduler` | `add_scheduler` | Day / week / month / agenda calendar: drag to create, move and resize appointments, keyboard throughout, iCal export, print view | [Scheduler](Scheduler) |
+| `MediaPlayer` | `mediaplayer` | `add_mediaplayer` | Video in place, an audio bar that docks to the window's foot, or a compact inline player; a queue with shuffle (each item once) and repeat; HLS (bundled hls.js), WebVTT subtitles, items resolved when reached, exclusive groups, keyboard and OS media keys, the app's own buttons in the bar | [MediaPlayer](MediaPlayer) |
 | `TabWidget` | `tabwidget` | `add_tabwidget` | Tabs with badges, closable tabs, keep-alive panels | [TabWidget](TabWidget) |
 | `Sidebar` | `sidebar` | `add_sidebar` | Collapsible navigation rail: icons, badges, nested groups (a flyout when collapsed), headings, separators, a bottom spacer | [Sidebar](Sidebar) |
 | `Chat` | `chat` | `add_chat` | Streaming AI chat: multi-chat history, model picker, artifacts, voice capture | [Chat](Chat) |
@@ -36,10 +37,10 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Popup` | `popup` | — (`show` / `toggle` at an anchor) | Anchored popover for pickers, help and small forms | [Popup](Popup) |
 | `tooltip` / `tooltip_attr` | `popup` | — (functions) | Styled tooltips; every widget's `title` text uses them | [Popup and tooltips](Popup#tooltips) |
 
-**25 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+**26 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `FormButton`, `FormFieldset`,
-`FormSpacer`, `ModalConfig`, `WindowConfig`, `ChartConfig`, `ChartDataset`, `SchedulerConfig`, `ScheduleItem`, `TabWidgetConfig`,
+`FormSpacer`, `ModalConfig`, `WindowConfig`, `ChartConfig`, `ChartDataset`, `SchedulerConfig`, `ScheduleItem`, `MediaPlayerConfig`, `MediaItem`, `MediaTextTrack`, `MediaAction`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
 `ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `MenuBarConfig`, `ListboxConfig`, `ListAction`, `KanbanConfig`, `KanbanColumn`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `SidebarHeading`, `SidebarSeparator`, `SidebarSpacer`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
@@ -59,6 +60,13 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 ## Changes
 
 Record widget additions here, newest first.
+
+- **2026-10-10**: `MediaPlayer` **buttons of the app's own** in the bar (`MediaAction`, `on_action`,
+  `set_action`), and **shuffle deals every item once** before any repeats — turned on mid-queue, after items are
+  added, and across passes with repeat all ([#71](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/71)).
+- **2026-10-09**: **`MediaPlayer`** added: video in place, an audio bar that docks to the window's foot, a
+  compact player; a queue, items resolved when reached, HLS on a vendored hls.js 1.7.3, WebVTT subtitles,
+  exclusive groups, keyboard and OS media keys ([#70](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/70)).
 
 - **2026-10-08**: **wapyt 0.2.0.dev1 published to PyPI** as a pre-release, the first release from
   this repository ([#68](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/68)). Since: the iCal export no longer prints a `SyntaxWarning` on import, and CI

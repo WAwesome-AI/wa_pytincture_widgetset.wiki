@@ -29,6 +29,7 @@
 - [Popup and tooltips](Popup)
 - [Chart](Chart)
 - [Scheduler](Scheduler)
+- [MediaPlayer](MediaPlayer)
 
 **Guides**
 - [Events and Async](Events-and-Async)

@@ -7,7 +7,8 @@ the commercial DHTMLX suite.
 
 Apps built on it: [Monguana](https://github.com/El-Iguana/monguana_wapyt)
 (MongoDB manager), [IguanaXterm](https://github.com/El-Iguana/iguanaxterm_wapyt)
-(SSH/SFTP/remote-desktop client) and wAwesomeChat (multi-provider AI chat).
+(SSH/SFTP/remote-desktop client), wAwesomeChat (multi-provider AI chat) and the
+[Orpheus](https://github.com/JotunheimPress/orpheus) media server's browser player.
 
 ## Start here
 
@@ -23,6 +24,7 @@ Apps built on it: [Monguana](https://github.com/El-Iguana/monguana_wapyt)
 | Open a window people can move, resize and stack | [Window](Window) |
 | Draw a chart, or fill a resizable dashboard with them | [Chart](Chart) |
 | Show a calendar people can book and drag appointments in | [Scheduler](Scheduler) |
+| Play video or music, with a queue, a docked music bar and subtitles | [MediaPlayer](MediaPlayer) |
 | Put buttons and dropdown menus along the top | [Toolbar](Toolbar) |
 | Add a right-click menu | [ContextMenu](ContextMenu) |
 | Add a File / Edit / View menu bar | [MenuBar](MenuBar) |

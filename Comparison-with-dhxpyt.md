@@ -53,6 +53,7 @@ for building are on the [Roadmap](Roadmap#priority-2b-from-the-dhxpyt-gap-review
 | — | `ResourceBoard` | ⭐ | Master/detail browser. |
 | — | `filetransfer` | ⭐ | Native pickers and streaming transfers. |
 | — | `ProgressBar` | ⭐ | Progress bars and static `progress_html`; dhxpyt has none. |
+| — | `MediaPlayer` | ⭐ | Video and audio with a queue, a docked music bar, HLS, subtitles and OS media keys; dhxpyt has no media player. See [MediaPlayer](MediaPlayer). |
 
 ## Form fields
 

@@ -5,6 +5,9 @@
 | No widgetset found with `from wapyt import ...` | wapyt is installed **editable** server-side (pyTincture ≤ 1.0.0rc12 cannot see it). Add `widget.py` and `import widget`, or install wapyt non-editable. |
 | UI renders twice | `__init__` calls `load_ui()` and so does the metaclass. Delete the `__init__`. |
 | `assets failed to load component 'X'` | The wheel's JS did not register. Rebuild the wheel; check the browser console for a hash-verification error. |
+| `Widget asset integrity check failed: wapyt/assets/…` and the app never starts | An asset changed without the manifest being regenerated. Run `python3 scripts/generate_assets_manifest.py .`, commit `wapyt/pytincture-assets.json`, rebuild the wheel ([Development](Development#asset-manifest)). CI's `--check` catches it on a pull request; a branch built before CI runs doesn't. |
+| A MediaPlayer stream fetches but never plays | The page's CSP lacks `media-src 'self' blob:` (hls.js plays through `blob:` URLs); the player's status line names the directive. See [MediaPlayer](MediaPlayer#hls-and-the-pages-content-security-policy). |
+| A MediaPlayer item sits on "Loading…" | It has no `src` and nothing answered `resolve`: bind `on_resolve` before `load` (items given to the constructor are resolved during construction). |
 | `CellConfig(width=...)` seems ignored | Use `"100%"` to fill, `"auto"` for content size, `"220px"` for fixed. |
 | Modal buttons clipped | `ModalConfig(height=...)` is honest; body content scrolls inside it. Make it taller. |
 | Hidden modals pile up | `hide()` keeps the overlay. Use `dispose_on_close=True` and `close()` for per-use dialogs. |
