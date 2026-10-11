@@ -61,6 +61,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-10-11**: **wapyt 0.2.0 released**: the first final release from this repository, and what a plain
+  `pip install wapyt` now installs ([#74](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/74)). Parity items and the Scheduler's resource timeline
+  follow in later versions.
 - **2026-10-11**: **wapyt 0.2.0.dev2 published to PyPI** as a pre-release: the first release with the
   `MediaPlayer` ([#73](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/73)).
 - **2026-10-10**: `MediaPlayer` works with **any media source**: `MediaItem(headers=…)` on every HLS request,

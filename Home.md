@@ -46,7 +46,7 @@ the Orpheus media server's browser player.
 
 ```python
 # dashboard.py -- the browser entrypoint
-import widget  # noqa: F401  (literal __widgetset__ = "wapyt", __version__ = "0.2.0.dev0")
+import widget  # noqa: F401  (literal __widgetset__ = "wapyt", __version__ = "0.2.0")
 from wapyt import CellConfig, ColumnConfig, DataTableConfig, LayoutConfig, MainWindow
 
 APP_ENTRYPOINT = "Dashboard"
