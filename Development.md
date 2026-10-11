@@ -150,7 +150,7 @@ The version lives in three places that must agree: `pyproject.toml`,
 pyTincture reads it by parsing the file) and the asset manifest.
 `tests/test_release_metadata.py` checks they do.
 
-`main` is **`0.2.0.dev1`**, a development release on the way to 0.2.0; it is
+`main` is **`0.2.0.dev2`**, a development release on the way to 0.2.0; it is
 on PyPI as a pre-release (below). 0.2.0 is released once the
 [Roadmap](Roadmap)'s parity items and the [Scheduler](Scheduler) are done.
 
@@ -191,6 +191,7 @@ Publishing uses PyPI **trusted publishing**: no API token is stored anywhere.
 
 | Version | Date | Notes |
 |---|---|---|
+| [0.2.0.dev2](https://pypi.org/project/wapyt/0.2.0.dev2/) | 2026-10-11 | Adds the [MediaPlayer](MediaPlayer) ([#70](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/70), [#71](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/71), [#72](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/72)) and the iCal warning fix ([#69](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/69)); version set in [#73](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/73) ([GitHub release](https://github.com/WAwesome-AI/wa_pytincture_widgetset/releases/tag/v0.2.0.dev2)). |
 | [0.2.0.dev1](https://pypi.org/project/wapyt/0.2.0.dev1/) | 2026-10-08 | Trial run of the pipeline ([#68](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/68), [GitHub release](https://github.com/WAwesome-AI/wa_pytincture_widgetset/releases/tag/v0.2.0.dev1)). Everything through the Scheduler. Prints a harmless `SyntaxWarning` on import from the iCal code, fixed after it in [#69](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/69). |
 
 ## Contributing
