@@ -48,6 +48,7 @@ terminals feel laggy. The Python wrapper only manages the lifecycle.
 | `font_family`, `font_size`, `scrollback`, `cursor_blink`, `theme` | Appearance (`TerminalTheme(background, foreground, cursor, cursor_accent, selection_background)`) |
 | `search` | Search addon, Ctrl+F |
 | `clipboard` | Windows Terminal-style copy/paste and a right-click [ContextMenu](ContextMenu) (Copy, disabled without a selection; Paste; Select all); costs sending a literal Ctrl+V |
+| `osc52` | On by default. The remote program can copy to the clipboard with OSC 52, the way apps that take the mouse (Claude Code full-screen, tmux, vim `mouse=a`) copy their own selection. Writes only: an OSC 52 read request is ignored. Shift+drag still makes a terminal selection in those apps |
 | `reconnect`, `reconnect_max_attempts`, `reconnect_base_ms` | Exponential backoff |
 | `fit_debounce_ms` | Set ~120 when the pane can be drag-resized, so a drag does not send a PTY resize per frame |
 
@@ -55,7 +56,7 @@ terminals feel laggy. The Python wrapper only manages the lifecycle.
 
 `on_ready`, `on_connect` (`{host}`), `on_disconnect` (`{code, clean}`),
 `on_error`, `on_reconnecting` (`{attempt, delay}`), `on_reconnect_failed`,
-`on_title` (`{title}`, OSC 0/2), `on_copy` (`{chars}`), `on_clipboard_error`
+`on_title` (`{title}`, OSC 0/2), `on_copy` (`{chars}`, plus `source: "remote"` for an OSC 52 copy), `on_clipboard_error`
 (`{action, message}`).
 
 ## Methods

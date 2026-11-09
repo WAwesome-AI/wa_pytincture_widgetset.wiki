@@ -61,6 +61,9 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-11-09**: `Terminal` handles **OSC 52**, so programs that take the mouse (Claude Code full-screen, tmux,
+  vim `mouse=a`) can copy to the clipboard; writes only; `TerminalConfig.osc52`, on by default
+  ([#76](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/76)).
 - **2026-10-11**: **wapyt 0.2.0 released**: the first final release from this repository, and what a plain
   `pip install wapyt` now installs ([#74](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/74)). Parity items and the Scheduler's resource timeline
   follow in later versions.
