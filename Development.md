@@ -150,7 +150,7 @@ The version lives in three places that must agree: `pyproject.toml`,
 pyTincture reads it by parsing the file) and the asset manifest.
 `tests/test_release_metadata.py` checks they do.
 
-`main` is **`0.2.0`**, released on 2026-10-11 and the version a plain
+`main` is **`0.3.0`**, released on 2026-11-10 and the version a plain
 `pip install wapyt` now installs. The [Roadmap](Roadmap)'s remaining parity
 items and the Scheduler's resource timeline follow in later versions.
 
@@ -162,7 +162,7 @@ items and the Scheduler's resource timeline follow in later versions.
 2. Tag `main` and push the tag:
 
    ```bash
-   git tag -a v0.2.0 -m "wapyt 0.2.0" && git push origin v0.2.0
+   git tag -a v0.3.0 -m "wapyt 0.3.0" && git push origin v0.3.0
    ```
 
 3. `.github/workflows/release.yml` checks the tag equals all three versions,
@@ -191,6 +191,7 @@ Publishing uses PyPI **trusted publishing**: no API token is stored anywhere.
 
 | Version | Date | Notes |
 |---|---|---|
+| [0.3.0](https://pypi.org/project/wapyt/0.3.0/) | 2026-11-10 | Adds the [ThemeEditor](ThemeEditor) with accent, status and radius tokens ([#81](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/81)), `set_theme("system")` ([#80](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/80)), the Foundations cleanup ([#77](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/77)–[#79](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/79)) and Terminal OSC 52 copy ([#76](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/76)); version set in [#82](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/82) ([GitHub release](https://github.com/WAwesome-AI/wa_pytincture_widgetset/releases/tag/v0.3.0)). Light success green is now `#059669`. |
 | [0.2.0](https://pypi.org/project/wapyt/0.2.0/) | 2026-10-11 | The first final release from this repository ([#74](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/74), [GitHub release](https://github.com/WAwesome-AI/wa_pytincture_widgetset/releases/tag/v0.2.0)). The same code as 0.2.0.dev2. |
 | [0.2.0.dev2](https://pypi.org/project/wapyt/0.2.0.dev2/) | 2026-10-11 | Adds the [MediaPlayer](MediaPlayer) ([#70](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/70), [#71](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/71), [#72](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/72)) and the iCal warning fix ([#69](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/69)); version set in [#73](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/73) ([GitHub release](https://github.com/WAwesome-AI/wa_pytincture_widgetset/releases/tag/v0.2.0.dev2)). |
 | [0.2.0.dev1](https://pypi.org/project/wapyt/0.2.0.dev1/) | 2026-10-08 | Trial run of the pipeline ([#68](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/68), [GitHub release](https://github.com/WAwesome-AI/wa_pytincture_widgetset/releases/tag/v0.2.0.dev1)). Everything through the Scheduler. Prints a harmless `SyntaxWarning` on import from the iCal code, fixed after it in [#69](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/69). |

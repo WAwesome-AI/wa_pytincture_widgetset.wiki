@@ -62,6 +62,7 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-11-10**: **wapyt 0.3.0 released** ([GitHub release](https://github.com/WAwesome-AI/wa_pytincture_widgetset/releases/tag/v0.3.0)).
 - **2026-11-10**: `ThemeEditor`: palettes, per-token light and dark colours with
   contrast badges, corner radius and font, live on the page; `apply_theme` / `restore_theme`. Comes
   with accent, status and radius tokens across `wapyt.css`
