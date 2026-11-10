@@ -53,6 +53,7 @@ working titles until they ship.
 
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
+| [ThemeEditor](ThemeEditor) (in review, [#81](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/81)) | hand-set `--wapyt-*` overrides | — (dhxpyt's `theme` module only switches built-in themes) |
 | Scheduler resource timeline | — | (DHTMLX Scheduler's timeline; dhxpyt has none) |
 
 See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
@@ -61,6 +62,10 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
+- **2026-11-10** (in review): `ThemeEditor`: palettes, per-token light and dark colours with
+  contrast badges, corner radius and font, live on the page; `apply_theme` / `restore_theme`. Comes
+  with accent, status and radius tokens across `wapyt.css`
+  ([#81](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/81)).
 - **2026-11-09**: `Terminal` handles **OSC 52**, so programs that take the mouse (Claude Code full-screen, tmux,
   vim `mouse=a`) can copy to the clipboard; writes only; `TerminalConfig.osc52`, on by default
   ([#76](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/76)).

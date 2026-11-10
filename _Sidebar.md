@@ -31,6 +31,7 @@
 - [Scheduler](Scheduler)
 - [MediaPlayer](MediaPlayer)
   - [Connecting your media server](MediaPlayer-Integration)
+- [ThemeEditor](ThemeEditor)
 
 **Guides**
 - [Events and Async](Events-and-Async)
