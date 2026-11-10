@@ -1,4 +1,4 @@
-> **In review** in [#81](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/81); not in a release yet.
+> Added in [#81](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/81); first released in wapyt **0.3.0**.
 
 A theme editor: pick a palette, then adjust any colour for light and dark,
 the corner radius and the font. Changes show live on the whole page.

@@ -105,8 +105,9 @@ Not scheduled; picked up when an app asks. Details per row are in the
   templates, server search while typing, virtual list, select-all.
 - **Listbox:** now its own item, [Priority 2c](#priority-2c-listbox-then-kanban).
 - **Cardflow:** sortable, groupable row cards that expand in place.
-- **Theming:** set colour variables from Python · `prefers-color-scheme` ·
-  Chat, CardPanel and ResourceBoard on the tokens (also under Foundations).
+- **Theming:** ~~set colour variables from Python~~ ([ThemeEditor](ThemeEditor), #81) ·
+  ~~`prefers-color-scheme`~~ (#80) · Chat, CardPanel and ResourceBoard on the
+  tokens (also under Foundations).
 
 ## Priority 2c: Listbox, then Kanban
 
@@ -176,14 +177,13 @@ order changes alike.
 
 Housekeeping that makes the widgets above cheaper to build:
 
-- **One theming system.** Move Chat, CardPanel and ResourceBoard onto the
-  `--wapyt-*` tokens (Sidebar moved in [#40](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/40)), and add
-  `prefers-color-scheme` support.
-- **A shared base class.** `_resolve_root`, `_bind_event` and `_clean` are
-  copied across widgets with three different event-argument behaviours; a
-  `_base.py` mixin removes about 150 lines and makes payloads uniform.
-- **One `None` convention** for configs, and a way to explicitly clear an
-  optional field.
-- **Proxy lifetimes.** `destroy()` methods drop their event proxies without
-  calling `.destroy()` on them, so they leak.
-- **Quiet imports.** `chat.py` and `cardpanel.py` print to stdout on import.
+- **One theming system.** Still to do: move Chat, CardPanel and ResourceBoard
+  onto the `--wapyt-*` tokens so palettes reach them (Sidebar moved in
+  [#40](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/40)).
+  ~~`prefers-color-scheme`~~ shipped in [#80](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/80).
+- ~~**A shared base class**~~ and ~~**proxy lifetimes**~~: `wapyt/_base.py`
+  `WidgetBase`, [#78](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/78).
+- ~~**One `None` convention**~~: `wapyt/_config.py` `drop_none`,
+  [#79](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/79). Explicitly
+  clearing an optional field is still not possible.
+- ~~**Quiet imports**~~: [#77](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/77).

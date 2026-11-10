@@ -36,15 +36,16 @@ without one are constructed with `container=` or have no DOM of their own.
 | `Pagination` | `pagination` | `add_pagination` | First/prev/next/last, page box or numbered buttons, page sizes, summary; unknown totals | [Pagination](Pagination) |
 | `Popup` | `popup` | — (`show` / `toggle` at an anchor) | Anchored popover for pickers, help and small forms | [Popup](Popup) |
 | `tooltip` / `tooltip_attr` | `popup` | — (functions) | Styled tooltips; every widget's `title` text uses them | [Popup and tooltips](Popup#tooltips) |
+| `ThemeEditor` | `themeeditor` | `add_themeeditor` | Palettes plus per-token light and dark colours with contrast badges, corner radius and font, live on the page; export, import and storage; `apply_theme` / `restore_theme` without the editor | [ThemeEditor](ThemeEditor) |
 
-**26 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
+**27 widgets.** Config classes: `LayoutConfig`, `CellConfig`, `TreeConfig`,
 `TreeItem`, `TreeAction`, `DataTableConfig`, `ColumnConfig`, `TableAction`,
 `FormConfig`, `FieldConfig`, `SelectOption`, `FormButton`, `FormFieldset`,
 `FormSpacer`, `ModalConfig`, `WindowConfig`, `ChartConfig`, `ChartDataset`, `SchedulerConfig`, `ScheduleItem`, `MediaPlayerConfig`, `MediaItem`, `MediaTextTrack`, `MediaAction`, `TabWidgetConfig`,
 `TabConfig`, `ToolbarConfig`, `ToolbarButton`, `ToolbarText`,
 `ToolbarSeparator`, `ToolbarSpacer`, `ContextMenuConfig`, `MenuItem`, `MenuBarConfig`, `ListboxConfig`, `ListAction`, `KanbanConfig`, `KanbanColumn`, `ProgressBarConfig`, `PaginationConfig`, `PopupConfig`, `SidebarConfig`, `SidebarItem`, `SidebarHeading`, `SidebarSeparator`, `SidebarSpacer`, `ChatConfig`, `ChatAgentConfig`,
 `ChatMessageConfig`, `TerminalConfig`, `TerminalTheme`, `CardPanelConfig`,
-`CardPanelCardConfig`, `ResourceBoardConfig`, `ResourceItem`.
+`CardPanelCardConfig`, `ResourceBoardConfig`, `ResourceItem`, `ThemeEditorConfig`, `ThemePalette`.
 
 ## Planned
 
@@ -53,7 +54,6 @@ working titles until they ship.
 
 | Widget | Replaces today | dhxpyt counterpart |
 |---|---|---|
-| [ThemeEditor](ThemeEditor) (in review, [#81](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/81)) | hand-set `--wapyt-*` overrides | — (dhxpyt's `theme` module only switches built-in themes) |
 | Scheduler resource timeline | — | (DHTMLX Scheduler's timeline; dhxpyt has none) |
 
 See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
@@ -62,10 +62,10 @@ See [Comparison with dhxpyt](Comparison-with-dhxpyt) for the full mapping.
 
 Record widget additions here, newest first.
 
-- **2026-11-10** (in review): `ThemeEditor`: palettes, per-token light and dark colours with
+- **2026-11-10**: `ThemeEditor`: palettes, per-token light and dark colours with
   contrast badges, corner radius and font, live on the page; `apply_theme` / `restore_theme`. Comes
   with accent, status and radius tokens across `wapyt.css`
-  ([#81](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/81)).
+  ([#81](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/81)). Also `set_theme("system")` ([#80](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/80)) and the Foundations cleanup: `WidgetBase`, one `None` convention, quiet imports ([#77](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/77)–[#79](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/79)). All in **0.3.0**.
 - **2026-11-09**: `Terminal` handles **OSC 52**, so programs that take the mouse (Claude Code full-screen, tmux,
   vim `mouse=a`) can copy to the clipboard; writes only; `TerminalConfig.osc52`, on by default
   ([#76](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/76)).

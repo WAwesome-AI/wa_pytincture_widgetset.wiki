@@ -26,7 +26,7 @@ Forms, tables, trees, the context menus, Chat and CardPanel still set their own
 palette (Sidebar moved onto the tokens on 2026-10-06), and CardPanel and ResourceBoard keep private variable
 sets. Unifying them is on the [Roadmap](Roadmap).
 
-**Accent, status and radius** (in review, [#81](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/81)):
+**Accent, status and radius** (since 0.3.0, [#81](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/81)):
 `--wapyt-accent`, `-accent-strong` (hover), `-accent-text` (text on an accent tint), `-on-accent`
 (text on an accent fill), `-focus`, `-muted`, `-danger`, `-danger-strong`, `-success`,
 `-success-strong`, `-warning`, and `--wapyt-radius` (6px; other corners scale from it). Each colour
