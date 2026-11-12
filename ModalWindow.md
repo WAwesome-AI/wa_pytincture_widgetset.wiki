@@ -20,7 +20,7 @@ form.focus_first()
 - **The height is honest.** Content taller than it scrolls inside the body
   instead of growing the dialog, so size it for the fields **plus** the button
   row.
-- **A backdrop click does not close it** (since PR #84, not yet released). A
+- **A backdrop click does not close it** (since 0.3.1). A
   stray click beside a form would lose what was typed, so the dialog gives a
   short nudge instead. `close_on_backdrop=True` brings back click-outside-to-close
   for dialogs with nothing to lose. A click only counts as outside when both the

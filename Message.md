@@ -56,7 +56,7 @@ The dialogs are **coroutines**: await them from an async handler, scheduled with
 - **`danger=True`** styles OK as destructive and puts the initial focus on
   Cancel, so pressing Enter can't destroy anything.
 - In a prompt, the text starts selected and Enter submits. A backdrop click
-  leaves a prompt open (since PR #84); it still cancels a confirm and
+  leaves a prompt open (since 0.3.1); it still cancels a confirm and
   acknowledges an alert.
 - `password=True` masks a prompt's input and sets `autocomplete="new-password"`,
   so the browser doesn't fill a saved password into a reset field.
