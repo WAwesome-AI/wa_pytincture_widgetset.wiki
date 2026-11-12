@@ -14,13 +14,19 @@ form.focus_first()
 
 ## Config
 
-`ModalConfig(title, width=520, height=360, closable=True, dispose_on_close=False)`.
+`ModalConfig(title, width=520, height=360, closable=True, close_on_backdrop=False, dispose_on_close=False)`.
 `width` and `height` take pixels or any CSS size.
 
 - **The height is honest.** Content taller than it scrolls inside the body
   instead of growing the dialog, so size it for the fields **plus** the button
   row.
-- `dispose_on_close=True` makes ×, Escape and a backdrop click **remove** the
+- **A backdrop click does not close it** (since PR #84, not yet released). A
+  stray click beside a form would lose what was typed, so the dialog gives a
+  short nudge instead. `close_on_backdrop=True` brings back click-outside-to-close
+  for dialogs with nothing to lose. A click only counts as outside when both the
+  press and the release land on the backdrop, so dragging a selection out of an
+  input never closes it.
+- `dispose_on_close=True` makes ×, Escape (and a backdrop click, when allowed) **remove** the
   dialog (`close()`) instead of hiding it. Use it for dialogs built per use; leave
   it off for one built once and shown repeatedly.
 
@@ -50,7 +56,7 @@ modal.on_close(lambda e: self.open_modals.remove(modal))
 | `on_hide` | `{reason}` when it stops being visible |
 | `on_close` | `{reason}` when it is removed; nothing fires after it |
 
-`reason` is how it went away: `"button"` (the ×), `"escape"`, `"backdrop"`,
+`reason` is how it went away: `"button"` (the ×), `"escape"`, `"backdrop"` (only with `close_on_backdrop=True`),
 or `"code"` (your own `hide()` / `close()`). With `dispose_on_close=True` a
 dismissal fires `on_hide` then `on_close`. There is no event that can stop a
 close: wapyt lets it happen and lets the app react.
