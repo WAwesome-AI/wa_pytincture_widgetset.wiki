@@ -24,8 +24,11 @@ first thing in the click handler, before any BFF call, or the browser raises
 
 ## Browser support
 
-The pickers are Chromium-only. Check `capabilities().pickers` and tell the user
-when they're missing, rather than silently falling back to
+`pick_save_file` and `pick_folder` are Chromium-only. `pick_files` uses the
+`<input type=file>` element (since 0.3.2, [#86](https://github.com/WAwesome-AI/wa_pytincture_widgetset/pull/86)), so it works in
+every browser and avoids Chromium's File System Access blocklist, which refused
+every file under `/var/home` on Fedora Atomic. Check `capabilities().pickers`
+and tell the user when the save pickers are missing, rather than silently falling back to
 `download_via_anchor()`, which saves to the downloads folder with no progress.
 
 ## Functions

@@ -1,7 +1,7 @@
 wapyt apps run in pyTincture **service mode**: a Python backend serves the page,
 the browser runs your UI module in Pyodide, and backend-for-frontend (BFF)
-classes carry data between them. Targets pyTincture 1.0 release candidates and
-wapyt 0.2 (`0.2.0` is on PyPI); the server needs
+classes carry data between them. Targets pyTincture 1.x (1.1.0 is current) and
+wapyt 0.3 (`0.3.2` is on PyPI); the server needs
 Python 3.13 or 3.14.
 
 ## 1. Lay out the folder
@@ -26,10 +26,10 @@ looking for literal metadata. A local `widget.py` is the dependable way:
 ```python
 # widget.py
 __widgetset__ = "wapyt"
-__version__ = "0.2.0"   # the wapyt version you build from
+__version__ = "0.3.2"   # the wapyt version you build from
 ```
 
-pyTincture turns this into a pin (`wapyt==0.2.0`) and the browser installs
+pyTincture turns this into a pin (`wapyt==0.3.2`) and the browser installs
 the matching wheel from the app folder, or the `99.99.99` development wheel
 from step 3, which it accepts whatever the pin says. Keep it equal to the
 version of the wapyt checkout or release you use. From PyPI, development and
